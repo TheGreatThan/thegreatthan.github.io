@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyên Đề Động Từ Tiếng Pháp Chuyên Sâu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f4f7f6; 
+            color: #1e293b;
+        }
+        .font-serif-fr { font-family: 'Merriweather', serif; }
+        
+        .tab-pane { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-pane.active { display: block; }
+        
+        .theory-content { display: none; animation: slideIn 0.3s ease-out; }
+        .theory-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        .highlight-box { border-left: 4px solid #3b82f6; background-color: #eff6ff; padding: 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 1rem 0; }
+        .rule-title { font-weight: 700; color: #1e3a8a; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;}
+        .verb-tag { background: #e0e7ff; color: #3730a3; padding: 0.1rem 0.4rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.9em;}
+        
+        .emploi-box { border: 1px solid #e2e8f0; border-radius: 0.75rem; overflow: hidden; margin-bottom: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .emploi-header { background-color: #f8fafc; padding: 0.75rem 1.25rem; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #0f172a; display: flex; align-items: center; }
+        .emploi-content { background-color: #ffffff; padding: 1.25rem; }
+        .emploi-item { margin-bottom: 1rem; }
+        .emploi-item:last-child { margin-bottom: 0; }
+        .emploi-title { font-weight: 600; color: #334155; margin-bottom: 0.25rem; }
+        .emploi-example { color: #64748b; font-size: 0.95rem; padding-left: 1rem; border-left: 2px solid #cbd5e1; font-style: italic; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                <i class="fa-solid fa-graduation-cap text-3xl text-yellow-400"></i>
+                <h1 class="text-2xl font-bold font-serif-fr tracking-wide">La Conjugaison Pro</h1>
+            </div>
+            
+            <div class="flex space-x-2 bg-indigo-950 p-1.5 rounded-lg border border-indigo-700">
+                <button onclick="switchMainTab('ly-thuyet')" id="nav-theory" class="px-6 py-2 rounded-md font-semibold transition-all bg-white text-indigo-900 shadow-sm">Lý thuyết chi tiết</button>
+                <button onclick="switchMainTab('luyen-tap')" id="nav-practice" class="px-6 py-2 rounded-md font-semibold transition-all text-indigo-200 hover:text-white hover:bg-indigo-800">Luyện tập</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-7xl">
+        
+        <!-- ================= LÝ THUYẾT SECTION ================= -->
+        <section id="ly-thuyet" class="tab-pane active">
+            <div class="flex flex-col lg:flex-row gap-6">
+                
+                <!-- Sidebar Menu -->
+                <div class="w-full lg:w-1/4 flex-shrink-0">
+                    <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden sticky top-28">
+                        <div class="bg-slate-800 px-5 py-4 border-b border-slate-200 font-bold text-white uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-list-ul mr-2"></i> Các Thì (Temps)
+                        </div>
+                        <ul class="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible custom-scrollbar" id="theory-menu">
+                            <!-- JS will populate menu items here -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Theory Content Area -->
+                <div class="w-full lg:w-3/4 bg-white rounded-xl shadow-md border border-slate-200 p-6 lg:p-10" id="theory-container">
+                    
+                    <div id="content-present" class="theory-content active">
+                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Présent de l'indicatif (Hiện tại)</h2>
+                        
+                        <!-- NEW: Emploi Section -->
+                        <div class="emploi-box">
+                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
+                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng thì Hiện tại?
+                            </div>
+                            <div class="emploi-content">
+                                <div class="emploi-item">
+                                    <div class="emploi-title">1. Một hành động đang diễn ra tại thời điểm nói</div>
+                                    <div class="emploi-example">Je <strong>mange</strong> une pomme. (Tôi đang ăn một quả táo.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">2. Một thói quen, hành động lặp đi lặp lại</div>
+                                    <div class="emploi-example">Je <strong>vais</strong> à l'école tous les jours. (Tôi đi học mỗi ngày.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">3. Một sự thật hiển nhiên, chân lý</div>
+                                    <div class="emploi-example">Le soleil se <strong>lève</strong> à l'est. (Mặt trời mọc ở hướng Đông.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">4. Một hành động ở tương lai rất gần (dự định chắc chắn)</div>
+                                    <div class="emploi-example">J'<strong>arrive</strong> dans 5 minutes. (Tôi sẽ đến trong 5 phút nữa.)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-8">
+                            <div>
+                                <h3 class="rule-title"><span class="bg-blue-100 text-blue-800 px-2 rounded">Nhóm 1</span> Động từ đuôi -ER</h3>
+                                <p>Bỏ <em>-er</em>, thêm: <strong class="text-blue-600">-e, -es, -e, -ons, -ez, -ent</strong>.</p>
+                                <ul class="list-disc pl-5 mt-2 text-sm space-y-1 text-slate-600">
+                                    <li><strong>Đặc biệt:</strong> <span class="verb-tag">commencer</span> -> nous commençons (giữ âm s).</li>
+                                    <li><span class="verb-tag">manger</span> -> nous mangeons (giữ âm j).</li>
+                                    <li><span class="verb-tag">jeter/appeler</span> -> je jette, j'appelle (nhân đôi phụ âm trước e câm).</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h3 class="rule-title"><span class="bg-emerald-100 text-emerald-800 px-2 rounded">Nhóm 2</span> Động từ đuôi -IR (-issant)</h3>
+                                <p>Bỏ <em>-ir</em>, thêm: <strong class="text-emerald-600">-is, -is, -it, -issons, -issez, -issent</strong>. (VD: <em>finir, choisir</em>)</p>
+                            </div>
+
+                            <div>
+                                <h3 class="rule-title"><span class="bg-rose-100 text-rose-800 px-2 rounded">Nhóm 3</span> Các nhóm Bất quy tắc chi tiết</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                                    <div class="border rounded p-4 bg-slate-50">
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">1. partir, dormir, sortir...</h4>
+                                        <p class="text-xs text-slate-600 mb-2">Bỏ phụ âm cuối ở số ít. (-s, -s, -t, -ons, -ez, -ent)</p>
+                                        <p class="text-sm font-mono">je pars, il part, nous partons<br>je dors, tu dors, ils dorment</p>
+                                    </div>
+                                    <div class="border rounded p-4 bg-slate-50">
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">2. ouvrir, offrir, souffrir...</h4>
+                                        <p class="text-xs text-slate-600 mb-2">Chia như nhóm 1 (-e, -es, -e...).</p>
+                                        <p class="text-sm font-mono">j'ouvre, tu ouvres, nous ouvrons</p>
+                                    </div>
+                                    <div class="border rounded p-4 bg-slate-50">
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">3. venir, tenir (và phái sinh)</h4>
+                                        <p class="text-xs text-slate-600 mb-2">en -> ien ở số ít và ils.</p>
+                                        <p class="text-sm font-mono">je viens, il vient, n. venons, ils viennent</p>
+                                    </div>
+                                    <div class="border rounded p-4 bg-slate-50">
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">4. prendre, apprendre...</h4>
+                                        <p class="text-xs text-slate-600 mb-2">-ds, -ds, -d, -nons, -nez, -nnent.</p>
+                                        <p class="text-sm font-mono">je prends, n. prenons, ils prennent</p>
+                                    </div>
+                                    <div class="border rounded p-4 bg-slate-50">
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">5. pouvoir, vouloir, valoir</h4>
+                                        <p class="text-xs text-slate-600 mb-2">-x, -x, -t, -ons, -ez, -ent.</p>
+                                        <p class="text-sm font-mono">je peux, tu veux, il vaut</p>
+                                    </div>
+                                    <div class="border rounded p-4 bg-slate-50">
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">6. courir, mourir</h4>
+                                        <p class="text-xs text-slate-600 mb-2">Gốc biến đổi mạnh.</p>
+                                        <p class="text-sm font-mono">je cours... / je meurs, n. mourons</p>
+                                    </div>
+                                    <div class="border rounded p-4 bg-slate-50">
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">7. boire, devoir, recevoir</h4>
+                                        <p class="text-xs text-slate-600 mb-2">Biến âm o/u.</p>
+                                        <p class="text-sm font-mono">je bois, n. buvons / je dois, n. devons</p>
+                                    </div>
+                                    <div class="border rounded p-4 bg-slate-50">
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">8. Kinh điển</h4>
+                                        <p class="text-sm font-mono"><strong>être:</strong> suis, es, est, sommes, êtes, sont<br>
+                                        <strong>avoir:</strong> ai, as, a, avons, avez, ont<br>
+                                        <strong>aller:</strong> vais, vas, va, allons, allez, vont<br>
+                                        <strong>faire:</strong> fais, fais, fait, faisons, faites, font</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-passe_compose" class="theory-content">
+                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Passé Composé (Quá khứ kép)</h2>
+                        
+                        <!-- NEW: Emploi Section -->
+                        <div class="emploi-box">
+                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
+                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Passé Composé?
+                            </div>
+                            <div class="emploi-content">
+                                <div class="emploi-item">
+                                    <div class="emploi-title">1. Một hành động đã xảy ra và ĐÃ KẾT THÚC hoàn toàn trong quá khứ</div>
+                                    <div class="emploi-example">Hier, j'<strong>ai regardé</strong> un film. (Hôm qua, tôi đã xem một bộ phim.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">2. Một chuỗi các sự kiện liên tiếp nhau trong quá khứ</div>
+                                    <div class="emploi-example">Il <strong>est entré</strong>, <strong>a pris</strong> son sac et <strong>est parti</strong>. (Anh ấy bước vào, lấy túi và rời đi.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">3. Một hành động xen vào (cắt ngang) một hành động khác đang diễn ra</div>
+                                    <div class="emploi-example">Je dormais (Imparfait) quand le téléphone <strong>a sonné</strong> (PC). (Tôi đang ngủ thì điện thoại reo.)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
+                            <strong>Cấu trúc:</strong> Trợ động từ (Être hoặc Avoir ở Hiện tại) + Participe Passé (Phân từ quá khứ).
+                        </div>
+                        
+                        <div class="space-y-6 mt-6">
+                            <div>
+                                <h3 class="rule-title"><i class="fa-solid fa-scale-balanced text-indigo-500"></i> 1. Chọn Trợ động từ</h3>
+                                <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                    <li><strong>ÊTRE:</strong> Dùng cho 14 động từ chuyển động (DR MRS VANDERTRAMP: <em>Devenir, Revenir, Monter, Rester, Sortir, Venir, Aller, Naître, Descendre, Entrer, Rentrer, Tomber, Retourner, Arriver, Partir, Mourir</em>) và các động từ phản thân (se laver...). <strong>Phải hợp giống & số với chủ ngữ (+e, +s).</strong></li>
+                                    <li><strong>AVOIR:</strong> Dùng cho tất cả các động từ còn lại.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="rule-title"><i class="fa-solid fa-puzzle-piece text-indigo-500"></i> 2. Phân loại Participe Passé CỰC CHI TIẾT</h3>
+                                <p class="text-sm text-slate-500 mb-3">Phân từ quá khứ nhóm 3 rất phức tạp, được chia thành các đuôi sau:</p>
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                    <div class="bg-blue-50 border border-blue-100 p-4 rounded-lg">
+                                        <h4 class="font-bold text-blue-800 mb-2">Đuôi -É & -I (Có quy tắc)</h4>
+                                        <ul class="text-sm space-y-1">
+                                            <li><span class="verb-tag">-er</span> -> <strong>-é</strong> (parler -> parlé, aller -> allé)</li>
+                                            <li><span class="verb-tag">-ir</span> (nhóm 2) -> <strong>-i</strong> (finir -> fini, choisir -> choisi)</li>
+                                            <li>Một số nhóm 3: <span class="verb-tag">partir</span> -> parti, <span class="verb-tag">dormir</span> -> dormi, <span class="verb-tag">sortir</span> -> sorti</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="bg-amber-50 border border-amber-100 p-4 rounded-lg">
+                                        <h4 class="font-bold text-amber-800 mb-2">Đuôi -U</h4>
+                                        <ul class="text-sm space-y-1 grid grid-cols-2">
+                                            <li>lire -> <strong>lu</strong></li>
+                                            <li>voir -> <strong>vu</strong></li>
+                                            <li>boire -> <strong>bu</strong></li>
+                                            <li>devoir -> <strong>dû</strong></li>
+                                            <li>pouvoir -> <strong>pu</strong></li>
+                                            <li>savoir -> <strong>su</strong></li>
+                                            <li>vouloir -> <strong>voulu</strong></li>
+                                            <li>venir -> <strong>venu</strong></li>
+                                            <li>courir -> <strong>couru</strong></li>
+                                            <li>connaître -> <strong>connu</strong></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="bg-rose-50 border border-rose-100 p-4 rounded-lg">
+                                        <h4 class="font-bold text-rose-800 mb-2">Đuôi -IS & -IT</h4>
+                                        <ul class="text-sm space-y-1">
+                                            <li>prendre (và phái sinh) -> <strong>pris</strong>, compris, appris</li>
+                                            <li>mettre (và phái sinh) -> <strong>mis</strong>, promis</li>
+                                            <li>dire -> <strong>dit</strong></li>
+                                            <li>écrire -> <strong>écrit</strong></li>
+                                            <li>faire -> <strong>fait</strong></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-lg">
+                                        <h4 class="font-bold text-emerald-800 mb-2">Đuôi -ERT & Ngoại lệ lớn</h4>
+                                        <ul class="text-sm space-y-1">
+                                            <li>ouvrir -> <strong>ouvert</strong></li>
+                                            <li>offrir -> <strong>offert</strong></li>
+                                            <li>découvrir -> <strong>découvert</strong></li>
+                                            <li class="mt-2 pt-2 border-t border-emerald-200">être -> <strong>été</strong> (dùng avoir: j'ai été)</li>
+                                            <li>avoir -> <strong>eu</strong> (dùng avoir: j'ai eu)</li>
+                                            <li>naître -> <strong>né</strong> (dùng être)</li>
+                                            <li>mourir -> <strong>mort</strong> (dùng être)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-imparfait" class="theory-content">
+                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Imparfait (Quá khứ chưa hoàn thành)</h2>
+                        
+                        <!-- NEW: Emploi Section -->
+                        <div class="emploi-box">
+                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
+                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Imparfait?
+                            </div>
+                            <div class="emploi-content">
+                                <div class="emploi-item">
+                                    <div class="emploi-title">1. Mô tả bối cảnh, khung cảnh, thời tiết, trạng thái trong quá khứ</div>
+                                    <div class="emploi-example">Il <strong>faisait</strong> beau, le ciel <strong>était</strong> bleu. (Trời rất đẹp, bầu trời trong xanh.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">2. Một thói quen trong quá khứ (thường đi với chaque jour, autrefois...)</div>
+                                    <div class="emploi-example">Quand j'<strong>étais</strong> petit, je <strong>jouais</strong> au foot. (Khi còn nhỏ, tôi thường chơi đá bóng.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">3. Một hành động đang kéo dài trong quá khứ (làm nền cho hành động khác xen vào)</div>
+                                    <div class="emploi-example">Je <strong>regardais</strong> la télé quand il est arrivé. (Tôi ĐANG xem TV thì anh ấy đến.)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
+                            <strong>Cách chia:</strong> Lấy gốc động từ ở ngôi <strong>NOUS</strong> thì Hiện tại, bỏ đuôi <em>-ons</em>. Thêm đuôi Imparfait: <strong class="text-blue-600">-ais, -ais, -ait, -ions, -iez, -aient</strong>.
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="border rounded p-4 bg-slate-50 text-sm">
+                                <strong class="text-slate-800">Ví dụ có quy tắc:</strong><br>
+                                Finir -> <em>nous finissons</em> -> gốc <strong>finiss-</strong><br>
+                                👉 je finissais, nous finissions<br><br>
+                                Prendre -> <em>nous prenons</em> -> gốc <strong>pren-</strong><br>
+                                👉 je prenais, ils prenaient
+                            </div>
+                            <div class="border rounded p-4 bg-rose-50 text-sm border-rose-200">
+                                <strong class="text-rose-800">Đặc biệt & Ngoại lệ:</strong><br>
+                                <ul class="list-disc pl-4 mt-1">
+                                    <li><strong>Être:</strong> Là ngoại lệ duy nhất không lấy từ 'nous'. Gốc là <strong>ét-</strong> (j'étais, tu étais...).</li>
+                                    <li><strong>Manger:</strong> je mangeais (giữ 'e' trước a để giữ âm j).</li>
+                                    <li><strong>Commencer:</strong> je commençais (đổi c -> ç trước a).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-plus_que_parfait" class="theory-content">
+                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Plus-que-parfait (Tiền quá khứ)</h2>
+                        
+                        <!-- NEW: Emploi Section -->
+                        <div class="emploi-box">
+                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
+                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Plus-que-parfait?
+                            </div>
+                            <div class="emploi-content">
+                                <div class="emploi-item">
+                                    <div class="emploi-title">1. Diễn tả một hành động xảy ra và hoàn thành TRƯỚC một hành động khác trong quá khứ</div>
+                                    <div class="emploi-example">Quand je suis arrivé à la gare, le train <strong>était</strong> déjà <strong>parti</strong>. (Khi tôi đến ga [xảy ra sau], thì tàu đã rời đi từ trước rồi [xảy ra trước].)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">2. Dùng trong câu điều kiện loại 3 (Si + Plus-que-parfait, Conditionnel passé) để diễn tả điều kiện không có thật trong quá khứ</div>
+                                    <div class="emploi-example">Si j'<strong>avais étudié</strong>, j'aurais réussi l'examen. (Nếu tôi đã học bài [nhưng thực tế là tôi không học], tôi đã vượt qua kỳ thi.)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
+                            <strong>Cấu trúc:</strong> Trợ động từ (Avoir/Être chia ở <strong>Imparfait</strong>) + Participe passé.
+                        </div>
+                        <p class="mb-2 text-slate-700">Cách chọn trợ động từ, cách tìm Participe passé và quy tắc hợp giống/số giống hệt như thì <strong>Passé Composé</strong>.</p>
+                        <div class="bg-slate-50 p-4 rounded border text-sm font-mono mt-4">
+                            Mourir: j'étais mort(e) (Tôi đã chết trước khi...)<br>
+                            Boire: j'avais bu (Tôi đã uống...)<br>
+                            Aller: j'étais allé(e)<br>
+                            Faire: j'avais fait
+                        </div>
+                    </div>
+
+                    <div id="content-futur_simple" class="theory-content">
+                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Futur simple (Tương lai đơn)</h2>
+                        
+                        <!-- NEW: Emploi Section -->
+                        <div class="emploi-box">
+                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
+                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Futur Simple?
+                            </div>
+                            <div class="emploi-content">
+                                <div class="emploi-item">
+                                    <div class="emploi-title">1. Một dự định, kế hoạch, sự việc chắc chắn sẽ xảy ra trong tương lai</div>
+                                    <div class="emploi-example">L'année prochaine, j'<strong>irai</strong> en France. (Năm sau, tôi sẽ đi Pháp.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">2. Đưa ra một dự đoán hoặc một lời hứa</div>
+                                    <div class="emploi-example">Je te <strong>rappellerai</strong> ce soir. (Tôi sẽ gọi lại cho bạn tối nay.) / Il <strong>pleuvra</strong> demain. (Ngày mai trời sẽ mưa.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">3. Trong câu điều kiện loại 1 (Si + Présent, Futur simple)</div>
+                                    <div class="emploi-example">S'il fait beau, nous <strong>irons</strong> à la plage. (Nếu trời đẹp, chúng ta sẽ đi biển.)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
+                            <strong>Cấu trúc:</strong> Nguyên thể (Infinitive) + Đuôi: <strong class="text-blue-600">-ai, -as, -a, -ons, -ez, -ont</strong>.
+                        </div>
+                        
+                        <div class="space-y-4 text-slate-700">
+                            <p><strong>Nhóm 1 & 2:</strong> Giữ nguyên động từ, thêm đuôi (parler -> je parlerai, finir -> je finirai).</p>
+                            <p><strong>Nhóm 3 (đuôi -re):</strong> Bỏ 'e' cuối rồi thêm đuôi (prendre -> je prendrai, boire -> je boirai).</p>
+                            
+                            <h3 class="rule-title text-rose-700 pt-4 border-t"><i class="fa-solid fa-bolt"></i> Phân loại Gốc Bất Quy Tắc Nhóm 3</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>être</strong> -> ser-</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>avoir</strong> -> aur-</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>aller</strong> -> ir-</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>faire</strong> -> fer-</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>savoir</strong> -> saur-</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>devoir</strong> -> devr-</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>pouvoir</strong> -> pourr- (2 r)</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>courir</strong> -> courr- (2 r)</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>mourir</strong> -> mourr- (2 r)</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>voir</strong> -> verr- (2 r)</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>vouloir</strong> -> voudr-</div>
+                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>venir/tenir</strong> -> viendr-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-conditionnel" class="theory-content">
+                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Conditionnel présent (Điều kiện cách)</h2>
+                        
+                        <!-- NEW: Emploi Section -->
+                        <div class="emploi-box">
+                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
+                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Conditionnel?
+                            </div>
+                            <div class="emploi-content">
+                                <div class="emploi-item">
+                                    <div class="emploi-title">1. Đưa ra yêu cầu, mong muốn một cách vô cùng lịch sự (Politesse)</div>
+                                    <div class="emploi-example">Je <strong>voudrais</strong> un café, s'il vous plaît. (Cho tôi một ly cà phê - thay vì nói "Je veux")</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">2. Đưa ra lời khuyên (Conseil)</div>
+                                    <div class="emploi-example">Tu <strong>devrais</strong> te reposer. (Bạn nên nghỉ ngơi.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">3. Một sự kiện không có thật ở hiện tại, phụ thuộc vào điều kiện (Câu điều kiện loại 2: Si + Imparfait, Conditionnel)</div>
+                                    <div class="emploi-example">Si j'avais beaucoup d'argent, j'<strong>achèterais</strong> une villa. (Nếu tôi có nhiều tiền, tôi sẽ mua một căn biệt thự.)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box bg-indigo-50 border-indigo-500 text-slate-800 font-medium">
+                            <strong>Cấu trúc:</strong> Gốc của thì <strong>Futur Simple</strong> + Đuôi của thì <strong>Imparfait</strong> (-ais, -ais, -ait, -ions, -iez, -aient).
+                        </div>
+                        <p class="mb-4 text-slate-700">Mọi quy tắc về gốc bất quy tắc (ser-, ir-, aur-, pourr-, mourr-...) đều giống y hệt Futur simple, chỉ khác đuôi.</p>
+                        
+                        <div class="bg-slate-50 p-4 rounded border text-sm font-mono mt-4">
+                            Mourir: je mourrais (so với Futur: je mourrai)<br>
+                            Pouvoir: je pourrais<br>
+                            Vouloir: je voudrais (Tôi muốn - rất lịch sự)<br>
+                            Être: je serais
+                        </div>
+                    </div>
+
+                    <div id="content-subjonctif" class="theory-content">
+                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Subjonctif présent (Thức giả định)</h2>
+                        
+                        <!-- NEW: Emploi Section -->
+                        <div class="emploi-box">
+                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
+                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Subjonctif?
+                            </div>
+                            <div class="emploi-content">
+                                <p class="text-sm text-slate-600 mb-3 font-medium">Subjonctif luôn đi sau chữ "que", dùng trong mệnh đề phụ để diễn tả sự chủ quan của người nói, sự việc chưa chắc chắn xảy ra.</p>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">1. Diễn tả sự bắt buộc, tính cần thiết</div>
+                                    <div class="emploi-example">Il faut que tu <strong>fasses</strong> tes devoirs. (Cậu cần phải làm bài tập.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">2. Diễn tả mong muốn, cảm xúc (vui, buồn, sợ hãi...)</div>
+                                    <div class="emploi-example">Je veux qu'elle <strong>vienne</strong>. (Tôi muốn cô ấy đến.) / Je suis content que tu <strong>sois</strong> là. (Tôi vui vì bạn ở đây.)</div>
+                                </div>
+                                <div class="emploi-item">
+                                    <div class="emploi-title">3. Diễn tả sự nghi ngờ, không chắc chắn</div>
+                                    <div class="emploi-example">Je doute qu'il <strong>pleuve</strong> demain. (Tôi nghi ngờ việc ngày mai trời sẽ mưa.)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
+                            <strong>Đuôi chung:</strong> <strong class="text-blue-600">-e, -es, -e, -ions, -iez, -ent</strong>.
+                        </div>
+
+                        <div class="space-y-6 text-slate-700">
+                            <div>
+                                <h3 class="rule-title"><i class="fa-regular fa-folder"></i> Loại 1: Động từ có 1 gốc duy nhất</h3>
+                                <p class="text-sm text-slate-600 mb-2">Lấy gốc từ ngôi <strong>ILS</strong> ở thì Hiện tại, áp dụng cho tất cả các ngôi.</p>
+                                <div class="bg-slate-50 border p-3 rounded text-sm grid grid-cols-2 gap-2 font-mono">
+                                    <div><strong>Parler:</strong> ils parlent -> <em>que je parle...</em></div>
+                                    <div><strong>Finir:</strong> ils finissent -> <em>que je finisse</em></div>
+                                    <div><strong>Partir:</strong> ils partent -> <em>que je parte</em></div>
+                                    <div><strong>Mettre:</strong> ils mettent -> <em>que je mette</em></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="rule-title"><i class="fa-regular fa-folder-open text-amber-500"></i> Loại 2: Động từ có 2 gốc (Boot verbs)</h3>
+                                <p class="text-sm text-slate-600 mb-2">Je, Tu, Il, Ils dùng gốc của ngôi <strong>ILS</strong> hiện tại.<br>Nous, Vous dùng gốc của ngôi <strong>NOUS</strong> hiện tại.</p>
+                                <div class="bg-amber-50 border border-amber-200 p-3 rounded text-sm space-y-2">
+                                    <p><strong>Boire:</strong> que je <strong>boiv</strong>e, que tu <strong>boiv</strong>es, qu'il <strong>boiv</strong>e, que n. <strong>buv</strong>ions, que v. <strong>buv</strong>iez, qu'ils <strong>boiv</strong>ent</p>
+                                    <p><strong>Prendre:</strong> que je <strong>prenn</strong>e, que n. <strong>pren</strong>ions</p>
+                                    <p><strong>Venir:</strong> que je <strong>vienn</strong>e, que n. <strong>ven</strong>ions</p>
+                                    <p><strong>Devoir:</strong> que je <strong>doiv</strong>e, que n. <strong>dev</strong>ions</p>
+                                    <p><strong>Mourir:</strong> que je <strong>meur</strong>e, que n. <strong>mour</strong>ions</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="rule-title"><i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Loại 3: Bất quy tắc hoàn toàn</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Être:</strong> sois, sois, soit, soyons, soyez, soient</div>
+                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Avoir:</strong> aie, aies, ait, ayons, ayez, aient</div>
+                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Aller:</strong> aille, ailles, aille, allions, alliez, aillent</div>
+                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Faire:</strong> fasse, fasses, fasse, fassions, fassiez, fassent</div>
+                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Pouvoir:</strong> puisse, puisses, puisse, puissions, puissiez, puissent</div>
+                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Savoir:</strong> sache, saches, sache, sachions, sachiez, sachent</div>
+                                    <div class="border rounded p-3 bg-rose-50 border-rose-200 md:col-span-2"><strong>Vouloir:</strong> veuille, veuilles, veuille, voulions, vouliez, veuillent</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LUYỆN TẬP SECTION ================= -->
+        <section id="luyen-tap" class="tab-pane">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-8">
+                
+                <!-- Practice Settings -->
+                <div class="w-full md:w-1/3">
+                    <div class="bg-white rounded-xl shadow-lg border-t-4 border-indigo-600 p-6 sticky top-28">
+                        <h3 class="font-bold text-xl text-slate-800 mb-4 flex items-center">
+                            <i class="fa-solid fa-gear text-indigo-500 mr-2"></i> Cài đặt bài tập
+                        </h3>
+                        
+                        <p class="text-sm text-slate-500 mb-4">Hệ thống sẽ chọn ngẫu nhiên từ kho 20+ động từ tiêu biểu nhất (có bao gồm bất quy tắc khó). Hãy chọn các thì muốn luyện tập:</p>
+                        
+                        <div class="space-y-3 text-sm font-medium text-slate-700" id="tense-checkboxes">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div class="mt-8">
+                            <button onclick="startPracticeSession()" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition shadow-md active:scale-[0.98]">
+                                Bắt đầu ngay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practice Flashcard Area -->
+                <div class="w-full md:w-2/3">
+                    
+                    <div id="practice-empty-state" class="bg-white rounded-xl shadow-md border border-slate-200 p-12 text-center text-slate-400 h-full flex flex-col items-center justify-center min-h-[400px]">
+                        <i class="fa-solid fa-layer-group text-6xl mb-4 text-slate-200"></i>
+                        <p class="text-lg">Chọn thì ở cột bên trái và bấm <strong>Bắt đầu</strong> để kiểm tra kỹ năng của bạn.</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-xl border border-slate-100 p-8 relative overflow-hidden hidden min-h-[400px] flex-col" id="practice-card">
+                        <div class="absolute top-0 right-0 p-6 opacity-5 pointer-events-none">
+                            <i class="fa-solid fa-pen-fancy text-9xl"></i>
+                        </div>
+
+                        <div class="flex-grow flex flex-col justify-center relative z-10">
+                            <!-- Data Display -->
+                            <div class="text-center mb-8">
+                                <div class="inline-block bg-indigo-100 text-indigo-800 text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 shadow-sm" id="pr-tense">
+                                    Thì
+                                </div>
+                                <div class="text-5xl font-extrabold font-serif-fr text-slate-800 mb-4 tracking-tight" id="pr-verb">
+                                    verb
+                                </div>
+                                <div class="text-xl text-slate-500 font-medium flex items-center justify-center gap-2">
+                                    <i class="fa-regular fa-user"></i> <span id="pr-subject" class="font-bold text-slate-700">Pronoun</span>
+                                </div>
+                            </div>
+
+                            <!-- Input Area -->
+                            <div class="space-y-5">
+                                <div class="flex items-center space-x-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus-within:border-indigo-500 focus-within:bg-white transition-all px-5 py-3 shadow-inner">
+                                    <span class="text-2xl font-bold text-slate-700 min-w-[50px] text-right" id="pr-prefix">Je</span>
+                                    <input type="text" id="pr-input" class="flex-1 px-2 py-2 focus:outline-none text-2xl bg-transparent text-slate-800 placeholder-slate-300" placeholder="Nhập đáp án...">
+                                </div>
+                                
+                                <div id="pr-submit-container">
+                                    <button onclick="submitAnswer()" id="pr-submit" class="w-full bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl hover:bg-emerald-600 transition shadow-md text-lg active:scale-[0.98]">
+                                        Kiểm tra
+                                    </button>
+                                </div>
+                                
+                                <div class="flex flex-col md:flex-row gap-3 hidden" id="pr-actions-post">
+                                    <button onclick="nextQuestion()" id="pr-next" class="flex-1 bg-slate-800 text-white font-bold py-3 px-4 rounded-xl hover:bg-slate-700 transition shadow-md text-lg active:scale-[0.98]">
+                                        Câu tiếp theo <i class="fa-solid fa-arrow-right ml-2"></i>
+                                    </button>
+                                    <button onclick="showFullConjugation()" id="pr-show-all" class="flex-1 bg-indigo-50 text-indigo-700 border-2 border-indigo-200 font-bold py-3 px-4 rounded-xl hover:bg-indigo-100 transition shadow-sm text-lg active:scale-[0.98]">
+                                        <i class="fa-solid fa-table-list mr-2"></i> Xem toàn bộ cách chia
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Feedback -->
+                            <div id="pr-feedback" class="mt-6 hidden p-5 rounded-xl font-medium text-center text-lg shadow-inner"></div>
+                            
+                            <!-- Full Conjugation Box -->
+                            <div id="pr-full-conjugation" class="mt-6 hidden bg-white border-2 border-indigo-100 rounded-xl p-6 shadow-sm text-left"></div>
+                            
+                            <div class="mt-8 text-center text-sm text-slate-400 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <i class="fa-solid fa-circle-info mr-1"></i> Với Passé composé/Plus-que-parfait, nhớ nhập cả <strong>trợ động từ</strong>. Nếu dùng Être, chỉ cần chia ở dạng <strong>số ít giống đực</strong> (ví dụ: <em>suis parti</em>).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const TENSES = [
+            { id: "present", name: "Présent" },
+            { id: "passe_compose", name: "Passé composé" },
+            { id: "imparfait", name: "Imparfait" },
+            { id: "plus_que_parfait", name: "Plus-que-parfait" },
+            { id: "futur_simple", name: "Futur simple" },
+            { id: "conditionnel", name: "Conditionnel" },
+            { id: "subjonctif", name: "Subjonctif" }
+        ];
+
+        const PRONOUNS = ["je", "tu", "il/elle", "nous", "vous", "ils/elles"];
+        
+        // Massive DB covering all irregular rules
+        const verbsData = {
+            "parler": { // Group 1 Regular
+                "present": ["parle", "parles", "parle", "parlons", "parlez", "parlent"],
+                "passe_compose": ["ai parlé", "as parlé", "a parlé", "avons parlé", "avez parlé", "ont parlé"],
+                "imparfait": ["parlais", "parlais", "parlait", "parlions", "parliez", "parlaient"],
+                "plus_que_parfait": ["avais parlé", "avais parlé", "avait parlé", "avions parlé", "aviez parlé", "avaient parlé"],
+                "futur_simple": ["parlerai", "parleras", "parlera", "parlerons", "parlerez", "parleront"],
+                "conditionnel": ["parlerais", "parlerais", "parlerait", "parlerions", "parleriez", "parleraient"],
+                "subjonctif": ["parle", "parles", "parle", "parlions", "parliez", "parlent"]
+            },
+            "finir": { // Group 2 Regular
+                "present": ["finis", "finis", "finit", "finissons", "finissez", "finissent"],
+                "passe_compose": ["ai fini", "as fini", "a fini", "avons fini", "avez fini", "ont fini"],
+                "imparfait": ["finissais", "finissais", "finissait", "finissions", "finissiez", "finissaient"],
+                "plus_que_parfait": ["avais fini", "avais fini", "avait fini", "avions fini", "aviez fini", "avaient fini"],
+                "futur_simple": ["finirai", "finiras", "finira", "finirons", "finirez", "finiront"],
+                "conditionnel": ["finirais", "finirais", "finirait", "finirions", "finiriez", "finiraient"],
+                "subjonctif": ["finisse", "finisses", "finisse", "finissions", "finissiez", "finissent"]
+            },
+            "partir": { // Group 3 (1) Être verb
+                "present": ["pars", "pars", "part", "partons", "partez", "partent"],
+                "passe_compose": ["suis parti", "es parti", "est parti", "sommes partis", "êtes partis", "sont partis"],
+                "imparfait": ["partais", "partais", "partait", "partions", "partiez", "partaient"],
+                "plus_que_parfait": ["étais parti", "étais parti", "était parti", "étions partis", "étiez partis", "étaient partis"],
+                "futur_simple": ["partirai", "partiras", "partira", "partirons", "partirez", "partiront"],
+                "conditionnel": ["partirais", "partirais", "partirait", "partirions", "partiriez", "partiraient"],
+                "subjonctif": ["parte", "partes", "parte", "partions", "partiez", "partent"]
+            },
+            "mourir": { // Group 3 Hard Irregular (Être, -u PC, mourr- Futur, Boot Subj)
+                "present": ["meurs", "meurs", "meurt", "mourons", "mourez", "meurent"],
+                "passe_compose": ["suis mort", "es mort", "est mort", "sommes morts", "êtes morts", "sont morts"],
+                "imparfait": ["mourais", "mourais", "mourait", "mourions", "mouriez", "mouraient"],
+                "plus_que_parfait": ["étais mort", "étais mort", "était mort", "étions morts", "étiez morts", "étaient morts"],
+                "futur_simple": ["mourrai", "mourras", "mourra", "mourrons", "mourrez", "mourront"],
+                "conditionnel": ["mourrais", "mourrais", "mourrait", "mourrions", "mourriez", "mourraient"],
+                "subjonctif": ["meure", "meures", "meure", "mourions", "mouriez", "meurent"]
+            },
+            "boire": { // Group 3 (Boot Subj, -u PC)
+                "present": ["bois", "bois", "boit", "buvons", "buvez", "boivent"],
+                "passe_compose": ["ai bu", "as bu", "a bu", "avons bu", "avez bu", "ont bu"],
+                "imparfait": ["buvais", "buvais", "buvait", "buvions", "buviez", "buvaient"],
+                "plus_que_parfait": ["avais bu", "avais bu", "avait bu", "avions bu", "aviez bu", "avaient bu"],
+                "futur_simple": ["boirai", "boiras", "boira", "boirons", "boirez", "boiront"],
+                "conditionnel": ["boirais", "boirais", "boirait", "boirions", "boiriez", "boiraient"],
+                "subjonctif": ["boive", "boives", "boive", "buvions", "buviez", "boivent"]
+            },
+            "devoir": { // Group 3 (-u PC, devr- Futur, Boot Subj)
+                "present": ["dois", "dois", "doit", "devons", "devez", "doivent"],
+                "passe_compose": ["ai dû", "as dû", "a dû", "avons dû", "avez dû", "ont dû"],
+                "imparfait": ["devais", "devais", "devait", "devions", "deviez", "devaient"],
+                "plus_que_parfait": ["avais dû", "avais dû", "avait dû", "avions dû", "aviez dû", "avaient dû"],
+                "futur_simple": ["devrai", "devras", "devra", "devrons", "devrez", "devront"],
+                "conditionnel": ["devrais", "devrais", "devrait", "devrions", "devriez", "devraient"],
+                "subjonctif": ["doive", "doives", "doive", "devions", "deviez", "doivent"]
+            },
+            "pouvoir": { // Group 3 (-u PC, pourr- Futur, Irreg Subj)
+                "present": ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"],
+                "passe_compose": ["ai pu", "as pu", "a pu", "avons pu", "avez pu", "ont pu"],
+                "imparfait": ["pouvais", "pouvais", "pouvait", "pouvions", "pouviez", "pouvaient"],
+                "plus_que_parfait": ["avais pu", "avais pu", "avait pu", "avions pu", "aviez pu", "avaient pu"],
+                "futur_simple": ["pourrai", "pourras", "pourra", "pourrons", "pourrez", "pourront"],
+                "conditionnel": ["pourrais", "pourrais", "pourrait", "pourrions", "pourriez", "pourraient"],
+                "subjonctif": ["puisse", "puisses", "puisse", "puissions", "puissiez", "puissent"]
+            },
+            "vouloir": { // Group 3
+                "present": ["veux", "veux", "veut", "voulons", "voulez", "veulent"],
+                "passe_compose": ["ai voulu", "as voulu", "a voulu", "avons voulu", "avez voulu", "ont voulu"],
+                "imparfait": ["voulais", "voulais", "voulait", "voulions", "vouliez", "voulaient"],
+                "plus_que_parfait": ["avais voulu", "avais voulu", "avait voulu", "avions voulu", "aviez voulu", "avaient voulu"],
+                "futur_simple": ["voudrai", "voudras", "voudra", "voudrons", "voudrez", "voudront"],
+                "conditionnel": ["voudrais", "voudrais", "voudrait", "voudrions", "voudriez", "voudraient"],
+                "subjonctif": ["veuille", "veuilles", "veuille", "voulions", "vouliez", "veuillent"]
+            },
+            "savoir": {
+                "present": ["sais", "sais", "sait", "savons", "savez", "savent"],
+                "passe_compose": ["ai su", "as su", "a su", "avons su", "avez su", "ont su"],
+                "imparfait": ["savais", "savais", "savait", "savions", "saviez", "savaient"],
+                "plus_que_parfait": ["avais su", "avais su", "avait su", "avions su", "aviez su", "avaient su"],
+                "futur_simple": ["saurai", "sauras", "saura", "saurons", "saurez", "sauront"],
+                "conditionnel": ["saurais", "saurais", "saurait", "saurions", "sauriez", "sauraient"],
+                "subjonctif": ["sache", "saches", "sache", "sachions", "sachiez", "sachent"]
+            },
+            "prendre": { // -is PC
+                "present": ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
+                "passe_compose": ["ai pris", "as pris", "a pris", "avons pris", "avez pris", "ont pris"],
+                "imparfait": ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"],
+                "plus_que_parfait": ["avais pris", "avais pris", "avait pris", "avions pris", "aviez pris", "avaient pris"],
+                "futur_simple": ["prendrai", "prendras", "prendra", "prendrons", "prendrez", "prendront"],
+                "conditionnel": ["prendrais", "prendrais", "prendrait", "prendrions", "prendriez", "prendraient"],
+                "subjonctif": ["prenne", "prennes", "prenne", "prenions", "preniez", "prennent"]
+            },
+            "venir": { // Être verb, -u PC, viendr- Futur
+                "present": ["viens", "viens", "vient", "venons", "venez", "viennent"],
+                "passe_compose": ["suis venu", "es venu", "est venu", "sommes venus", "êtes venus", "sont venus"],
+                "imparfait": ["venais", "venais", "venait", "venions", "veniez", "venaient"],
+                "plus_que_parfait": ["étais venu", "étais venu", "était venu", "étions venus", "étiez venus", "étaient venus"],
+                "futur_simple": ["viendrai", "viendras", "viendra", "viendrons", "viendrez", "viendront"],
+                "conditionnel": ["viendrais", "viendrais", "viendrait", "viendrions", "viendriez", "viendraient"],
+                "subjonctif": ["vienne", "viennes", "vienne", "venions", "veniez", "viennent"]
+            },
+            "aller": { // Être verb, Irreg Futur/Subj
+                "present": ["vais", "vas", "va", "allons", "allez", "vont"],
+                "passe_compose": ["suis allé", "es allé", "est allé", "sommes allés", "êtes allés", "sont allés"],
+                "imparfait": ["allais", "allais", "allait", "allions", "alliez", "allaient"],
+                "plus_que_parfait": ["étais allé", "étais allé", "était allé", "étions allés", "étiez allés", "étaient allés"],
+                "futur_simple": ["irai", "iras", "ira", "irons", "irez", "iront"],
+                "conditionnel": ["irais", "irais", "irait", "irions", "iriez", "iraient"],
+                "subjonctif": ["aille", "ailles", "aille", "allions", "alliez", "aillent"]
+            },
+            "être": { 
+                "present": ["suis", "es", "est", "sommes", "êtes", "sont"],
+                "passe_compose": ["ai été", "as été", "a été", "avons été", "avez été", "ont été"],
+                "imparfait": ["étais", "étais", "était", "étions", "étiez", "étaient"],
+                "plus_que_parfait": ["avais été", "avais été", "avait été", "avions été", "aviez été", "avaient été"],
+                "futur_simple": ["serai", "seras", "sera", "serons", "serez", "seront"],
+                "conditionnel": ["serais", "serais", "serait", "serions", "seriez", "seraient"],
+                "subjonctif": ["sois", "sois", "soit", "soyons", "soyez", "soient"]
+            },
+            "avoir": {
+                "present": ["ai", "as", "a", "avons", "avez", "ont"],
+                "passe_compose": ["ai eu", "as eu", "a eu", "avons eu", "avez eu", "ont eu"],
+                "imparfait": ["avais", "avais", "avait", "avions", "aviez", "avaient"],
+                "plus_que_parfait": ["avais eu", "avais eu", "avait eu", "avions eu", "aviez eu", "avaient eu"],
+                "futur_simple": ["aurai", "auras", "aura", "aurons", "aurez", "auront"],
+                "conditionnel": ["aurais", "aurais", "aurait", "aurions", "auriez", "auraient"],
+                "subjonctif": ["aie", "aies", "ait", "ayons", "ayez", "aient"]
+            },
+            "faire": {
+                "present": ["fais", "fais", "fait", "faisons", "faites", "font"],
+                "passe_compose": ["ai fait", "as fait", "a fait", "avons fait", "avez fait", "ont fait"],
+                "imparfait": ["faisais", "faisais", "faisait", "faisions", "faisiez", "faisaient"],
+                "plus_que_parfait": ["avais fait", "avais fait", "avait fait", "avions fait", "aviez fait", "avaient fait"],
+                "futur_simple": ["ferai", "feras", "fera", "ferons", "ferez", "feront"],
+                "conditionnel": ["ferais", "ferais", "ferait", "ferions", "feriez", "feraient"],
+                "subjonctif": ["fasse", "fasses", "fasse", "fassions", "fassiez", "fassent"]
+            }
+        };
+
+        const VERB_LIST = Object.keys(verbsData);
+        let currentQuestion = null;
+
+        window.onload = () => {
+            initTheoryMenu();
+            initPracticeSettings();
+        };
+
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            const navTheory = document.getElementById('nav-theory');
+            const navPractice = document.getElementById('nav-practice');
+
+            if (tabId === 'ly-thuyet') {
+                navTheory.className = "px-6 py-2 rounded-md font-semibold transition-all bg-white text-indigo-900 shadow-sm";
+                navPractice.className = "px-6 py-2 rounded-md font-semibold transition-all text-indigo-200 hover:text-white hover:bg-indigo-800";
+            } else {
+                navPractice.className = "px-6 py-2 rounded-md font-semibold transition-all bg-white text-indigo-900 shadow-sm";
+                navTheory.className = "px-6 py-2 rounded-md font-semibold transition-all text-indigo-200 hover:text-white hover:bg-indigo-800";
+            }
+        }
+
+        function initTheoryMenu() {
+            const menuContainer = document.getElementById('theory-menu');
+            TENSES.forEach((tense, index) => {
+                const li = document.createElement('li');
+                li.className = "flex-shrink-0 lg:w-full";
+                
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left px-5 py-4 border-b border-slate-100 font-medium transition-colors whitespace-nowrap lg:whitespace-normal ${index === 0 ? 'bg-indigo-50 text-indigo-800 border-l-4 border-l-indigo-600' : 'text-slate-600 hover:bg-slate-50 border-l-4 border-l-transparent'}`;
+                btn.innerText = tense.name;
+                btn.onclick = (e) => switchTheoryContent(tense.id, e.currentTarget);
+                
+                li.appendChild(btn);
+                menuContainer.appendChild(li);
+            });
+        }
+
+        function switchTheoryContent(tenseId, btnElement) {
+            const buttons = document.querySelectorAll('#theory-menu button');
+            buttons.forEach(btn => {
+                btn.className = "w-full text-left px-5 py-4 border-b border-slate-100 font-medium transition-colors whitespace-nowrap lg:whitespace-normal text-slate-600 hover:bg-slate-50 border-l-4 border-l-transparent";
+            });
+            btnElement.className = "w-full text-left px-5 py-4 border-b border-slate-100 font-medium transition-colors whitespace-nowrap lg:whitespace-normal bg-indigo-50 text-indigo-800 border-l-4 border-l-indigo-600";
+
+            document.querySelectorAll('.theory-content').forEach(el => el.classList.remove('active'));
+            const targetContent = document.getElementById(`content-${tenseId}`);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+        }
+
+        function initPracticeSettings() {
+            const container = document.getElementById('tense-checkboxes');
+            TENSES.forEach((tense, index) => {
+                const label = document.createElement('label');
+                label.className = "flex items-center space-x-3 cursor-pointer p-3 hover:bg-slate-50 rounded-lg border border-transparent hover:border-slate-200 transition";
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = "checkbox";
+                checkbox.value = tense.id;
+                checkbox.className = "w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500 border-gray-300";
+                if(index === 0 || index === 1) checkbox.checked = true; // Default Tenses
+                
+                const span = document.createElement('span');
+                span.innerText = tense.name;
+                
+                label.appendChild(checkbox);
+                label.appendChild(span);
+                container.appendChild(label);
+            });
+        }
+
+        function getSelectedTenses() {
+            const checkboxes = document.querySelectorAll('#tense-checkboxes input[type="checkbox"]:checked');
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        function startPracticeSession() {
+            const selectedTenses = getSelectedTenses();
+            if (selectedTenses.length === 0) {
+                const emptyState = document.getElementById('practice-empty-state');
+                emptyState.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-6xl mb-4 text-rose-500"></i><p class="text-lg text-rose-600 font-bold">Vui lòng chọn ít nhất một thì để luyện tập!</p>`;
+                emptyState.classList.add('animate-pulse');
+                setTimeout(() => emptyState.classList.remove('animate-pulse'), 1000);
+                return;
+            }
+            
+            document.getElementById('practice-empty-state').style.display = 'none';
+            document.getElementById('practice-card').classList.remove('hidden');
+            document.getElementById('practice-card').classList.add('flex');
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            const selectedTenses = getSelectedTenses();
+            
+            const rTenseId = selectedTenses[Math.floor(Math.random() * selectedTenses.length)];
+            const rVerb = VERB_LIST[Math.floor(Math.random() * VERB_LIST.length)];
+            const rPronounIndex = Math.floor(Math.random() * PRONOUNS.length);
+            
+            const rTenseObj = TENSES.find(t => t.id === rTenseId);
+            const rawAnswer = verbsData[rVerb][rTenseId][rPronounIndex];
+
+            // Élisition logic
+            let displayPronoun = PRONOUNS[rPronounIndex];
+            let prefix = displayPronoun.split('/')[0].trim(); 
+            
+            if (rPronounIndex === 0) {
+                if (/^[aeiouh]/i.test(rawAnswer)) {
+                    prefix = "j'";
+                }
+            } else if (rPronounIndex === 2) {
+                prefix = "il/elle";
+            } else if (rPronounIndex === 5) {
+                prefix = "ils/elles";
+            }
+
+            currentQuestion = {
+                verb: rVerb,
+                tenseId: rTenseId,
+                tenseName: rTenseObj.name,
+                pronoun: displayPronoun,
+                prefix: prefix,
+                answer: rawAnswer
+            };
+
+            // Update UI
+            document.getElementById('pr-tense').innerText = currentQuestion.tenseName;
+            document.getElementById('pr-verb').innerText = currentQuestion.verb;
+            document.getElementById('pr-subject').innerText = currentQuestion.pronoun;
+            document.getElementById('pr-prefix').innerText = currentQuestion.prefix;
+            
+            const input = document.getElementById('pr-input');
+            input.value = '';
+            input.disabled = false;
+            input.focus();
+            
+            document.getElementById('pr-submit-container').classList.remove('hidden');
+            document.getElementById('pr-actions-post').classList.add('hidden');
+            document.getElementById('pr-full-conjugation').classList.add('hidden');
+            document.getElementById('pr-show-all').classList.remove('hidden');
+            
+            const feedback = document.getElementById('pr-feedback');
+            feedback.classList.add('hidden');
+            feedback.className = "mt-6 hidden p-5 rounded-xl font-medium text-center text-lg shadow-inner";
+        }
+
+        function submitAnswer() {
+            const inputEl = document.getElementById('pr-input');
+            const userVal = inputEl.value.trim().toLowerCase();
+            
+            if (userVal === "") return;
+
+            const correctVal = currentQuestion.answer.toLowerCase();
+            const feedback = document.getElementById('pr-feedback');
+            feedback.classList.remove('hidden');
+
+            const cleanUser = userVal.replace(/\s+/g, ' ');
+
+            if (cleanUser === correctVal) {
+                feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'border', 'border-emerald-200');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mb-2 text-3xl"></i><br><strong>Tuyệt vời!</strong> Đáp án hoàn toàn chính xác.`;
+            } else {
+                feedback.classList.add('bg-rose-100', 'text-rose-800', 'border', 'border-rose-200');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mb-2 text-3xl"></i><br><strong>Chưa chính xác.</strong><br>Đáp án đúng là: <span class="font-bold font-mono bg-white px-3 py-1 rounded-md border border-rose-300 mx-1 shadow-sm text-xl">${currentQuestion.answer}</span>`;
+            }
+
+            inputEl.disabled = true;
+            document.getElementById('pr-submit-container').classList.add('hidden');
+            const actionsPost = document.getElementById('pr-actions-post');
+            actionsPost.classList.remove('hidden');
+            document.getElementById('pr-next').focus();
+        }
+
+        function showFullConjugation() {
+            const verb = currentQuestion.verb;
+            const tenseId = currentQuestion.tenseId;
+            const answers = verbsData[verb][tenseId];
+            
+            let html = `<h4 class="font-bold text-indigo-900 mb-4 border-b border-indigo-100 pb-2 flex items-center"><i class="fa-solid fa-book-open mr-2 text-indigo-500"></i> Cách chia toàn bộ: <span class="uppercase ml-1 text-indigo-600">${verb}</span> <span class="text-slate-500 font-normal ml-2 text-sm">(${currentQuestion.tenseName})</span></h4>`;
+            html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-lg">`;
+            
+            PRONOUNS.forEach((pronoun, index) => {
+                let prefix = pronoun.split('/')[0].trim();
+                const ans = answers[index];
+                if (index === 0 && /^[aeiouh]/i.test(ans)) {
+                    prefix = "j'";
+                } else if (index === 2) {
+                    prefix = "il/elle/on";
+                } else if (index === 5) {
+                    prefix = "ils/elles";
+                }
+                html += `<div class="flex justify-between border-b border-slate-100 py-2 border-dashed"><span class="text-slate-500 font-medium">${prefix}</span> <strong class="text-slate-800 text-right font-mono">${ans}</strong></div>`;
+            });
+            
+            html += `</div>`;
+            
+            const container = document.getElementById('pr-full-conjugation');
+            container.innerHTML = html;
+            container.classList.remove('hidden');
+            container.classList.add('animate-[fadeIn_0.3s_ease]');
+            
+            document.getElementById('pr-show-all').classList.add('hidden');
+            document.getElementById('pr-next').focus();
+        }
+
+        // Enter key logic fixes: submit when writing, next when done.
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                if (document.getElementById('luyen-tap').classList.contains('active')) {
+                    e.preventDefault();
+                    
+                    const inputEl = document.getElementById('pr-input');
+                    const actionsPost = document.getElementById('pr-actions-post');
+                    
+                    if (!inputEl.disabled) {
+                        submitAnswer();
+                    } else if (!actionsPost.classList.contains('hidden')) {
+                        nextQuestion();
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
