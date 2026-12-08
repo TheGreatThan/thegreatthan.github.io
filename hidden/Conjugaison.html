@@ -23,6 +23,18 @@
 
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        @keyframes hardShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            15%, 45%, 75% { transform: translateX(-10px) rotate(-1deg); }
+            30%, 60%, 90% { transform: translateX(10px) rotate(1deg); }
+        }
+        .shake-box { animation: shake 0.35s ease-in-out; }
+        .hard-shake-box { animation: hardShake 0.45s ease-in-out; }
 
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 4px; }
@@ -82,7 +94,6 @@
                     <div id="content-present" class="theory-content active">
                         <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Présent de l'indicatif (Hiện tại)</h2>
                         
-                        <!-- NEW: Emploi Section -->
                         <div class="emploi-box">
                             <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
                                 <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng thì Hiện tại?
@@ -176,7 +187,6 @@
                     <div id="content-passe_compose" class="theory-content">
                         <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Passé Composé (Quá khứ kép)</h2>
                         
-                        <!-- NEW: Emploi Section -->
                         <div class="emploi-box">
                             <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
                                 <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Passé Composé?
@@ -271,7 +281,6 @@
                     <div id="content-imparfait" class="theory-content">
                         <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Imparfait (Quá khứ chưa hoàn thành)</h2>
                         
-                        <!-- NEW: Emploi Section -->
                         <div class="emploi-box">
                             <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
                                 <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Imparfait?
@@ -317,7 +326,6 @@
                     <div id="content-plus_que_parfait" class="theory-content">
                         <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Plus-que-parfait (Tiền quá khứ)</h2>
                         
-                        <!-- NEW: Emploi Section -->
                         <div class="emploi-box">
                             <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
                                 <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Plus-que-parfait?
@@ -349,7 +357,6 @@
                     <div id="content-futur_simple" class="theory-content">
                         <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Futur simple (Tương lai đơn)</h2>
                         
-                        <!-- NEW: Emploi Section -->
                         <div class="emploi-box">
                             <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
                                 <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Futur Simple?
@@ -399,7 +406,6 @@
                     <div id="content-conditionnel" class="theory-content">
                         <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Conditionnel présent (Điều kiện cách)</h2>
                         
-                        <!-- NEW: Emploi Section -->
                         <div class="emploi-box">
                             <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
                                 <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Conditionnel?
@@ -436,7 +442,6 @@
                     <div id="content-subjonctif" class="theory-content">
                         <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Subjonctif présent (Thức giả định)</h2>
                         
-                        <!-- NEW: Emploi Section -->
                         <div class="emploi-box">
                             <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
                                 <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Subjonctif?
@@ -516,7 +521,7 @@
                             <i class="fa-solid fa-gear text-indigo-500 mr-2"></i> Cài đặt bài tập
                         </h3>
                         
-                        <p class="text-sm text-slate-500 mb-4">Hệ thống sẽ chọn ngẫu nhiên từ kho 20+ động từ tiêu biểu nhất (có bao gồm bất quy tắc khó). Hãy chọn các thì muốn luyện tập:</p>
+                        <p class="text-sm text-slate-500 mb-4">Hệ thống sẽ chọn ngẫu nhiên từ kho động từ tiêu biểu nhất (có bao gồm bất quy tắc khó). Hãy chọn các thì muốn luyện tập:</p>
                         
                         <div class="space-y-3 text-sm font-medium text-slate-700" id="tense-checkboxes">
                             <!-- Populated by JS -->
@@ -598,6 +603,36 @@
     </main>
 
     <script>
+        // =========================================================================
+        // 👇 KHU VỰC CHỈNH SỬA CÂU KHỊA (BẠN TỰ SỬA / THÊM BỚT Ở ĐÂY NHÉ!) 👇
+        // =========================================================================
+
+        // 1. Mức độ nhẹ nhàng (Khi sai 1 câu đầu tiên)
+        const NORMAL_RAGEBAIT = [
+            "Sao mi ngu z? 😭",
+            "Ủa alo? Tiếng Pháp chứ không phải tiếng sao Hỏa nha!",
+            "Não đi du lịch Paris rồi hả bạn ơi?",
+            "Ê khoan, bấm nhầm phím hay cố tình sai vậy?",
+            "Ổ bánh mì Baguette cũng phải rơi nước mắt trước đáp án này...",
+            "Chắc chắn là do bàn phím hư chứ không phải do bạn đúng không? 🤡",
+            "Tháp Eiffel nghe xong đáp án này cũng muốn nghiêng thêm vài độ!"
+        ];
+
+        // 2. Mức độ khịa GẮT (Khi sai từ 2 câu liên tiếp trở lên)
+        const HARSH_RAGEBAIT = [
+            "Sai 2 câu thông rồi đó! Học hành kiểu này chắc rớt môn từ vòng gửi xe luôn quá! 💀",
+            "Bấm qua tab Lý thuyết đọc lại đi má ơi, gõ bừa nữa máy tính bốc khói bây giờ!",
+            "Trình độ này chắc chỉ mới biết nói mỗi 'Bonjour' rồi đứng cười trừ thôi hả? 🤡",
+            "Mới đọc lý thuyết xong mà chữ trả hết cho thầy cô rồi à? Hỏi thật có biết chia động từ không z?",
+            "Chuỗi sai dài hơn cả sông Seine rồi bạn ơi, tỉnh táo lại giùm cái!",
+            "Người Pháp mà thấy bảng chia động từ của bạn chắc họ chuyển sang nói tiếng Việt luôn cho lẹ!",
+            "Thôi tắt máy đi ngủ cho khỏe, chứ thức mà chia kiểu này chỉ tổ đau mắt cái màn hình! 🔥"
+        ];
+
+        // =========================================================================
+        // 👆 HẾT KHU VỰC CHỈNH SỬA CÂU KHỊA 👆
+        // =========================================================================
+
         const TENSES = [
             { id: "present", name: "Présent" },
             { id: "passe_compose", name: "Passé composé" },
@@ -609,10 +644,14 @@
         ];
 
         const PRONOUNS = ["je", "tu", "il/elle", "nous", "vous", "ils/elles"];
+
+        let wrongStreak = 0;
+        let lastNormalIndex = -1;
+        let lastHarshIndex = -1;
         
         // Massive DB covering all irregular rules
         const verbsData = {
-            "parler": { // Group 1 Regular
+            "parler": {
                 "present": ["parle", "parles", "parle", "parlons", "parlez", "parlent"],
                 "passe_compose": ["ai parlé", "as parlé", "a parlé", "avons parlé", "avez parlé", "ont parlé"],
                 "imparfait": ["parlais", "parlais", "parlait", "parlions", "parliez", "parlaient"],
@@ -621,7 +660,7 @@
                 "conditionnel": ["parlerais", "parlerais", "parlerait", "parlerions", "parleriez", "parleraient"],
                 "subjonctif": ["parle", "parles", "parle", "parlions", "parliez", "parlent"]
             },
-            "finir": { // Group 2 Regular
+            "finir": {
                 "present": ["finis", "finis", "finit", "finissons", "finissez", "finissent"],
                 "passe_compose": ["ai fini", "as fini", "a fini", "avons fini", "avez fini", "ont fini"],
                 "imparfait": ["finissais", "finissais", "finissait", "finissions", "finissiez", "finissaient"],
@@ -630,7 +669,7 @@
                 "conditionnel": ["finirais", "finirais", "finirait", "finirions", "finiriez", "finiraient"],
                 "subjonctif": ["finisse", "finisses", "finisse", "finissions", "finissiez", "finissent"]
             },
-            "partir": { // Group 3 (1) Être verb
+            "partir": {
                 "present": ["pars", "pars", "part", "partons", "partez", "partent"],
                 "passe_compose": ["suis parti", "es parti", "est parti", "sommes partis", "êtes partis", "sont partis"],
                 "imparfait": ["partais", "partais", "partait", "partions", "partiez", "partaient"],
@@ -639,7 +678,7 @@
                 "conditionnel": ["partirais", "partirais", "partirait", "partirions", "partiriez", "partiraient"],
                 "subjonctif": ["parte", "partes", "parte", "partions", "partiez", "partent"]
             },
-            "mourir": { // Group 3 Hard Irregular (Être, -u PC, mourr- Futur, Boot Subj)
+            "mourir": {
                 "present": ["meurs", "meurs", "meurt", "mourons", "mourez", "meurent"],
                 "passe_compose": ["suis mort", "es mort", "est mort", "sommes morts", "êtes morts", "sont morts"],
                 "imparfait": ["mourais", "mourais", "mourait", "mourions", "mouriez", "mouraient"],
@@ -648,7 +687,7 @@
                 "conditionnel": ["mourrais", "mourrais", "mourrait", "mourrions", "mourriez", "mourraient"],
                 "subjonctif": ["meure", "meures", "meure", "mourions", "mouriez", "meurent"]
             },
-            "boire": { // Group 3 (Boot Subj, -u PC)
+            "boire": {
                 "present": ["bois", "bois", "boit", "buvons", "buvez", "boivent"],
                 "passe_compose": ["ai bu", "as bu", "a bu", "avons bu", "avez bu", "ont bu"],
                 "imparfait": ["buvais", "buvais", "buvait", "buvions", "buviez", "buvaient"],
@@ -657,7 +696,7 @@
                 "conditionnel": ["boirais", "boirais", "boirait", "boirions", "boiriez", "boiraient"],
                 "subjonctif": ["boive", "boives", "boive", "buvions", "buviez", "boivent"]
             },
-            "devoir": { // Group 3 (-u PC, devr- Futur, Boot Subj)
+            "devoir": {
                 "present": ["dois", "dois", "doit", "devons", "devez", "doivent"],
                 "passe_compose": ["ai dû", "as dû", "a dû", "avons dû", "avez dû", "ont dû"],
                 "imparfait": ["devais", "devais", "devait", "devions", "deviez", "devaient"],
@@ -666,7 +705,7 @@
                 "conditionnel": ["devrais", "devrais", "devrait", "devrions", "devriez", "devraient"],
                 "subjonctif": ["doive", "doives", "doive", "devions", "deviez", "doivent"]
             },
-            "pouvoir": { // Group 3 (-u PC, pourr- Futur, Irreg Subj)
+            "pouvoir": {
                 "present": ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"],
                 "passe_compose": ["ai pu", "as pu", "a pu", "avons pu", "avez pu", "ont pu"],
                 "imparfait": ["pouvais", "pouvais", "pouvait", "pouvions", "pouviez", "pouvaient"],
@@ -675,7 +714,7 @@
                 "conditionnel": ["pourrais", "pourrais", "pourrait", "pourrions", "pourriez", "pourraient"],
                 "subjonctif": ["puisse", "puisses", "puisse", "puissions", "puissiez", "puissent"]
             },
-            "vouloir": { // Group 3
+            "vouloir": {
                 "present": ["veux", "veux", "veut", "voulons", "voulez", "veulent"],
                 "passe_compose": ["ai voulu", "as voulu", "a voulu", "avons voulu", "avez voulu", "ont voulu"],
                 "imparfait": ["voulais", "voulais", "voulait", "voulions", "vouliez", "voulaient"],
@@ -693,7 +732,7 @@
                 "conditionnel": ["saurais", "saurais", "saurait", "saurions", "sauriez", "sauraient"],
                 "subjonctif": ["sache", "saches", "sache", "sachions", "sachiez", "sachent"]
             },
-            "prendre": { // -is PC
+            "prendre": {
                 "present": ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
                 "passe_compose": ["ai pris", "as pris", "a pris", "avons pris", "avez pris", "ont pris"],
                 "imparfait": ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"],
@@ -702,7 +741,7 @@
                 "conditionnel": ["prendrais", "prendrais", "prendrait", "prendrions", "prendriez", "prendraient"],
                 "subjonctif": ["prenne", "prennes", "prenne", "prenions", "preniez", "prennent"]
             },
-            "venir": { // Être verb, -u PC, viendr- Futur
+            "venir": {
                 "present": ["viens", "viens", "vient", "venons", "venez", "viennent"],
                 "passe_compose": ["suis venu", "es venu", "est venu", "sommes venus", "êtes venus", "sont venus"],
                 "imparfait": ["venais", "venais", "venait", "venions", "veniez", "venaient"],
@@ -711,7 +750,7 @@
                 "conditionnel": ["viendrais", "viendrais", "viendrait", "viendrions", "viendriez", "viendraient"],
                 "subjonctif": ["vienne", "viennes", "vienne", "venions", "veniez", "viennent"]
             },
-            "aller": { // Être verb, Irreg Futur/Subj
+            "aller": {
                 "present": ["vais", "vas", "va", "allons", "allez", "vont"],
                 "passe_compose": ["suis allé", "es allé", "est allé", "sommes allés", "êtes allés", "sont allés"],
                 "imparfait": ["allais", "allais", "allait", "allions", "alliez", "allaient"],
@@ -813,7 +852,7 @@
                 checkbox.type = "checkbox";
                 checkbox.value = tense.id;
                 checkbox.className = "w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500 border-gray-300";
-                if(index === 0 || index === 1) checkbox.checked = true; // Default Tenses
+                if(index === 0 || index === 1) checkbox.checked = true;
                 
                 const span = document.createElement('span');
                 span.innerText = tense.name;
@@ -839,6 +878,7 @@
                 return;
             }
             
+            wrongStreak = 0;
             document.getElementById('practice-empty-state').style.display = 'none';
             document.getElementById('practice-card').classList.remove('hidden');
             document.getElementById('practice-card').classList.add('flex');
@@ -899,6 +939,22 @@
             feedback.className = "mt-6 hidden p-5 rounded-xl font-medium text-center text-lg shadow-inner";
         }
 
+        function getRoastMessage(isHarsh) {
+            const pool = isHarsh ? HARSH_RAGEBAIT : NORMAL_RAGEBAIT;
+            let lastIdx = isHarsh ? lastHarshIndex : lastNormalIndex;
+            let index;
+            do {
+                index = Math.floor(Math.random() * pool.length);
+            } while (index === lastIdx && pool.length > 1);
+
+            if (isHarsh) {
+                lastHarshIndex = index;
+            } else {
+                lastNormalIndex = index;
+            }
+            return pool[index];
+        }
+
         function submitAnswer() {
             const inputEl = document.getElementById('pr-input');
             const userVal = inputEl.value.trim().toLowerCase();
@@ -907,16 +963,42 @@
 
             const correctVal = currentQuestion.answer.toLowerCase();
             const feedback = document.getElementById('pr-feedback');
-            feedback.classList.remove('hidden');
+            feedback.classList.remove('hidden', 'shake-box', 'hard-shake-box');
 
             const cleanUser = userVal.replace(/\s+/g, ' ');
 
             if (cleanUser === correctVal) {
+                const brokeBadStreak = wrongStreak >= 2;
+                wrongStreak = 0;
+
                 feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'border', 'border-emerald-200');
-                feedback.innerHTML = `<i class="fa-solid fa-circle-check mb-2 text-3xl"></i><br><strong>Tuyệt vời!</strong> Đáp án hoàn toàn chính xác.`;
+                const praise = brokeBadStreak 
+                    ? `<strong>Cuối cùng cũng đúng được 1 câu rồi đó! 🎉</strong>` 
+                    : `<strong>Tuyệt vời!</strong> Đáp án hoàn toàn chính xác.`;
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mb-2 text-3xl"></i><br>${praise}`;
             } else {
-                feedback.classList.add('bg-rose-100', 'text-rose-800', 'border', 'border-rose-200');
-                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mb-2 text-3xl"></i><br><strong>Chưa chính xác.</strong><br>Đáp án đúng là: <span class="font-bold font-mono bg-white px-3 py-1 rounded-md border border-rose-300 mx-1 shadow-sm text-xl">${currentQuestion.answer}</span>`;
+                wrongStreak++;
+                const isHarsh = wrongStreak >= 2;
+                const roastText = getRoastMessage(isHarsh);
+
+                if (isHarsh) {
+                    feedback.classList.add('bg-rose-200', 'text-rose-950', 'border-2', 'border-rose-400', 'hard-shake-box');
+                    feedback.innerHTML = `
+                        <div class="inline-block bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                            🔥 Sai liên tiếp ${wrongStreak} câu rồi đó!
+                        </div><br>
+                        <i class="fa-solid fa-skull-crossbones mb-2 text-3xl text-rose-700"></i><br>
+                        <strong class="text-xl">${roastText}</strong><br>
+                        <span class="text-base mt-2 inline-block">Đáp án đúng là: <span class="font-bold font-mono bg-white px-3 py-1 rounded-md border border-rose-400 mx-1 shadow-sm text-xl text-rose-900">${currentQuestion.answer}</span></span>
+                    `;
+                } else {
+                    feedback.classList.add('bg-rose-100', 'text-rose-800', 'border', 'border-rose-200', 'shake-box');
+                    feedback.innerHTML = `
+                        <i class="fa-solid fa-face-grin-tears mb-2 text-3xl text-rose-600"></i><br>
+                        <strong>${roastText}</strong><br>
+                        <span class="text-base mt-1 inline-block">Đáp án đúng là: <span class="font-bold font-mono bg-white px-3 py-1 rounded-md border border-rose-300 mx-1 shadow-sm text-xl">${currentQuestion.answer}</span></span>
+                    `;
+                }
             }
 
             inputEl.disabled = true;
