@@ -3,352 +3,567 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#070D20">
-    <title>La Conjugaison — Nuit Étoilée &amp; Tournesols</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>La Conjugaison. — Nuit Étoilée &amp; Tournesols</title>
+
+    <!-- Google Fonts (Hỗ trợ đầy đủ tiếng Việt & tiếng Pháp) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    colors: {
+                        night: '#070D1F',
+                        sunflower: '#F6AE2D',
+                        starlight: '#FFE082',
+                        cerulean: '#38BDF8',
+                        crimson: '#FB7185',
+                        canvas: '#F8FAFC'
+                    },
                     fontFamily: {
                         sans: ['"Be Vietnam Pro"', 'sans-serif'],
                         serif: ['"Playfair Display"', 'serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
-                        hand: ['"Dancing Script"', 'cursive'],
-                    },
-                    colors: {
-                        night: '#070D20',
-                        prussian: '#0F1B3D',
-                        cerulean: '#38BDF8',
-                        sunflower: '#F6AE2D',
-                        starlight: '#FFE082',
-                        canvas: '#F5F0E6',
-                        crimson: '#FB7185',
-                        ochre: '#D98E04',
-                    },
+                        hand: ['"Dancing Script"', 'cursive']
+                    }
                 }
             }
         }
     </script>
+
     <style>
         :root {
+            --night: #070D1F;
             --sun: #F6AE2D;
             --star: #FFE082;
-            --canvas: #F5F0E6;
-            --night: #070D20;
-            --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .75  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+            --cerulean: #38BDF8;
+            --crimson: #FB7185;
+            --canvas: #F8FAFC;
         }
 
-        html { scroll-behavior: smooth; }
-        body { background-color: #070D20; color: #F5F0E6; overflow-x: hidden; }
+        * { box-sizing: border-box; }
 
-        ::-webkit-scrollbar { width: 9px; height: 9px; }
-        ::-webkit-scrollbar-track { background: #060b1b; }
-        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #F6AE2D, #b9770e); border-radius: 999px; border: 2px solid #060b1b; }
+        body {
+            background-color: var(--night);
+            color: var(--canvas);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
 
-        /* ---------- NỀN TRANH ---------- */
-        #vangogh-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        /* Lớp nền bức tranh Van Gogh */
+        #vangogh-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
         .painting-vignette {
-            position: fixed; inset: 0; z-index: 1; pointer-events: none;
-            background:
-                radial-gradient(ellipse at 50% 38%, transparent 32%, rgba(4, 7, 18, .62) 100%),
-                linear-gradient(180deg, rgba(4, 7, 18, .35) 0%, transparent 18%, transparent 80%, rgba(4, 7, 18, .4) 100%);
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 35%, rgba(7, 13, 31, 0.18) 0%, rgba(4, 8, 20, 0.72) 100%);
         }
-        .grain {
-            position: fixed; inset: 0; z-index: 2; pointer-events: none;
-            background-image: var(--noise); opacity: .16; mix-blend-mode: overlay;
-        }
-        .content-layer { position: relative; z-index: 10; }
 
-        /* ---------- HEADER ---------- */
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Lớp hiệu ứng Easter Egg tiền cảnh đè lên trên UI */
+        #easter-fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
         .site-header {
-            background: linear-gradient(180deg, rgba(7, 13, 32, .90), rgba(7, 13, 32, .62));
-            backdrop-filter: blur(14px) saturate(1.2);
-            -webkit-backdrop-filter: blur(14px) saturate(1.2);
-            border-bottom: 1px solid rgba(246, 174, 45, .22);
+            background: rgba(7, 13, 31, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(246, 174, 45, 0.22);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
         }
-        .site-header::after {
-            content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 224, 130, .75), transparent);
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
+
         .logo-sun {
-            width: 50px; height: 50px; flex-shrink: 0; cursor: pointer;
-            filter: drop-shadow(0 0 14px rgba(246, 174, 45, .55));
-            animation: spin 120s linear infinite;
-            transition: transform .25s ease, filter .25s ease;
+            width: 46px;
+            height: 46px;
+            cursor: pointer;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 10px rgba(246, 174, 45, 0.45));
+            transition: transform 0.25s ease;
+            animation: slowSpin 48s linear infinite;
         }
-        .logo-sun:hover { filter: drop-shadow(0 0 22px rgba(255, 224, 130, .9)); }
-        .logo-sun:active { transform: scale(.9); }
+        .logo-sun:hover { transform: scale(1.1); }
+        .logo-sun:active { transform: scale(0.92); }
+
+        .big-sun {
+            width: 84px;
+            height: 84px;
+            filter: drop-shadow(0 0 22px rgba(246, 174, 45, 0.45));
+            animation: slowSpin 60s linear infinite;
+        }
+
+        .footer-sun {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 0.75rem;
+            opacity: 0.85;
+            animation: slowSpin 55s linear infinite;
+        }
+
+        .watermark-sun {
+            position: absolute;
+            top: -28px;
+            right: -28px;
+            width: 170px;
+            height: 170px;
+            opacity: 0.065;
+            pointer-events: none;
+            animation: slowSpin 90s linear infinite;
+        }
 
         .title-gold {
-            background: linear-gradient(180deg, #FFF6D1 0%, #FFE082 42%, #F6AE2D 100%);
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-            filter: drop-shadow(0 2px 14px rgba(246, 174, 45, .30));
+            background: linear-gradient(135deg, #FFF3C4 0%, #F6AE2D 52%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 24px rgba(246, 174, 45, 0.22);
         }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--cerulean);
+        }
+
+        /* Điều hướng Tab chính */
         .nav-pill {
-            display: flex; align-items: center; padding: 4px; border-radius: 999px;
-            background: rgba(10, 18, 44, .9); border: 1px solid rgba(246, 174, 45, .28);
-            box-shadow: inset 0 0 20px rgba(0, 0, 0, .4);
+            display: inline-flex;
+            padding: 0.3rem;
+            border-radius: 9999px;
+            background: rgba(11, 20, 46, 0.85);
+            border: 1px solid rgba(246, 174, 45, 0.28);
+            gap: 0.25rem;
         }
+
         .nav-btn {
-            padding: .5rem 1.25rem; border-radius: 999px; font-size: .875rem; font-weight: 500;
-            color: #CBD5E1; transition: all .25s; display: inline-flex; align-items: center; gap: .5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 1.15rem;
+            border-radius: 9999px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: #CBD5E1;
+            transition: all 0.2s ease;
         }
         .nav-btn:hover { color: var(--star); }
         .nav-btn.active {
-            color: #1a1204; font-weight: 700;
-            background: linear-gradient(135deg, #F6AE2D 0%, #FFD66B 55%, #F6AE2D 100%);
-            box-shadow: 0 0 22px rgba(246, 174, 45, .45), inset 0 1px 0 rgba(255, 255, 255, .5);
+            background: linear-gradient(135deg, #F6AE2D, #D97706);
+            color: #070D1F;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(246, 174, 45, 0.35);
         }
 
-        /* ---------- KHUNG TRANH ---------- */
-        .glass-panel, .gilded-frame { position: relative; backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+        /* Khung kính & khung tranh mạ vàng */
         .glass-panel {
-            background: linear-gradient(150deg, rgba(14, 24, 56, .80), rgba(8, 14, 36, .88));
-            border: 1px solid rgba(246, 174, 45, .24);
-            border-radius: 1.1rem;
-            box-shadow: 0 24px 50px -16px rgba(2, 5, 18, .85), inset 0 0 0 1px rgba(255, 224, 130, .05);
-        }
-        .gilded-frame {
-            overflow: hidden;
-            background: linear-gradient(160deg, rgba(13, 23, 54, .88), rgba(7, 13, 34, .92));
-            border: 1px solid rgba(246, 174, 45, .5);
+            background: rgba(9, 17, 40, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(246, 174, 45, 0.25);
             border-radius: 1.25rem;
-            box-shadow:
-                0 0 0 1px rgba(7, 13, 32, .95),
-                0 0 0 6px rgba(246, 174, 45, .09),
-                0 34px 70px -22px rgba(0, 0, 0, .9),
-                0 0 60px -10px rgba(246, 174, 45, .12),
-                inset 0 0 90px rgba(246, 174, 45, .035);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
-        .gilded-frame::before {
-            content: ''; position: absolute; inset: 9px; border-radius: .85rem; pointer-events: none;
-            border: 1px solid rgba(246, 174, 45, .2);
+
+        .gilded-frame {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(165deg, rgba(11, 20, 46, 0.86) 0%, rgba(6, 11, 28, 0.92) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(246, 174, 45, 0.35);
+            border-radius: 1.5rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 0 40px rgba(246, 174, 45, 0.05);
         }
-        .glass-panel::after, .gilded-frame::after {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-            background-image: var(--noise); opacity: .05; mix-blend-mode: overlay;
-        }
+
         .frame-corner {
-            position: absolute; width: 36px; height: 36px; pointer-events: none; z-index: 3; opacity: .95;
-            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M2 38V13C2 6.9 6.9 2 13 2H38' fill='none' stroke='%23F6AE2D' stroke-width='1.6' stroke-linecap='round'/><path d='M8 38V17C8 12 12 8 17 8H38' fill='none' stroke='%23F6AE2D' stroke-opacity='.4' stroke-width='1'/><circle cx='13' cy='13' r='2.6' fill='%23FFE082'/></svg>") no-repeat center / contain;
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-color: rgba(246, 174, 45, 0.7);
+            pointer-events: none;
+            z-index: 2;
         }
-        .frame-corner.tl { top: 5px; left: 5px; }
-        .frame-corner.tr { top: 5px; right: 5px; transform: scaleX(-1); }
-        .frame-corner.bl { bottom: 5px; left: 5px; transform: scaleY(-1); }
-        .frame-corner.br { bottom: 5px; right: 5px; transform: scale(-1, -1); }
+        .frame-corner.tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 4px; }
+        .frame-corner.tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 4px; }
+        .frame-corner.bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 4px; }
+        .frame-corner.br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 4px; }
 
-        .watermark-sun { position: absolute; top: -70px; right: -70px; width: 280px; height: 280px; opacity: .07; pointer-events: none; z-index: 0; animation: spin 180s linear infinite; }
-        .big-sun { width: 120px; height: 120px; filter: drop-shadow(0 0 28px rgba(246, 174, 45, .55)); animation: spin 90s linear infinite; }
-        .footer-sun { width: 44px; height: 44px; margin: 0 auto .75rem; opacity: .9; filter: drop-shadow(0 0 12px rgba(246, 174, 45, .5)); animation: spin 120s linear infinite; }
-
-        /* ---------- TABS & ANIMATION ---------- */
-        .tab-pane { display: none; animation: fadeIn .45s cubic-bezier(.16, 1, .3, 1); }
-        .tab-pane.active { display: block; }
-        .theory-content { display: none; position: relative; z-index: 1; animation: slideIn .5s cubic-bezier(.16, 1, .3, 1); }
-        .theory-content.active { display: block; }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-        @keyframes hardShake {
-            0%, 100% { transform: translateX(0) rotate(0); }
-            15%, 45%, 75% { transform: translateX(-9px) rotate(-.8deg); }
-            30%, 60%, 90% { transform: translateX(9px) rotate(.8deg); }
+        /* Chuyển cảnh Tab & Nội dung lý thuyết */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes apocalypseShake {
-            0%, 100% { transform: translate(0, 0) rotate(0); }
-            10%, 30%, 50%, 70%, 90% { transform: translate(-11px, -2px) rotate(-1.1deg); }
-            20%, 40%, 60%, 80% { transform: translate(11px, 2px) rotate(1.1deg); }
-        }
-        @keyframes petalFly {
-            0% { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(.4); }
-            100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.15); }
-        }
-        .shake-box { animation: shake .35s ease-in-out; }
-        .hard-shake-box { animation: hardShake .45s ease-in-out; }
-        .apocalypse-shake-box { animation: apocalypseShake .65s ease-in-out; }
 
-        .custom-scrollbar::-webkit-scrollbar { height: 5px; width: 5px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(8, 14, 33, .4); }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(246, 174, 45, .4); border-radius: 999px; border: 0; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: fadeSlideUp 0.28s ease; }
 
-        /* ---------- MENU CÁC THÌ ---------- */
+        .theory-content { display: none; position: relative; z-index: 1; }
+        .theory-content.active { display: block; animation: fadeSlideUp 0.25s ease; }
+
+        /* Menu danh sách thì */
         .menu-btn {
-            width: 100%; text-align: left; padding: .9rem 1.1rem; display: flex; align-items: center; gap: .8rem;
-            font-size: .875rem; color: #CBD5E1; white-space: nowrap; border-left: 3px solid transparent; transition: all .25s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1.2rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #CBD5E1;
+            text-align: left;
+            white-space: nowrap;
+            transition: all 0.18s ease;
         }
-        .menu-btn:hover { color: var(--canvas); background: rgba(246, 174, 45, .07); }
-        .menu-btn .roman {
-            width: 1.7rem; height: 1.7rem; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0;
-            font-family: 'Playfair Display', serif; font-style: italic; font-size: .7rem; color: var(--sun);
-            border: 1px solid rgba(246, 174, 45, .4); transition: all .25s;
-        }
+        .menu-btn:hover { background: rgba(246, 174, 45, 0.08); color: var(--star); }
         .menu-btn.active {
-            color: var(--star); font-weight: 600; border-left-color: var(--sun);
-            background: linear-gradient(90deg, rgba(246, 174, 45, .22), rgba(246, 174, 45, .02));
+            background: linear-gradient(90deg, rgba(246, 174, 45, 0.2), rgba(246, 174, 45, 0.03));
+            color: var(--star);
+            font-weight: 600;
+            box-shadow: inset 3px 0 0 var(--sun);
         }
-        .menu-btn.active .roman { background: var(--sun); color: #1a1204; border-color: var(--sun); box-shadow: 0 0 14px rgba(246, 174, 45, .6); }
-        @media (max-width: 1023px) {
-            .menu-btn { border-left: 0; border-bottom: 3px solid transparent; }
-            .menu-btn.active { border-bottom-color: var(--sun); background: linear-gradient(180deg, rgba(246, 174, 45, .02), rgba(246, 174, 45, .2)); }
+        .menu-btn .roman {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.8rem;
+            color: var(--sun);
+            min-width: 1.5rem;
         }
 
-        /* ---------- TIÊU ĐỀ MỖI THÌ ---------- */
-        .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; color: #38BDF8; }
-        .tense-head { position: relative; margin-bottom: 1.75rem; padding-bottom: 1.75rem; }
-        .tense-head::after {
-            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; opacity: .75;
-            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='14' viewBox='0 0 60 14'><path d='M0 7C10 0 20 0 30 7S50 14 60 7' fill='none' stroke='%23F6AE2D' stroke-width='1.8' stroke-linecap='round'/></svg>") repeat-x;
-            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 100%);
-            mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 100%);
+        /* Thành phần trang Lý thuyết */
+        .tense-head {
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.75rem;
+            border-bottom: 1px solid rgba(246, 174, 45, 0.22);
         }
-        .tense-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 2.7rem); line-height: 1.1; margin-top: .3rem; }
+        .tense-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-top: 0.35rem;
+        }
 
-        /* ---------- THẺ LÝ THUYẾT ---------- */
         .emploi-box {
-            border: 1px solid rgba(246, 174, 45, .24); border-radius: 1rem; overflow: hidden; margin-bottom: 2.25rem;
-            background: linear-gradient(160deg, rgba(12, 21, 48, .75), rgba(8, 14, 34, .7));
+            background: rgba(6, 12, 30, 0.72);
+            border: 1px solid rgba(246, 174, 45, 0.22);
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-bottom: 1.75rem;
         }
         .emploi-header {
-            background: linear-gradient(90deg, rgba(246, 174, 45, .2) 0%, rgba(15, 27, 61, .75) 100%);
-            padding: .85rem 1.5rem; border-bottom: 1px solid rgba(246, 174, 45, .22);
-            font-weight: 600; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--star);
-            display: flex; align-items: center; gap: .65rem;
+            padding: 0.75rem 1.15rem;
+            background: rgba(246, 174, 45, 0.09);
+            border-bottom: 1px solid rgba(246, 174, 45, 0.16);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--star);
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
         }
-        .emploi-content { padding: 1.5rem; }
-        .emploi-item { margin-bottom: 1.15rem; padding-bottom: 1.15rem; border-bottom: 1px dashed rgba(245, 240, 230, .12); }
-        .emploi-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-        .emploi-title { font-weight: 600; color: var(--canvas); margin-bottom: .45rem; font-size: .975rem; }
-        .emploi-example {
-            color: #CBD5E1; font-size: .925rem; font-style: italic; padding: .55rem .9rem;
-            border-left: 2px solid rgba(246, 174, 45, .65); border-radius: 0 .5rem .5rem 0;
-            background: linear-gradient(90deg, rgba(246, 174, 45, .08), transparent);
-        }
-        .emploi-example strong { color: var(--sun); font-style: normal; font-weight: 600; }
+        .emploi-content { padding: 1.1rem 1.25rem; }
+        .emploi-item + .emploi-item { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px dashed rgba(246, 174, 45, 0.14); }
+        .emploi-title { font-size: 0.84rem; font-weight: 600; color: #F8FAFC; }
+        .emploi-example { font-size: 0.82rem; color: #CBD5E1; margin-top: 0.25rem; font-style: italic; }
+        .emploi-example strong { color: var(--sun); font-style: normal; }
 
-        .highlight-box {
-            border-left: 3px solid var(--sun); padding: 1.1rem 1.35rem; margin: 1.25rem 0; border-radius: 0 .75rem .75rem 0;
-            background: linear-gradient(90deg, rgba(246, 174, 45, .14) 0%, rgba(56, 189, 248, .05) 100%);
-            color: var(--canvas);
+        .rule-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #F8FAFC;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.5rem;
         }
-        .hl-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--sun); margin-bottom: .3rem; }
 
-        .rule-title { font-weight: 600; font-size: 1.125rem; color: var(--star); margin-bottom: .75rem; display: flex; align-items: center; gap: .65rem; }
+        .group-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.45rem;
+            text-transform: uppercase;
+        }
+        .gb-1 { background: rgba(246, 174, 45, 0.18); color: var(--star); border: 1px solid rgba(246, 174, 45, 0.45); }
+        .gb-2 { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .gb-3 { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.45); }
+
         .verb-tag {
-            background: rgba(56, 189, 248, .14); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, .28);
-            padding: .1rem .45rem; border-radius: .3rem; font-family: 'JetBrains Mono', monospace; font-size: .85em; font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 0.35rem;
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--cerulean);
+            border: 1px solid rgba(56, 189, 248, 0.3);
         }
-        .group-badge { font-family: 'JetBrains Mono', monospace; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .65rem; border-radius: .4rem; border: 1px solid; }
-        .gb-1 { background: rgba(14, 165, 233, .15); color: #38BDF8; border-color: rgba(56, 189, 248, .35); }
-        .gb-2 { background: rgba(16, 185, 129, .15); color: #6EE7B7; border-color: rgba(52, 211, 153, .35); }
-        .gb-3 { background: rgba(244, 63, 94, .15); color: #FB7185; border-color: rgba(251, 113, 133, .35); }
 
         .palette-card {
-            position: relative; padding: 1rem 1.1rem; border-radius: .95rem;
-            background: linear-gradient(160deg, rgba(15, 28, 62, .85), rgba(8, 15, 36, .85));
-            border: 1px solid rgba(246, 174, 45, .2);
-            transition: transform .25s, border-color .25s, box-shadow .25s;
+            background: rgba(8, 15, 36, 0.78);
+            border: 1px solid rgba(246, 174, 45, 0.2);
+            border-radius: 0.85rem;
+            padding: 1rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
         }
-        .palette-card::before {
-            content: ''; position: absolute; left: 16px; top: -1px; width: 42px; height: 3px; border-radius: 3px;
-            background: linear-gradient(90deg, var(--sun), transparent);
-        }
-        .palette-card:hover { transform: translateY(-3px); border-color: rgba(246, 174, 45, .5); box-shadow: 0 16px 32px -14px rgba(0, 0, 0, .8), 0 0 26px rgba(246, 174, 45, .1); }
-        .pc-title { font-weight: 600; font-size: .875rem; margin-bottom: .25rem; }
-        .pc-note { font-size: .75rem; color: #94A3B8; margin-bottom: .55rem; }
+        .palette-card:hover { border-color: rgba(246, 174, 45, 0.45); transform: translateY(-1px); }
+        .pc-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .pc-note { font-size: 0.78rem; color: #94A3B8; margin-bottom: 0.5rem; }
+
         .formula {
-            font-family: 'JetBrains Mono', monospace; font-size: .75rem; line-height: 1.75; color: var(--canvas);
-            background: rgba(4, 8, 20, .7); border: 1px solid rgba(255, 255, 255, .06); border-radius: .6rem; padding: .7rem .85rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            line-height: 1.65;
+            background: rgba(4, 8, 22, 0.72);
+            border: 1px solid rgba(246, 174, 45, 0.16);
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.85rem;
+            color: #E2E8F0;
         }
 
-        /* ---------- LUYỆN TẬP ---------- */
-        .sunflower-checkbox {
-            appearance: none; width: 1.2rem; height: 1.2rem; flex-shrink: 0; cursor: pointer; position: relative;
-            border: 1.5px solid rgba(246, 174, 45, .55); border-radius: .35rem; background: rgba(8, 14, 33, .7); transition: all .2s;
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(246, 174, 45, 0.14), rgba(56, 189, 248, 0.08));
+            border-left: 3px solid var(--sun);
+            border-radius: 0.75rem;
+            padding: 0.95rem 1.15rem;
+            font-size: 0.9rem;
+            color: #F8FAFC;
         }
-        .sunflower-checkbox:checked { background: linear-gradient(135deg, #F6AE2D, #FFD66B); border-color: #F6AE2D; box-shadow: 0 0 12px rgba(246, 174, 45, .5); }
-        .sunflower-checkbox:checked::after {
-            content: ''; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 9px;
-            border: solid #1a1204; border-width: 0 2px 2px 0; transform: rotate(45deg);
+        .hl-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--sun);
+            margin-bottom: 0.25rem;
         }
+
+        /* Checkbox chọn thì Luyện tập */
         .tense-opt {
-            display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none;
-            padding: .65rem .8rem; border-radius: .8rem; border: 1px solid transparent; transition: all .2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.55rem 0.75rem;
+            border-radius: 0.65rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
         }
-        .tense-opt:hover { background: rgba(246, 174, 45, .09); border-color: rgba(246, 174, 45, .22); }
+        .tense-opt:hover {
+            background: rgba(246, 174, 45, 0.09);
+            border-color: rgba(246, 174, 45, 0.22);
+        }
 
+        .sunflower-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.1rem;
+            height: 1.1rem;
+            border-radius: 0.32rem;
+            border: 1.5px solid rgba(246, 174, 45, 0.55);
+            background: rgba(5, 10, 26, 0.9);
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .sunflower-checkbox:checked {
+            background: var(--sun);
+            border-color: var(--sun);
+        }
+        .sunflower-checkbox:checked::before {
+            content: "✓";
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #070D1F;
+        }
+
+        /* Nút bấm & Input Luyện tập */
         .btn-gold {
-            position: relative; overflow: hidden; color: #1a1204; font-weight: 700; border-radius: .9rem;
-            background: linear-gradient(135deg, #F6AE2D 0%, #FFD66B 55%, #F6AE2D 100%);
-            box-shadow: 0 10px 26px -10px rgba(246, 174, 45, .65), inset 0 1px 0 rgba(255, 255, 255, .55);
-            transition: transform .15s, filter .2s, box-shadow .2s;
+            background: linear-gradient(135deg, #F6AE2D 0%, #D97706 100%);
+            color: #070D1F;
+            font-weight: 700;
+            border-radius: 0.85rem;
+            box-shadow: 0 8px 24px rgba(246, 174, 45, 0.32);
+            transition: all 0.2s ease;
+            cursor: pointer;
         }
-        .btn-gold:hover { filter: brightness(1.06); box-shadow: 0 14px 32px -10px rgba(246, 174, 45, .8), inset 0 1px 0 rgba(255, 255, 255, .6); }
-        .btn-gold:active { transform: scale(.985); }
-        .btn-gold::after {
-            content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
-            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent); transition: left .7s;
-        }
-        .btn-gold:hover::after { left: 130%; }
+        .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(246, 174, 45, 0.42); }
+        .btn-gold:active { transform: scale(0.985); }
+
         .btn-ghost {
-            color: var(--star); font-weight: 500; border-radius: .9rem; background: rgba(11, 20, 46, .9);
-            border: 1px solid rgba(246, 174, 45, .32); transition: all .2s;
+            background: rgba(11, 20, 46, 0.78);
+            color: var(--star);
+            font-weight: 600;
+            border-radius: 0.85rem;
+            border: 1px solid rgba(246, 174, 45, 0.32);
+            transition: all 0.2s ease;
+            cursor: pointer;
         }
-        .btn-ghost:hover { background: rgba(246, 174, 45, .16); border-color: rgba(246, 174, 45, .6); }
-        .btn-ghost:active { transform: scale(.985); }
+        .btn-ghost:hover { background: rgba(246, 174, 45, 0.16); border-color: rgba(246, 174, 45, 0.6); }
+        .btn-ghost:active { transform: scale(0.985); }
 
         .accent-key {
-            font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 500;
-            padding: .25rem .65rem; border-radius: .5rem;
-            background: rgba(11, 20, 46, .85); color: var(--star);
-            border: 1px solid rgba(246, 174, 45, .28);
-            transition: all .15s ease;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.5rem;
+            background: rgba(11, 20, 46, 0.85);
+            color: var(--star);
+            border: 1px solid rgba(246, 174, 45, 0.28);
+            transition: all 0.15s ease;
+            cursor: pointer;
         }
-        .accent-key:hover { background: rgba(246, 174, 45, .22); border-color: var(--sun); transform: translateY(-1px); }
-        .accent-key:active { transform: scale(.94); }
+        .accent-key:hover { background: rgba(246, 174, 45, 0.22); border-color: var(--sun); transform: translateY(-1px); }
+        .accent-key:active { transform: scale(0.94); }
 
-        .stat-pill { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: #CBD5E1; }
+        .stat-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #CBD5E1; }
+
         .answer-shell {
-            display: flex; align-items: baseline; gap: .8rem; padding: .9rem 1.3rem; border-radius: 1rem;
-            background: rgba(4, 8, 20, .85); border: 1px solid rgba(246, 174, 45, .32);
-            box-shadow: inset 0 2px 12px rgba(0, 0, 0, .5); transition: all .25s;
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            padding: 0.9rem 1.3rem;
+            border-radius: 1rem;
+            background: rgba(4, 8, 20, 0.85);
+            border: 1px solid rgba(246, 174, 45, 0.32);
+            box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.5);
+            transition: all 0.25s ease;
         }
-        .answer-shell:focus-within { border-color: var(--sun); box-shadow: inset 0 2px 12px rgba(0, 0, 0, .5), 0 0 28px rgba(246, 174, 45, .35); }
+        .answer-shell:focus-within {
+            border-color: var(--sun);
+            box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.5), 0 0 28px rgba(246, 174, 45, 0.35);
+        }
 
-        .feedback { position: relative; margin-top: 1.5rem; padding: 1.25rem; border-radius: 1rem; text-align: center; max-width: 32rem; margin-left: auto; margin-right: auto; width: 100%; }
-        .fb-ok { background: rgba(2, 44, 34, .72); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, .45); }
-        .fb-bad { background: rgba(76, 5, 25, .62); color: #FFE4E6; border: 1px solid rgba(251, 113, 133, .45); }
-        .fb-harsh { background: rgba(76, 5, 25, .85); color: #FFE4E6; border: 2px solid rgba(244, 63, 94, .75); box-shadow: 0 0 36px rgba(244, 63, 94, .25); }
+        /* Feedback & Hiệu ứng rung + cánh hoa */
+        .feedback {
+            position: relative;
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            text-align: center;
+            max-width: 32rem;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+        .fb-ok { background: rgba(2, 44, 34, 0.72); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, 0.45); }
+        .fb-bad { background: rgba(76, 5, 25, 0.62); color: #FFE4E6; border: 1px solid rgba(251, 113, 133, 0.45); }
+        .fb-harsh {
+            background: rgba(76, 5, 25, 0.85);
+            color: #FFE4E6;
+            border: 2px solid rgba(244, 63, 94, 0.75);
+            box-shadow: 0 0 36px rgba(244, 63, 94, 0.25);
+        }
         .fb-legendary {
-            background: linear-gradient(155deg, rgba(45, 6, 24, .95) 0%, rgba(18, 8, 36, .96) 100%);
-            color: #FFF1F2; border: 2px solid #F6AE2D;
-            box-shadow: 0 0 50px rgba(244, 63, 94, .45), inset 0 0 30px rgba(246, 174, 45, .15);
+            background: linear-gradient(155deg, rgba(45, 6, 24, 0.95) 0%, rgba(18, 8, 36, 0.96) 100%);
+            color: #FFF1F2;
+            border: 2px solid #F6AE2D;
+            box-shadow: 0 0 50px rgba(244, 63, 94, 0.45), inset 0 0 30px rgba(246, 174, 45, 0.15);
         }
         .fb-easter {
-            background: linear-gradient(155deg, rgba(16, 32, 72, .92) 0%, rgba(36, 22, 8, .92) 100%);
-            color: #FEF3C7; border: 1.5px solid rgba(246, 174, 45, .7);
-            box-shadow: 0 0 40px rgba(246, 174, 45, .3);
+            background: linear-gradient(155deg, rgba(16, 32, 72, 0.92) 0%, rgba(36, 22, 8, 0.92) 100%);
+            color: #FEF3C7;
+            border: 1.5px solid rgba(246, 174, 45, 0.7);
+            box-shadow: 0 0 40px rgba(246, 174, 45, 0.3);
+        }
+
+        @keyframes petalFly {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7) rotate(0deg); }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)); }
         }
         .petal {
-            position: absolute; left: 50%; top: 50%; width: 9px; height: 16px; pointer-events: none; z-index: 5;
-            border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%; animation: petalFly .95s ease-out forwards;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 9px;
+            height: 16px;
+            pointer-events: none;
+            z-index: 5;
+            border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%;
+            animation: petalFly 0.95s ease-out forwards;
         }
+
+        @keyframes shakeMild {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        @keyframes shakeHard {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px) rotate(-0.8deg); }
+            40% { transform: translateX(10px) rotate(0.8deg); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+        @keyframes shakeApocalypse {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-12px, -3px) rotate(-1.4deg); }
+            30% { transform: translate(12px, 3px) rotate(1.4deg); }
+            45% { transform: translate(-10px, 2px) rotate(-1deg); }
+            60% { transform: translate(10px, -2px) rotate(1deg); }
+            75% { transform: translate(-6px, 1px); }
+        }
+        .shake-box { animation: shakeMild 0.35s ease; }
+        .hard-shake-box { animation: shakeHard 0.45s ease; }
+        .apocalypse-shake-box { animation: shakeApocalypse 0.6s ease; }
 
         /* Thư tay Easter Egg */
         .vincent-letter {
-            background: linear-gradient(165deg, rgba(24, 20, 14, .94), rgba(10, 16, 38, .96));
-            border: 1px solid rgba(246, 174, 45, .65);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, .85), 0 0 40px rgba(246, 174, 45, .25);
+            background: linear-gradient(165deg, rgba(24, 20, 14, 0.94), rgba(10, 16, 38, 0.96));
+            border: 1px solid rgba(246, 174, 45, 0.65);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(246, 174, 45, 0.25);
         }
 
-        .gold-text-glow { text-shadow: 0 0 28px rgba(246, 174, 45, .35); }
+        .custom-scrollbar::-webkit-scrollbar { height: 5px; width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(7, 13, 31, 0.5); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(246, 174, 45, 0.35); border-radius: 9999px; }
 
         @media (prefers-reduced-motion: reduce) {
             .logo-sun, .watermark-sun, .big-sun, .footer-sun { animation: none; }
@@ -358,10 +573,13 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sunflower selection:text-night">
 
-    <!-- Bức tranh Đêm Đầy Sao & Hoa Hướng Dương (vẽ bằng canvas) -->
+    <!-- Bức tranh Đêm Đầy Sao & Hoa Hướng Dương (lớp nền) -->
     <canvas id="vangogh-canvas" aria-hidden="true"></canvas>
     <div class="painting-vignette"></div>
     <div class="grain"></div>
+
+    <!-- Lớp hiệu ứng Easter Egg nổi trên toàn màn hình (tiền cảnh) -->
+    <canvas id="easter-fx-canvas" aria-hidden="true"></canvas>
 
     <!-- Header -->
     <header class="site-header content-layer sticky top-0 z-40">
@@ -375,7 +593,7 @@
                             ★ Mécène d'Arles
                         </span>
                     </div>
-                    <p class="font-hand text-[1.2rem] text-starlight/90 leading-none mt-1.5">Nuit Étoilée &amp; Tournesols</p>
+                    <p class="font-hand text-[1.45rem] text-starlight/90 leading-none mt-1">Nuit Étoilée &amp; Tournesols</p>
                 </div>
             </div>
 
@@ -396,7 +614,7 @@
             <div class="w-14 h-14 mx-auto mb-4" data-sunflower></div>
             <div class="eyebrow mb-1">Bí mật phòng tranh Arles · 1889</div>
             <h3 class="font-serif text-2xl font-bold title-gold mb-3">Thư gửi người học tiếng Pháp</h3>
-            <p class="font-hand text-2xl text-starlight leading-relaxed mb-3">
+            <p class="font-hand text-[1.7rem] text-starlight leading-relaxed mb-3">
                 « Ngay cả những ngôi sao rực rỡ nhất cũng cần bầu trời tối để tỏa sáng — và ngay cả người giỏi tiếng Pháp nhất cũng từng chia sai động từ nhóm 3. »
             </p>
             <p class="text-xs text-slate-300 mb-6">
@@ -1043,7 +1261,278 @@
 
 
         // =========================================================================
-        //  BỨC TRANH VAN GOGH — vẽ bằng canvas
+        //  HIỆU ỨNG TIỀN CẢNH EASTER EGG (ĐÃ SỬA LỖI BÁN KÍNH ÂM GÂY KẸT KHUNG HÌNH)
+        // =========================================================================
+        const triggerForegroundVincentFX = (() => {
+            const canvas = document.getElementById('easter-fx-canvas');
+            const ctx = canvas.getContext('2d');
+            const TAU = Math.PI * 2;
+            let W = 0, H = 0, DPR = 1;
+            let startTime = 0;
+            let comets = [];
+            let petals = [];
+            let sparkles = [];
+            let swirls = [];
+            let rafId = null;
+
+            function resize() {
+                DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+                W = window.innerWidth;
+                H = window.innerHeight;
+                canvas.width = Math.round(W * DPR);
+                canvas.height = Math.round(H * DPR);
+            }
+            window.addEventListener('resize', () => { if (rafId) resize(); });
+
+            function spawnComet(delay) {
+                const fromRight = Math.random() > 0.25;
+                comets.push({
+                    delay,
+                    x: fromRight ? W * (0.35 + Math.random() * 0.75) : W * (0.05 + Math.random() * 0.4),
+                    y: -30 - Math.random() * 80,
+                    vx: (fromRight ? -1 : 1) * (12 + Math.random() * 7),
+                    vy: 5.5 + Math.random() * 4,
+                    size: 2.8 + Math.random() * 2.2,
+                    trail: [],
+                    life: 0,
+                    maxLife: 65 + Math.random() * 25
+                });
+            }
+
+            function spawnPetals(count) {
+                const palette = ['#F6AE2D', '#FFD66B', '#FFE082', '#F59E0B', '#38BDF8'];
+                for (let i = 0; i < count; i++) {
+                    const ang = Math.random() * TAU;
+                    const spd = 2.5 + Math.random() * 7.5;
+                    petals.push({
+                        x: W * 0.5 + (Math.random() - 0.5) * 180,
+                        y: H * 0.45 + (Math.random() - 0.5) * 120,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 2.5,
+                        rot: Math.random() * TAU,
+                        vrot: (Math.random() - 0.5) * 0.16,
+                        w: 6 + Math.random() * 6,
+                        h: 12 + Math.random() * 8,
+                        color: palette[i % palette.length],
+                        life: 0,
+                        maxLife: 100 + Math.random() * 40
+                    });
+                }
+            }
+
+            function buildSwirls() {
+                swirls = [
+                    { cx: W * 0.22, cy: H * 0.25, r0: 18, r1: Math.min(W, H) * 0.20, dir: 1,  hue: 44 },
+                    { cx: W * 0.78, cy: H * 0.28, r0: 16, r1: Math.min(W, H) * 0.18, dir: -1, hue: 198 }
+                ];
+            }
+
+            function drawSwirls(progress) {
+                if (progress <= 0 || progress >= 1) return;
+                const drawRatio = Math.min(1, progress * 1.6);
+                const fadeOut = progress > 0.55 ? Math.max(0, 1 - (progress - 0.55) / 0.45) : 1;
+                if (fadeOut <= 0) return;
+
+                swirls.forEach(sw => {
+                    const steps = 64;
+                    const maxStep = Math.floor(steps * drawRatio);
+                    for (let i = 1; i < maxStep; i++) {
+                        const t0 = (i - 1) / steps;
+                        const t1 = i / steps;
+                        const a0 = t0 * TAU * 2.4 * sw.dir;
+                        const a1 = t1 * TAU * 2.4 * sw.dir;
+                        const r0 = sw.r0 + (sw.r1 - sw.r0) * t0;
+                        const r1 = sw.r0 + (sw.r1 - sw.r0) * t1;
+
+                        const x0 = sw.cx + Math.cos(a0) * r0;
+                        const y0 = sw.cy + Math.sin(a0) * r0;
+                        const x1 = sw.cx + Math.cos(a1) * r1;
+                        const y1 = sw.cy + Math.sin(a1) * r1;
+
+                        const edgeAlpha = Math.sin(Math.PI * t1) * fadeOut * 0.85;
+                        ctx.beginPath();
+                        ctx.moveTo(x0, y0);
+                        ctx.lineTo(x1, y1);
+                        ctx.strokeStyle = `hsla(${sw.hue + (i % 3) * 5}, 92%, ${62 + (i % 4) * 5}%, ${edgeAlpha.toFixed(3)})`;
+                        ctx.lineWidth = 3.5 + Math.sin(t1 * Math.PI) * 4;
+                        ctx.lineCap = 'round';
+                        ctx.stroke();
+                    }
+                });
+            }
+
+            function clearOverlay() {
+                ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.clearRect(0, 0, W, H);
+            }
+
+            function frame(now) {
+                const elapsed = Math.max(0, (now - startTime) / 1000);
+                clearOverlay();
+
+                if (elapsed >= 4.2) {
+                    rafId = null;
+                    return;
+                }
+
+                // Ánh hào quang vàng lóe nhẹ trên toàn màn hình lúc khởi đầu
+                if (elapsed < 1.2) {
+                    const flash = Math.sin((elapsed / 1.2) * Math.PI) * 0.16;
+                    const g = ctx.createRadialGradient(W * 0.5, H * 0.42, 10, W * 0.5, H * 0.42, Math.max(W, H) * 0.65);
+                    g.addColorStop(0, `rgba(255, 224, 130, ${flash.toFixed(3)})`);
+                    g.addColorStop(1, 'rgba(246, 174, 45, 0)');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, 0, W, H);
+                }
+
+                ctx.globalCompositeOperation = 'lighter';
+
+                // 1. Vẽ vòng xoáy cọ sơn dầu Van Gogh
+                drawSwirls(elapsed / 3.2);
+
+                // 2. Cập nhật & vẽ sao băng tiền cảnh
+                for (let i = comets.length - 1; i >= 0; i--) {
+                    const c = comets[i];
+                    if (elapsed < c.delay) continue;
+                    c.x += c.vx;
+                    c.y += c.vy;
+                    c.life++;
+
+                    if (c.life > c.maxLife || c.x < -120 || c.x > W + 120 || c.y > H + 120) {
+                        comets.splice(i, 1);
+                        continue;
+                    }
+
+                    c.trail.push({ x: c.x, y: c.y });
+                    if (c.trail.length > 18) c.trail.shift();
+
+                    // Rơi bụi sao dọc đường bay
+                    if (Math.random() < 0.75) {
+                        sparkles.push({
+                            x: c.x + (Math.random() - 0.5) * 6,
+                            y: c.y + (Math.random() - 0.5) * 6,
+                            vx: (Math.random() - 0.5) * 1.4,
+                            vy: (Math.random() - 0.5) * 1.4 + 0.4,
+                            r: 1.2 + Math.random() * 2.2,
+                            life: 0,
+                            maxLife: 24 + Math.random() * 18
+                        });
+                    }
+
+                    if (c.trail.length > 1) {
+                        for (let t = 1; t < c.trail.length; t++) {
+                            const ratio = t / c.trail.length;
+                            ctx.beginPath();
+                            ctx.moveTo(c.trail[t - 1].x, c.trail[t - 1].y);
+                            ctx.lineTo(c.trail[t].x, c.trail[t].y);
+                            ctx.strokeStyle = `rgba(255, 232, 150, ${(ratio * 0.92).toFixed(3)})`;
+                            ctx.lineWidth = Math.max(0.5, c.size * ratio * 1.8);
+                            ctx.lineCap = 'round';
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Đầu sao băng phát sáng
+                    const headR = Math.max(1, c.size * 5);
+                    const hg = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, headR);
+                    hg.addColorStop(0, 'rgba(255, 255, 240, 1)');
+                    hg.addColorStop(0.4, 'rgba(246, 174, 45, 0.7)');
+                    hg.addColorStop(1, 'rgba(246, 174, 45, 0)');
+                    ctx.fillStyle = hg;
+                    ctx.beginPath();
+                    ctx.arc(c.x, c.y, headR, 0, TAU);
+                    ctx.fill();
+                }
+
+                // 3. Bụi sao lấp lánh (kiểm tra kết thúc trước khi vẽ để bán kính luôn > 0)
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    const sp = sparkles[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.life++;
+                    if (sp.life >= sp.maxLife) {
+                        sparkles.splice(i, 1);
+                        continue;
+                    }
+                    const a = Math.max(0, 1 - sp.life / sp.maxLife);
+                    const radius = Math.max(0.1, sp.r * a);
+                    ctx.fillStyle = `rgba(255, 236, 170, ${(a * 0.9).toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, radius, 0, TAU);
+                    ctx.fill();
+                }
+
+                ctx.globalCompositeOperation = 'source-over';
+
+                // 4. Cánh hoa hướng dương bay khắp màn hình
+                for (let i = petals.length - 1; i >= 0; i--) {
+                    const p = petals[i];
+                    p.x += p.vx + Math.sin(elapsed * 4 + i) * 0.6;
+                    p.y += p.vy;
+                    p.vy += 0.06;
+                    p.vx *= 0.99;
+                    p.rot += p.vrot;
+                    p.life++;
+                    if (p.life >= p.maxLife) {
+                        petals.splice(i, 1);
+                        continue;
+                    }
+                    const a = p.life > p.maxLife * 0.7
+                        ? Math.max(0, 1 - (p.life - p.maxLife * 0.7) / (p.maxLife * 0.3))
+                        : 1;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.globalAlpha = a;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.w * 0.5, p.h * 0.5, 0, 0, TAU);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // 5. Chữ ký "Vincent · Nuit Étoilée" thoáng hiện trên nền trời UI
+                if (elapsed > 0 && elapsed < 3.4) {
+                    const textAlpha = Math.max(0, Math.sin((elapsed / 3.4) * Math.PI) * 0.92);
+                    ctx.save();
+                    ctx.globalAlpha = textAlpha;
+                    ctx.font = '700 34px "Dancing Script", cursive';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#FFE082';
+                    ctx.shadowColor = 'rgba(246, 174, 45, 0.85)';
+                    ctx.shadowBlur = 18;
+                    ctx.fillText('« Vincent · Nuit Étoilée »', W * 0.5, Math.max(96, H * 0.14));
+                    ctx.restore();
+                }
+
+                rafId = requestAnimationFrame(frame);
+            }
+
+            return function trigger() {
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                resize();
+                clearOverlay();
+                comets = [];
+                petals = [];
+                sparkles = [];
+                buildSwirls();
+                for (let i = 0; i < 11; i++) spawnComet(i * 0.16);
+                spawnPetals(48);
+
+                startTime = performance.now();
+                rafId = requestAnimationFrame(frame);
+            };
+        })();
+
+
+        // =========================================================================
+        //  BỨC TRANH VAN GOGH — vẽ bằng canvas (lớp nền)
         // =========================================================================
         function initVanGoghCanvas() {
             const canvas = document.getElementById('vangogh-canvas');
@@ -1083,7 +1572,6 @@
                 }
             }
 
-            // Phản ứng của bức tranh theo kết quả
             art.kick = (type, streak) => {
                 if (type === 'ok') {
                     art.glow = 1;
@@ -1445,7 +1933,6 @@
                 ctx.globalCompositeOperation = 'source-over';
                 ctx.drawImage(paint, 0, 0, W, H);
 
-                // Hiệu ứng bão đỏ tím khi sai 10 câu liên tiếp
                 if (art.storm > 0.01) {
                     ctx.fillStyle = `rgba(120, 14, 48, ${(0.24 * art.storm).toFixed(3)})`;
                     ctx.fillRect(0, 0, W, SKY);
@@ -1471,7 +1958,6 @@
                     }
                 }
 
-                // Đàn quạ bay (Champ de blé aux corbeaux) khi đạt mốc 10 chuỗi thua
                 if (crows.length > 0) {
                     ctx.strokeStyle = 'rgba(8, 6, 14, 0.88)';
                     ctx.lineWidth = 2.4 * SC;
@@ -1526,7 +2012,6 @@
                     ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(l.x + l.w / 2, l.y + l.h / 2, 11 * SC, 0, TAU); ctx.fill();
                 }
 
-                // Nhiều sao băng cùng lúc (hỗ trợ cả sao băng tự nhiên & mưa sao băng Easter Egg)
                 if (!reduceMotion) {
                     nextShoot -= dt;
                     if (nextShoot <= 0) {
@@ -1622,6 +2107,7 @@
                     clicks = 0;
                     document.getElementById('easter-badge').classList.remove('hidden');
                     if (window.VanGogh) window.VanGogh.kick('easter');
+                    triggerForegroundVincentFX();
                     const modal = document.getElementById('vincent-modal');
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
@@ -2031,16 +2517,18 @@
             const cleanUser = userVal.replace(/\s+/g, ' ');
             const feedback = document.getElementById('pr-feedback');
 
-            // Easter Egg mật mã trong ô trả lời (không tính đúng/sai)
+            // Easter Egg mật mã trong ô trả lời — nổ hiệu ứng tiền cảnh đè lên toàn màn hình!
             if (cleanUser === 'vincent' || cleanUser === 'vangogh' || cleanUser === 'van gogh') {
                 if (window.VanGogh) window.VanGogh.kick('easter');
+                triggerForegroundVincentFX();
+                document.getElementById('easter-badge').classList.remove('hidden');
+
                 feedback.className = "feedback fb-easter relative z-[1]";
                 feedback.innerHTML = `
                     <div class="text-sunflower text-xl mb-1"><i class="fa-solid fa-palette"></i></div>
-                    <div class="font-hand text-2xl text-starlight">« Bonjour l'artiste ! »</div>
-                    <div class="text-xs text-slate-300 mt-1">Bạn vừa gọi tên họa sĩ — bầu trời đã thả mưa sao băng chúc mừng, giờ thì chia động từ <strong class="text-sunflower">${currentQuestion.verb}</strong> đi nào!</div>
+                    <div class="font-hand text-[1.75rem] leading-tight text-starlight">« Bonjour l'artiste ! »</div>
+                    <div class="text-xs text-slate-300 mt-1">Bạn vừa gọi tên họa sĩ — cơn mưa sao băng đã bừng sáng trên toàn màn hình! Giờ thì chia động từ <strong class="text-sunflower">${currentQuestion.verb}</strong> đi nào!</div>
                 `;
-                petalBurst(feedback, 14);
                 inputEl.value = '';
                 inputEl.focus();
                 return;
