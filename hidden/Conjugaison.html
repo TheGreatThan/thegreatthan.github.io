@@ -8,7 +8,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <script>
         tailwind.config = {
@@ -18,7 +19,7 @@
                         sans: ['"Be Vietnam Pro"', 'sans-serif'],
                         serif: ['"Playfair Display"', 'serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
-                        hand: ['"Caveat"', 'cursive'],
+                        hand: ['"Dancing Script"', 'cursive'],
                     },
                     colors: {
                         night: '#070D20',
@@ -40,7 +41,6 @@
             --star: #FFE082;
             --canvas: #F5F0E6;
             --night: #070D20;
-            /* Hạt vải canvas (noise) dùng làm kết cấu sơn dầu */
             --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .75  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
         }
 
@@ -76,7 +76,15 @@
             content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
             background: linear-gradient(90deg, transparent, rgba(255, 224, 130, .75), transparent);
         }
-        .logo-sun { width: 50px; height: 50px; flex-shrink: 0; filter: drop-shadow(0 0 14px rgba(246, 174, 45, .55)); animation: spin 120s linear infinite; }
+        .logo-sun {
+            width: 50px; height: 50px; flex-shrink: 0; cursor: pointer;
+            filter: drop-shadow(0 0 14px rgba(246, 174, 45, .55));
+            animation: spin 120s linear infinite;
+            transition: transform .25s ease, filter .25s ease;
+        }
+        .logo-sun:hover { filter: drop-shadow(0 0 22px rgba(255, 224, 130, .9)); }
+        .logo-sun:active { transform: scale(.9); }
+
         .title-gold {
             background: linear-gradient(180deg, #FFF6D1 0%, #FFE082 42%, #F6AE2D 100%);
             -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -154,12 +162,18 @@
             15%, 45%, 75% { transform: translateX(-9px) rotate(-.8deg); }
             30%, 60%, 90% { transform: translateX(9px) rotate(.8deg); }
         }
+        @keyframes apocalypseShake {
+            0%, 100% { transform: translate(0, 0) rotate(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translate(-11px, -2px) rotate(-1.1deg); }
+            20%, 40%, 60%, 80% { transform: translate(11px, 2px) rotate(1.1deg); }
+        }
         @keyframes petalFly {
             0% { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(.4); }
-            100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.1); }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.15); }
         }
         .shake-box { animation: shake .35s ease-in-out; }
         .hard-shake-box { animation: hardShake .45s ease-in-out; }
+        .apocalypse-shake-box { animation: apocalypseShake .65s ease-in-out; }
 
         .custom-scrollbar::-webkit-scrollbar { height: 5px; width: 5px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(8, 14, 33, .4); }
@@ -290,6 +304,16 @@
         .btn-ghost:hover { background: rgba(246, 174, 45, .16); border-color: rgba(246, 174, 45, .6); }
         .btn-ghost:active { transform: scale(.985); }
 
+        .accent-key {
+            font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 500;
+            padding: .25rem .65rem; border-radius: .5rem;
+            background: rgba(11, 20, 46, .85); color: var(--star);
+            border: 1px solid rgba(246, 174, 45, .28);
+            transition: all .15s ease;
+        }
+        .accent-key:hover { background: rgba(246, 174, 45, .22); border-color: var(--sun); transform: translateY(-1px); }
+        .accent-key:active { transform: scale(.94); }
+
         .stat-pill { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: #CBD5E1; }
         .answer-shell {
             display: flex; align-items: baseline; gap: .8rem; padding: .9rem 1.3rem; border-radius: 1rem;
@@ -302,9 +326,26 @@
         .fb-ok { background: rgba(2, 44, 34, .72); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, .45); }
         .fb-bad { background: rgba(76, 5, 25, .62); color: #FFE4E6; border: 1px solid rgba(251, 113, 133, .45); }
         .fb-harsh { background: rgba(76, 5, 25, .85); color: #FFE4E6; border: 2px solid rgba(244, 63, 94, .75); box-shadow: 0 0 36px rgba(244, 63, 94, .25); }
+        .fb-legendary {
+            background: linear-gradient(155deg, rgba(45, 6, 24, .95) 0%, rgba(18, 8, 36, .96) 100%);
+            color: #FFF1F2; border: 2px solid #F6AE2D;
+            box-shadow: 0 0 50px rgba(244, 63, 94, .45), inset 0 0 30px rgba(246, 174, 45, .15);
+        }
+        .fb-easter {
+            background: linear-gradient(155deg, rgba(16, 32, 72, .92) 0%, rgba(36, 22, 8, .92) 100%);
+            color: #FEF3C7; border: 1.5px solid rgba(246, 174, 45, .7);
+            box-shadow: 0 0 40px rgba(246, 174, 45, .3);
+        }
         .petal {
             position: absolute; left: 50%; top: 50%; width: 9px; height: 16px; pointer-events: none; z-index: 5;
             border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%; animation: petalFly .95s ease-out forwards;
+        }
+
+        /* Thư tay Easter Egg */
+        .vincent-letter {
+            background: linear-gradient(165deg, rgba(24, 20, 14, .94), rgba(10, 16, 38, .96));
+            border: 1px solid rgba(246, 174, 45, .65);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .85), 0 0 40px rgba(246, 174, 45, .25);
         }
 
         .gold-text-glow { text-shadow: 0 0 28px rgba(246, 174, 45, .35); }
@@ -326,9 +367,14 @@
     <header class="site-header content-layer sticky top-0 z-40">
         <div class="container mx-auto px-5 py-3.5 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-                <div class="logo-sun" data-sunflower aria-hidden="true"></div>
+                <div class="logo-sun" id="logo-sunflower" data-sunflower title="Chạm nhẹ vào hoa hướng dương..." aria-hidden="true"></div>
                 <div>
-                    <h1 class="font-serif font-bold text-2xl sm:text-[1.9rem] leading-none tracking-tight title-gold">La Conjugaison<span class="text-sunflower">.</span></h1>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h1 class="font-serif font-bold text-2xl sm:text-[1.9rem] leading-none tracking-tight title-gold">La Conjugaison<span class="text-sunflower">.</span></h1>
+                        <span id="easter-badge" class="hidden text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-sunflower/20 border border-sunflower/60 text-starlight">
+                            ★ Mécène d'Arles
+                        </span>
+                    </div>
                     <p class="font-hand text-[1.2rem] text-starlight/90 leading-none mt-1.5">Nuit Étoilée &amp; Tournesols</p>
                 </div>
             </div>
@@ -343,6 +389,24 @@
             </nav>
         </div>
     </header>
+
+    <!-- Hộp thư bí mật của Van Gogh (Easter Egg Modal) -->
+    <div id="vincent-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-black/70 backdrop-blur-sm">
+        <div class="vincent-letter max-w-md w-full rounded-2xl p-7 sm:p-8 text-center relative">
+            <div class="w-14 h-14 mx-auto mb-4" data-sunflower></div>
+            <div class="eyebrow mb-1">Bí mật phòng tranh Arles · 1889</div>
+            <h3 class="font-serif text-2xl font-bold title-gold mb-3">Thư gửi người học tiếng Pháp</h3>
+            <p class="font-hand text-2xl text-starlight leading-relaxed mb-3">
+                « Ngay cả những ngôi sao rực rỡ nhất cũng cần bầu trời tối để tỏa sáng — và ngay cả người giỏi tiếng Pháp nhất cũng từng chia sai động từ nhóm 3. »
+            </p>
+            <p class="text-xs text-slate-300 mb-6">
+                Bạn vừa đánh thức cơn mưa sao băng trên bầu trời Saint-Rémy. Tiếp tục chinh phục ngữ pháp Pháp nhé!
+            </p>
+            <button onclick="closeVincentModal()" class="btn-gold px-6 py-2.5 text-sm">
+                Cảm ơn Vincent <i class="fa-solid fa-star ml-1 text-xs"></i>
+            </button>
+        </div>
+    </div>
 
     <main class="content-layer flex-grow container mx-auto px-5 py-8 md:py-12 max-w-6xl">
 
@@ -818,9 +882,14 @@
                 <!-- Bảng chọn thì -->
                 <div class="w-full lg:w-80 flex-shrink-0 lg:sticky lg:top-28">
                     <div class="glass-panel p-6">
-                        <div class="pb-4 mb-4 border-b border-sunflower/20">
-                            <span class="eyebrow">Atelier</span>
-                            <h3 class="font-serif font-bold text-xl text-canvas mt-0.5">Chọn thì luyện tập</h3>
+                        <div class="pb-4 mb-4 border-b border-sunflower/20 flex items-end justify-between gap-2">
+                            <div>
+                                <span class="eyebrow">Atelier</span>
+                                <h3 class="font-serif font-bold text-xl text-canvas mt-0.5">Chọn thì luyện tập</h3>
+                            </div>
+                            <button type="button" onclick="toggleAllTenses()" class="text-[11px] font-mono text-sunflower hover:text-starlight underline underline-offset-4">
+                                Tất cả
+                            </button>
                         </div>
 
                         <p class="text-xs text-slate-300 leading-relaxed mb-4">
@@ -881,6 +950,17 @@
                                     placeholder="gõ động từ đã chia...">
                             </div>
 
+                            <!-- Thanh chèn nhanh ký tự có dấu tiếng Pháp -->
+                            <div class="flex items-center justify-center gap-1.5 flex-wrap" aria-label="Chèn nhanh dấu tiếng Pháp">
+                                <span class="text-[11px] font-mono text-slate-400 mr-1">Dấu nhanh:</span>
+                                <button type="button" onclick="insertAccent('é')" class="accent-key">é</button>
+                                <button type="button" onclick="insertAccent('è')" class="accent-key">è</button>
+                                <button type="button" onclick="insertAccent('ê')" class="accent-key">ê</button>
+                                <button type="button" onclick="insertAccent('û')" class="accent-key">û</button>
+                                <button type="button" onclick="insertAccent('à')" class="accent-key">à</button>
+                                <button type="button" onclick="insertAccent('ç')" class="accent-key">ç</button>
+                            </div>
+
                             <div id="pr-submit-container">
                                 <button onclick="submitAnswer()" id="pr-submit" class="btn-gold w-full py-3.5 px-5 text-sm tracking-wide">
                                     Kiểm tra đáp án <span class="opacity-70 font-mono text-xs ml-1">[Enter]</span>
@@ -930,18 +1010,31 @@
             "Ê khoan, bấm nhầm phím hay cố tình sai vậy?",
             "Ổ bánh mì Baguette cũng phải rơi nước mắt trước đáp án này...",
             "Chắc chắn là do bàn phím hư chứ không phải do bạn đúng không? 🤡",
-            "Tháp Eiffel nghe xong đáp án này cũng muốn nghiêng thêm vài độ!"
+            "Tháp Eiffel nghe xong đáp án này cũng muốn nghiêng thêm vài độ!",
+            "Mới khởi động thôi mà đã lắc đầu ngao ngán rồi hả trời?",
+            "Khải Hoàn Môn nhìn đáp án này xong tự động đóng cửa luôn!"
         ];
 
-        // 2. Mức độ khịa GẮT (Khi sai từ 2 câu liên tiếp trở lên)
+        // 2. Mức độ khịa GẮT (Khi sai từ 2 đến 9 câu liên tiếp)
         const HARSH_RAGEBAIT = [
-            "Sai 2 câu thông rồi đó! Học hành kiểu này chắc rớt môn từ vòng gửi xe luôn quá! 💀",
+            "Sai thông rồi đó! Học hành kiểu này chắc rớt môn từ vòng gửi xe luôn quá! 💀",
             "Bấm qua tab Lý thuyết đọc lại đi má ơi, gõ bừa nữa máy tính bốc khói bây giờ!",
             "Trình độ này chắc chỉ mới biết nói mỗi 'Bonjour' rồi đứng cười trừ thôi hả? 🤡",
             "Mới đọc lý thuyết xong mà chữ trả hết cho thầy cô rồi à? Hỏi thật có biết chia động từ không z?",
             "Chuỗi sai dài hơn cả sông Seine rồi bạn ơi, tỉnh táo lại giùm cái!",
             "Người Pháp mà thấy bảng chia động từ của bạn chắc họ chuyển sang nói tiếng Việt luôn cho lẹ!",
-            "Thôi tắt máy đi ngủ cho khỏe, chứ thức mà chia kiểu này chỉ tổ đau mắt cái màn hình! 🔥"
+            "Thôi tắt máy đi ngủ cho khỏe, chứ thức mà chia kiểu này chỉ tổ đau mắt cái màn hình! 🔥",
+            "Bức tranh Đêm Đầy Sao phía sau đang xoáy tít mù vì độ bất ổn của bạn kìa!",
+            "Van Gogh cắt một bên tai, còn bạn chắc cắt luôn phần trí nhớ ngữ pháp rồi đúng không?"
+        ];
+
+        // 3. Mức độ SIÊU ĐẲNG CẤP (Khi chạm mốc sai 10 câu liên tiếp trở lên 💀👑)
+        const LEGENDARY_RAGEBAIT = [
+            "10 CÂU SAI LIÊN TIẾP! Xin trân trọng phong tặng danh hiệu: Kẻ Hủy Diệt Ngữ Pháp Pháp, Nỗi Kinh Hoàng Của Viện Hàn Lâm Paris! 👑💀",
+            "Bầu trời Saint-Rémy đã nổi bão và đàn quạ đen đã bay ra tiễn biệt điểm số của bạn. Đến Vincent van Gogh đội mồ sống dậy cũng không vẽ nổi nỗi tuyệt vọng này! 🦅🌪️",
+            "Chuỗi thua 10 trận thông! Ở Paris người ta có bảo tàng Louvre lưu giữ kiệt tác, còn bạn vừa tự tay dựng nên bảo tàng những đáp án đi vào lòng đất! 🏛️🔥",
+            "Thập toàn đại bại! Bộ Giáo dục Pháp vừa gửi công điện khẩn: xin bạn đừng chia động từ nữa, họ tình nguyện dịch toàn bộ sách sang tiếng Việt cho bạn đọc! 📜😭",
+            "10 câu không trúng nổi một chữ! Tỷ lệ né đáp án đúng của bạn đạt mức nghệ thuật thượng thừa — né chuẩn xác hơn cả né thuế ở Monaco! 🎯🤡"
         ];
 
         // =========================================================================
@@ -951,10 +1044,6 @@
 
         // =========================================================================
         //  BỨC TRANH VAN GOGH — vẽ bằng canvas
-        //  Lớp tĩnh (vẽ 1 lần): bầu trời xoáy sơn dầu, trăng lưỡi liềm, 11 ngôi sao,
-        //  đồi núi, ngôi làng + tháp chuông, cây bách, hoa hướng dương.
-        //  Lớp động: sao nhấp nháy, nét cọ trôi theo dòng xoáy, cửa sổ nhà sáng đèn,
-        //  sao băng thỉnh thoảng bay ngang.
         // =========================================================================
         function initVanGoghCanvas() {
             const canvas = document.getElementById('vangogh-canvas');
@@ -964,16 +1053,54 @@
 
             let W = 0, H = 0, DPR = 1, SC = 1, SKY = 0;
             let paint = null;
-            let vortices = [], moon = { x: 0, y: 0, r: 10 }, stars = [], lights = [], drifters = [], shoot = null;
+            let vortices = [], moon = { x: 0, y: 0, r: 10 }, stars = [], lights = [], drifters = [], shoots = [], crows = [];
             let time = 0, last = 0, nextShoot = 7;
-            const F = { a: 0, s: 0 };                 // kết quả trường dòng chảy (góc, độ xoáy)
-            const art = { wind: 1, glow: 0 };         // phản ứng theo tương tác người dùng
+            const F = { a: 0, s: 0 };
+            const art = { wind: 1, glow: 0, storm: 0 };
             window.VanGogh = art;
 
-            // Đúng → sao rực sáng. Sai → gió lốc cuộn mạnh hơn (càng sai liên tiếp càng dữ).
+            function spawnShoot(fast) {
+                shoots.push({
+                    x: W * (.25 + Math.random() * .7),
+                    y: H * (.02 + Math.random() * .28),
+                    vx: -(fast ? 11 : 9) - Math.random() * 5,
+                    vy: (fast ? 4.2 : 3.5) + Math.random() * 2.5,
+                    life: 0
+                });
+            }
+
+            function spawnCrows() {
+                crows = [];
+                for (let i = 0; i < 14; i++) {
+                    crows.push({
+                        x: W + 40 + i * 55 + Math.random() * 40,
+                        y: H * (.16 + Math.random() * .42),
+                        vx: -(1.8 + Math.random() * 1.4),
+                        vy: (Math.random() - .5) * .45,
+                        span: (10 + Math.random() * 7) * SC,
+                        ph: Math.random() * TAU
+                    });
+                }
+            }
+
+            // Phản ứng của bức tranh theo kết quả
             art.kick = (type, streak) => {
-                if (type === 'ok') { art.glow = 1; art.wind = Math.max(art.wind, 1.8); }
-                else { art.wind = Math.min(9, 2.5 + (streak || 1) * 1.4); }
+                if (type === 'ok') {
+                    art.glow = 1;
+                    art.storm = 0;
+                    crows = [];
+                    art.wind = Math.max(art.wind, 1.8);
+                } else if (type === 'easter') {
+                    art.glow = 1.4;
+                    art.wind = 2.6;
+                    for (let i = 0; i < 6; i++) setTimeout(() => spawnShoot(true), i * 260);
+                } else if (type === 'apocalypse') {
+                    art.wind = 13;
+                    art.storm = 1;
+                    if (crows.length === 0) spawnCrows();
+                } else {
+                    art.wind = Math.min(9, 2.5 + (streak || 1) * 1.1);
+                }
             };
 
             function mulberry32(a) {
@@ -985,7 +1112,6 @@
                 };
             }
 
-            // Bố cục tranh theo kích thước màn hình
             function layout() {
                 const m = Math.min(W, H);
                 SC = Math.max(.7, Math.min(1.5, m / 900));
@@ -1004,7 +1130,6 @@
                 }));
             }
 
-            // Trường dòng chảy: dòng ngang gợn sóng + các xoáy nước kiểu "La Nuit étoilée"
             function field(x, y) {
                 let vx = 1, vy = Math.sin(x * .006 + y * .003) * .55, sw = 0;
                 for (let i = 0; i < vortices.length; i++) {
@@ -1076,7 +1201,6 @@
                 g.addColorStop(1, 'rgba(246,174,45,0)');
                 c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 6, 0, TAU); c.fill();
 
-                // Vầng hào quang bằng những nhát cọ đồng tâm
                 for (let k = 0; k < 5; k++) {
                     const rr = r * (1.55 + k * .55), n = Math.floor(rr * .9);
                     for (let i = 0; i < n; i++) {
@@ -1087,7 +1211,6 @@
                     }
                 }
 
-                // Vầng trăng lưỡi liềm (vẽ ở canvas phụ rồi khoét bớt)
                 const sz = Math.ceil(r * 2 + 8);
                 const oc = document.createElement('canvas');
                 oc.width = oc.height = Math.round(sz * DPR);
@@ -1162,7 +1285,6 @@
                 c.lineTo(W + 8, H); c.closePath();
                 c.fillStyle = 'hsl(212,45%,6%)'; c.fill();
 
-                // Những ngôi nhà
                 let x = W * .26;
                 while (x < W * .84) {
                     const w = (16 + rnd() * 26) * SC, h = (12 + rnd() * 22) * SC;
@@ -1177,7 +1299,6 @@
                     x += w + (2 + rnd() * 14) * SC;
                 }
 
-                // Tháp chuông nhà thờ
                 const cx = W * .585, cy = hillY(cx, gb, ga, .011, 2.1) + 2;
                 c.fillStyle = 'hsl(222,40%,9%)';
                 c.fillRect(cx - 14 * SC, cy - 46 * SC, 28 * SC, 54 * SC);
@@ -1188,7 +1309,6 @@
             function paintCypress(c, rnd) {
                 const m = Math.min(W, H);
                 const cx = W * .075, base = H + 10, h = Math.min(H * .78, m * .95), w = m * .085;
-                const top = base - h;
                 const hw = t => w * 1.15 * Math.pow(1 - t, .75) * (1 + .14 * Math.sin(t * 16 + 1));
                 const ctr = t => cx + w * .35 * Math.sin(t * 4.2);
 
@@ -1286,7 +1406,7 @@
                 const c = paint.getContext('2d');
                 c.setTransform(DPR, 0, 0, DPR, 0, 0);
                 c.lineCap = 'round'; c.lineJoin = 'round';
-                const rnd = mulberry32(1889);   // 1889: năm Van Gogh vẽ La Nuit étoilée
+                const rnd = mulberry32(1889);
 
                 const g = c.createLinearGradient(0, 0, 0, H);
                 g.addColorStop(0, '#060c24'); g.addColorStop(.45, '#0d1f55'); g.addColorStop(.8, '#1c4a8f'); g.addColorStop(1, '#0b1a30');
@@ -1325,10 +1445,15 @@
                 ctx.globalCompositeOperation = 'source-over';
                 ctx.drawImage(paint, 0, 0, W, H);
 
+                // Hiệu ứng bão đỏ tím khi sai 10 câu liên tiếp
+                if (art.storm > 0.01) {
+                    ctx.fillStyle = `rgba(120, 14, 48, ${(0.24 * art.storm).toFixed(3)})`;
+                    ctx.fillRect(0, 0, W, SKY);
+                }
+
                 art.wind += (1 - art.wind) * .025;
                 art.glow *= .96;
 
-                // Nét cọ trôi theo dòng xoáy
                 if (!reduceMotion) {
                     ctx.lineCap = 'round';
                     for (let i = 0; i < drifters.length; i++) {
@@ -1339,22 +1464,39 @@
                         if (d.life > d.max || d.x < -40 || d.x > W + 40 || d.y < -40 || d.y > SKY) { respawn(d); continue; }
                         const a = Math.sin(Math.PI * d.life / d.max) * d.a;
                         const dx = Math.cos(F.a) * d.len * .5, dy = Math.sin(F.a) * d.len * .5;
-                        ctx.strokeStyle = `hsla(${d.h.toFixed(0)},${d.s.toFixed(0)}%,${d.l.toFixed(0)}%,${a.toFixed(3)})`;
+                        const hue = art.storm > 0.2 ? 345 : d.h;
+                        ctx.strokeStyle = `hsla(${hue.toFixed(0)},${d.s.toFixed(0)}%,${d.l.toFixed(0)}%,${a.toFixed(3)})`;
                         ctx.lineWidth = d.w;
                         ctx.beginPath(); ctx.moveTo(d.x - dx, d.y - dy); ctx.lineTo(d.x + dx, d.y + dy); ctx.stroke();
                     }
                 }
 
-                // Ánh sáng cộng (additive)
+                // Đàn quạ bay (Champ de blé aux corbeaux) khi đạt mốc 10 chuỗi thua
+                if (crows.length > 0) {
+                    ctx.strokeStyle = 'rgba(8, 6, 14, 0.88)';
+                    ctx.lineWidth = 2.4 * SC;
+                    ctx.lineCap = 'round';
+                    for (let i = 0; i < crows.length; i++) {
+                        const cr = crows[i];
+                        cr.x += cr.vx;
+                        cr.y += cr.vy + Math.sin(time * 4 + cr.ph) * 0.4;
+                        if (cr.x < -50) cr.x = W + 50;
+                        const flap = Math.sin(time * 9 + cr.ph) * cr.span * 0.48;
+                        ctx.beginPath();
+                        ctx.moveTo(cr.x - cr.span, cr.y - flap);
+                        ctx.quadraticCurveTo(cr.x - cr.span * 0.4, cr.y - cr.span * 0.35, cr.x, cr.y);
+                        ctx.quadraticCurveTo(cr.x + cr.span * 0.4, cr.y - cr.span * 0.35, cr.x + cr.span, cr.y - flap);
+                        ctx.stroke();
+                    }
+                }
+
                 ctx.globalCompositeOperation = 'lighter';
 
-                // Vầng trăng thở
                 const mp = .9 + .1 * Math.sin(time * .8) + art.glow * .3;
                 const mg = ctx.createRadialGradient(moon.x, moon.y, moon.r * .8, moon.x, moon.y, moon.r * 6.5 * mp);
                 mg.addColorStop(0, 'rgba(255,224,130,.20)'); mg.addColorStop(1, 'rgba(246,174,45,0)');
                 ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(moon.x, moon.y, moon.r * 6.5 * mp, 0, TAU); ctx.fill();
 
-                // Sao nhấp nháy + vòng nét đứt xoay
                 for (let i = 0; i < stars.length; i++) {
                     const st = stars[i];
                     const p = .9 + .1 * Math.sin(time * 1.5 + st.ph) + art.glow * .4;
@@ -1374,7 +1516,6 @@
                     ctx.restore();
                 }
 
-                // Cửa sổ nhà sáng đèn
                 for (let i = 0; i < lights.length; i++) {
                     const l = lights[i];
                     const fl = .78 + .22 * Math.sin(time * (1.3 + (i % 5) * .31) + l.ph);
@@ -1385,22 +1526,23 @@
                     ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(l.x + l.w / 2, l.y + l.h / 2, 11 * SC, 0, TAU); ctx.fill();
                 }
 
-                // Sao băng
+                // Nhiều sao băng cùng lúc (hỗ trợ cả sao băng tự nhiên & mưa sao băng Easter Egg)
                 if (!reduceMotion) {
                     nextShoot -= dt;
-                    if (!shoot && nextShoot <= 0) {
-                        shoot = { x: W * (.3 + Math.random() * .6), y: H * (.03 + Math.random() * .25), vx: -9 - Math.random() * 5, vy: 3.5 + Math.random() * 2.5, life: 0 };
+                    if (nextShoot <= 0) {
+                        spawnShoot(false);
                         nextShoot = 12 + Math.random() * 14;
                     }
-                    if (shoot) {
-                        shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life++;
-                        const a = Math.sin(Math.PI * Math.min(1, shoot.life / 60));
-                        const tx = shoot.x - shoot.vx * 7, ty = shoot.y - shoot.vy * 7;
-                        const lg = ctx.createLinearGradient(shoot.x, shoot.y, tx, ty);
+                    for (let i = shoots.length - 1; i >= 0; i--) {
+                        const sh = shoots[i];
+                        sh.x += sh.vx; sh.y += sh.vy; sh.life++;
+                        const a = Math.sin(Math.PI * Math.min(1, sh.life / 60));
+                        const tx = sh.x - sh.vx * 7, ty = sh.y - sh.vy * 7;
+                        const lg = ctx.createLinearGradient(sh.x, sh.y, tx, ty);
                         lg.addColorStop(0, `rgba(255,250,220,${(.9 * a).toFixed(2)})`); lg.addColorStop(1, 'rgba(255,230,150,0)');
                         ctx.strokeStyle = lg; ctx.lineWidth = 2.4 * SC; ctx.lineCap = 'round';
-                        ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(tx, ty); ctx.stroke();
-                        if (shoot.life > 60) shoot = null;
+                        ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(tx, ty); ctx.stroke();
+                        if (sh.life > 60) shoots.splice(i, 1);
                     }
                 }
                 ctx.globalCompositeOperation = 'source-over';
@@ -1408,7 +1550,7 @@
 
             function loop(now) {
                 requestAnimationFrame(loop);
-                if (now - last < 33) return;      // ~30fps cho nhẹ máy
+                if (now - last < 33) return;
                 const dt = Math.min(.1, (now - last) / 1000);
                 last = now; time += dt;
                 drawFrame(dt);
@@ -1419,12 +1561,12 @@
                 W = window.innerWidth; H = window.innerHeight;
                 canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
                 layout(); buildPaint(); spawnDrifters();
+                if (art.storm > 0.5) spawnCrows();
                 if (reduceMotion) drawFrame(0);
             }
 
             let rt;
             window.addEventListener('resize', () => {
-                // Bỏ qua thay đổi nhỏ do thanh địa chỉ trên điện thoại ẩn/hiện
                 if (Math.abs(window.innerWidth - W) < 2 && Math.abs(window.innerHeight - H) < 150) return;
                 clearTimeout(rt); rt = setTimeout(setup, 180);
             });
@@ -1433,7 +1575,6 @@
             if (!reduceMotion) requestAnimationFrame(loop);
         }
 
-        // --- Hoa hướng dương SVG (logo, hình mờ, đầu trang, chân trang) ---
         function buildSunflowerSVG() {
             let s = '';
             const P = 20, step = 360 / P;
@@ -1454,7 +1595,6 @@
             document.querySelectorAll('[data-sunflower]').forEach(el => { el.innerHTML = svg; });
         }
 
-        // Góc trang trí khung tranh mạ vàng
         function initFrames() {
             document.querySelectorAll('.gilded-frame').forEach(f => {
                 ['tl', 'tr', 'bl', 'br'].forEach(pos => {
@@ -1463,6 +1603,36 @@
                     f.appendChild(d);
                 });
             });
+        }
+
+        // --- EASTER EGG: Bấm 5 lần vào Hoa Hướng Dương Header ---
+        function initEasterEgg() {
+            const logo = document.getElementById('logo-sunflower');
+            let clicks = 0;
+            let resetTimer = null;
+
+            logo.addEventListener('click', () => {
+                clicks++;
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(() => { clicks = 0; }, 2200);
+
+                petalBurst(logo, 8);
+
+                if (clicks >= 5) {
+                    clicks = 0;
+                    document.getElementById('easter-badge').classList.remove('hidden');
+                    if (window.VanGogh) window.VanGogh.kick('easter');
+                    const modal = document.getElementById('vincent-modal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            });
+        }
+
+        function closeVincentModal() {
+            const modal = document.getElementById('vincent-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         // --- DỮ LIỆU & LOGIC CHIA ĐỘNG TỪ ---
@@ -1482,6 +1652,7 @@
         let correctCount = 0;
         let lastNormalIndex = -1;
         let lastHarshIndex = -1;
+        let lastLegendaryIndex = -1;
 
         const verbsData = {
             "parler": {
@@ -1628,6 +1799,7 @@
             initVanGoghCanvas();
             initSunflowers();
             initFrames();
+            initEasterEgg();
             initTheoryMenu();
             initPracticeSettings();
         };
@@ -1695,6 +1867,26 @@
             });
         }
 
+        function toggleAllTenses() {
+            const checkboxes = document.querySelectorAll('#tense-checkboxes input[type="checkbox"]');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            checkboxes.forEach(cb => { cb.checked = !allChecked; });
+        }
+
+        function insertAccent(char) {
+            const input = document.getElementById('pr-input');
+            if (!input || input.disabled) return;
+            const start = input.selectionStart ?? input.value.length;
+            const end = input.selectionEnd ?? input.value.length;
+            input.value = input.value.slice(0, start) + char + input.value.slice(end);
+            input.focus();
+            input.setSelectionRange(start + char.length, start + char.length);
+        }
+
+        function stripAccents(str) {
+            return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
         function getSelectedTenses() {
             const checkboxes = document.querySelectorAll('#tense-checkboxes input[type="checkbox"]:checked');
             return Array.from(checkboxes).map(cb => cb.value);
@@ -1705,7 +1897,6 @@
             document.getElementById('stat-streak').innerText = wrongStreak;
         }
 
-        // Đại từ + élision (je → j' trước nguyên âm / h câm, kể cả chữ có dấu như é)
         function getPrefix(pronounIndex, answer, forTable) {
             switch (pronounIndex) {
                 case 0: return /^[aeiouhàâäéèêëîïôöùûü]/i.test(answer) ? "j'" : "je";
@@ -1736,6 +1927,7 @@
             wrongStreak = 0;
             correctCount = 0;
             updateStatsUI();
+            if (window.VanGogh) window.VanGogh.kick('ok');
             document.getElementById('practice-empty-state').style.display = 'none';
             document.getElementById('practice-card').classList.remove('hidden');
             document.getElementById('practice-card').classList.add('flex');
@@ -1745,9 +1937,19 @@
         function nextQuestion() {
             const selectedTenses = getSelectedTenses();
 
-            const rTenseId = selectedTenses[Math.floor(Math.random() * selectedTenses.length)];
-            const rVerb = VERB_LIST[Math.floor(Math.random() * VERB_LIST.length)];
-            const rPronounIndex = Math.floor(Math.random() * PRONOUNS.length);
+            let rTenseId, rVerb, rPronounIndex, attempts = 0;
+            do {
+                rTenseId = selectedTenses[Math.floor(Math.random() * selectedTenses.length)];
+                rVerb = VERB_LIST[Math.floor(Math.random() * VERB_LIST.length)];
+                rPronounIndex = Math.floor(Math.random() * PRONOUNS.length);
+                attempts++;
+            } while (
+                currentQuestion &&
+                attempts < 10 &&
+                rTenseId === currentQuestion.tenseId &&
+                rVerb === currentQuestion.verb &&
+                PRONOUNS[rPronounIndex] === currentQuestion.pronoun
+            );
 
             const rTenseObj = TENSES.find(t => t.id === rTenseId);
             const rawAnswer = verbsData[rVerb][rTenseId][rPronounIndex];
@@ -1779,30 +1981,37 @@
             document.getElementById('pr-feedback').className = "feedback hidden relative z-[1]";
         }
 
-        function getRoastMessage(isHarsh) {
-            const pool = isHarsh ? HARSH_RAGEBAIT : NORMAL_RAGEBAIT;
-            let lastIdx = isHarsh ? lastHarshIndex : lastNormalIndex;
+        function getRoastMessage(tier) {
+            let pool, lastIdx;
+            if (tier === 'legendary') {
+                pool = LEGENDARY_RAGEBAIT;
+                lastIdx = lastLegendaryIndex;
+            } else if (tier === 'harsh') {
+                pool = HARSH_RAGEBAIT;
+                lastIdx = lastHarshIndex;
+            } else {
+                pool = NORMAL_RAGEBAIT;
+                lastIdx = lastNormalIndex;
+            }
+
             let index;
             do {
                 index = Math.floor(Math.random() * pool.length);
             } while (index === lastIdx && pool.length > 1);
 
-            if (isHarsh) {
-                lastHarshIndex = index;
-            } else {
-                lastNormalIndex = index;
-            }
+            if (tier === 'legendary') lastLegendaryIndex = index;
+            else if (tier === 'harsh') lastHarshIndex = index;
+            else lastNormalIndex = index;
+
             return pool[index];
         }
 
-        // Cánh hoa vàng bung ra khi trả lời đúng
-        function petalBurst(container) {
+        function petalBurst(container, count = 16) {
             const colors = ['#F6AE2D', '#FFD66B', '#FFE082', '#F59E0B', '#FDBA74'];
-            const n = 16;
-            for (let i = 0; i < n; i++) {
+            for (let i = 0; i < count; i++) {
                 const p = document.createElement('span');
                 p.className = 'petal';
-                const ang = (Math.PI * 2 * i) / n + Math.random() * .4;
+                const ang = (Math.PI * 2 * i) / count + Math.random() * .4;
                 const dist = 70 + Math.random() * 80;
                 p.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(0) + 'px');
                 p.style.setProperty('--dy', (Math.sin(ang) * dist - 24).toFixed(0) + 'px');
@@ -1819,12 +2028,38 @@
 
             if (userVal === "") return;
 
-            const correctVal = currentQuestion.answer.toLowerCase();
+            const cleanUser = userVal.replace(/\s+/g, ' ');
             const feedback = document.getElementById('pr-feedback');
 
-            const cleanUser = userVal.replace(/\s+/g, ' ');
+            // Easter Egg mật mã trong ô trả lời (không tính đúng/sai)
+            if (cleanUser === 'vincent' || cleanUser === 'vangogh' || cleanUser === 'van gogh') {
+                if (window.VanGogh) window.VanGogh.kick('easter');
+                feedback.className = "feedback fb-easter relative z-[1]";
+                feedback.innerHTML = `
+                    <div class="text-sunflower text-xl mb-1"><i class="fa-solid fa-palette"></i></div>
+                    <div class="font-hand text-2xl text-starlight">« Bonjour l'artiste ! »</div>
+                    <div class="text-xs text-slate-300 mt-1">Bạn vừa gọi tên họa sĩ — bầu trời đã thả mưa sao băng chúc mừng, giờ thì chia động từ <strong class="text-sunflower">${currentQuestion.verb}</strong> đi nào!</div>
+                `;
+                petalBurst(feedback, 14);
+                inputEl.value = '';
+                inputEl.focus();
+                return;
+            }
+
+            if (cleanUser === 'bonjour') {
+                feedback.className = "feedback fb-easter relative z-[1]";
+                feedback.innerHTML = `
+                    <div class="font-serif italic text-starlight text-base">« Bonjour ! » — Lịch sự lắm, nhưng đây không phải câu trả lời đâu nha! 😄</div>
+                `;
+                inputEl.value = '';
+                inputEl.focus();
+                return;
+            }
+
+            const correctVal = currentQuestion.answer.toLowerCase();
 
             if (cleanUser === correctVal) {
+                const brokeLegendaryStreak = wrongStreak >= 10;
                 const brokeBadStreak = wrongStreak >= 2;
                 wrongStreak = 0;
                 correctCount++;
@@ -1832,19 +2067,42 @@
                 if (window.VanGogh) window.VanGogh.kick('ok');
 
                 feedback.className = "feedback fb-ok relative z-[1]";
-                const praise = brokeBadStreak
-                    ? `<strong>Cuối cùng cũng đúng được 1 câu rồi đó! 🎉</strong>`
-                    : `<strong>Parfait !</strong> Đáp án hoàn toàn chính xác.`;
+                let praise = `<strong>Parfait !</strong> Đáp án hoàn toàn chính xác.`;
+                if (brokeLegendaryStreak) {
+                    praise = `<strong>KỲ TÍCH XUẤT HIỆN! Sau chuỗi 10+ câu thảm họa cuối cùng bạn cũng sống sót! 🌅</strong>`;
+                } else if (brokeBadStreak) {
+                    praise = `<strong>Cuối cùng cũng đúng được 1 câu rồi đó! 🎉</strong>`;
+                }
                 feedback.innerHTML = `<div class="text-amber-300 text-xl mb-1"><i class="fa-solid fa-sun"></i></div><div class="text-sm">${praise}</div>`;
-                petalBurst(feedback);
+                petalBurst(feedback, brokeLegendaryStreak ? 28 : 16);
             } else {
                 wrongStreak++;
                 updateStatsUI();
-                const isHarsh = wrongStreak >= 2;
-                const roastText = getRoastMessage(isHarsh);
-                if (window.VanGogh) window.VanGogh.kick('bad', wrongStreak);
 
-                if (isHarsh) {
+                const isNearMiss = stripAccents(cleanUser) === stripAccents(correctVal);
+                const nearMissNote = isNearMiss
+                    ? `<div class="text-xs text-amber-300/90 mt-1.5"><i class="fa-solid fa-feather-pointed mr-1"></i>Suýt đúng! Bạn chỉ thiếu hoặc sai dấu phụ (accent) thôi.</div>`
+                    : '';
+
+                if (wrongStreak >= 10) {
+                    const roastText = getRoastMessage('legendary');
+                    if (window.VanGogh) window.VanGogh.kick('apocalypse', wrongStreak);
+
+                    feedback.className = "feedback fb-legendary apocalypse-shake-box relative z-[1]";
+                    feedback.innerHTML = `
+                        <div class="inline-flex items-center gap-1.5 bg-gradient-to-r from-rose-600 to-amber-500 text-night text-[11px] font-mono font-bold px-3 py-0.5 rounded-full uppercase tracking-wider mb-2.5 shadow">
+                            💀 ÁN TỬ NGHỆ THUẬT · SAI LIÊN TIẾP ${wrongStreak} CÂU
+                        </div>
+                        <div class="font-serif font-bold text-base sm:text-lg leading-snug mb-2.5 text-starlight">${roastText}</div>
+                        <div class="text-xs text-rose-200 pt-2.5 border-t border-sunflower/30">
+                            Đáp án đúng: <span class="font-mono font-semibold bg-night text-sunflower px-2.5 py-1 rounded border border-sunflower/50 ml-1 text-sm">${currentQuestion.answer}</span>
+                            ${nearMissNote}
+                        </div>
+                    `;
+                } else if (wrongStreak >= 2) {
+                    const roastText = getRoastMessage('harsh');
+                    if (window.VanGogh) window.VanGogh.kick('bad', wrongStreak);
+
                     feedback.className = "feedback fb-harsh hard-shake-box relative z-[1]";
                     feedback.innerHTML = `
                         <div class="inline-block bg-rose-600 text-white text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">
@@ -1853,14 +2111,19 @@
                         <div class="font-semibold text-base sm:text-lg leading-snug mb-2 text-rose-200">${roastText}</div>
                         <div class="text-xs text-rose-300 pt-2 border-t border-rose-500/30">
                             Đáp án đúng: <span class="font-mono font-semibold bg-night text-sunflower px-2.5 py-1 rounded border border-sunflower/40 ml-1 text-sm">${currentQuestion.answer}</span>
+                            ${nearMissNote}
                         </div>
                     `;
                 } else {
+                    const roastText = getRoastMessage('normal');
+                    if (window.VanGogh) window.VanGogh.kick('bad', wrongStreak);
+
                     feedback.className = "feedback fb-bad shake-box relative z-[1]";
                     feedback.innerHTML = `
                         <div class="font-semibold text-base mb-2 text-crimson">${roastText}</div>
                         <div class="text-xs text-slate-300">
                             Đáp án đúng: <span class="font-mono font-semibold bg-night text-starlight px-2.5 py-1 rounded border border-sunflower/30 ml-1 text-sm">${currentQuestion.answer}</span>
+                            ${nearMissNote}
                         </div>
                     `;
                 }
@@ -1868,7 +2131,8 @@
 
             inputEl.disabled = true;
             document.getElementById('pr-submit-container').classList.add('hidden');
-            document.getElementById('pr-actions-post').classList.remove('hidden');
+            const actionsPost = document.getElementById('pr-actions-post');
+            actionsPost.classList.remove('hidden');
             document.getElementById('pr-next').focus();
         }
 
