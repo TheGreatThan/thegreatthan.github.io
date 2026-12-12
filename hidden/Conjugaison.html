@@ -3,116 +3,393 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chuyên Đề Động Từ Tiếng Pháp Chuyên Sâu</title>
+    <meta name="theme-color" content="#070D20">
+    <title>La Conjugaison — Nuit Étoilée &amp; Tournesols</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
-    <style>
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #f4f7f6; 
-            color: #1e293b;
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        hand: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        night: '#070D20',
+                        prussian: '#0F1B3D',
+                        cerulean: '#38BDF8',
+                        sunflower: '#F6AE2D',
+                        starlight: '#FFE082',
+                        canvas: '#F5F0E6',
+                        crimson: '#FB7185',
+                        ochre: '#D98E04',
+                    },
+                }
+            }
         }
-        .font-serif-fr { font-family: 'Merriweather', serif; }
-        
-        .tab-pane { display: none; animation: fadeIn 0.3s ease-in-out; }
+    </script>
+    <style>
+        :root {
+            --sun: #F6AE2D;
+            --star: #FFE082;
+            --canvas: #F5F0E6;
+            --night: #070D20;
+            /* Hạt vải canvas (noise) dùng làm kết cấu sơn dầu */
+            --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .75  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #070D20; color: #F5F0E6; overflow-x: hidden; }
+
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: #060b1b; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #F6AE2D, #b9770e); border-radius: 999px; border: 2px solid #060b1b; }
+
+        /* ---------- NỀN TRANH ---------- */
+        #vangogh-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .painting-vignette {
+            position: fixed; inset: 0; z-index: 1; pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 38%, transparent 32%, rgba(4, 7, 18, .62) 100%),
+                linear-gradient(180deg, rgba(4, 7, 18, .35) 0%, transparent 18%, transparent 80%, rgba(4, 7, 18, .4) 100%);
+        }
+        .grain {
+            position: fixed; inset: 0; z-index: 2; pointer-events: none;
+            background-image: var(--noise); opacity: .16; mix-blend-mode: overlay;
+        }
+        .content-layer { position: relative; z-index: 10; }
+
+        /* ---------- HEADER ---------- */
+        .site-header {
+            background: linear-gradient(180deg, rgba(7, 13, 32, .90), rgba(7, 13, 32, .62));
+            backdrop-filter: blur(14px) saturate(1.2);
+            -webkit-backdrop-filter: blur(14px) saturate(1.2);
+            border-bottom: 1px solid rgba(246, 174, 45, .22);
+        }
+        .site-header::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 224, 130, .75), transparent);
+        }
+        .logo-sun { width: 50px; height: 50px; flex-shrink: 0; filter: drop-shadow(0 0 14px rgba(246, 174, 45, .55)); animation: spin 120s linear infinite; }
+        .title-gold {
+            background: linear-gradient(180deg, #FFF6D1 0%, #FFE082 42%, #F6AE2D 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 2px 14px rgba(246, 174, 45, .30));
+        }
+        .nav-pill {
+            display: flex; align-items: center; padding: 4px; border-radius: 999px;
+            background: rgba(10, 18, 44, .9); border: 1px solid rgba(246, 174, 45, .28);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, .4);
+        }
+        .nav-btn {
+            padding: .5rem 1.25rem; border-radius: 999px; font-size: .875rem; font-weight: 500;
+            color: #CBD5E1; transition: all .25s; display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .nav-btn:hover { color: var(--star); }
+        .nav-btn.active {
+            color: #1a1204; font-weight: 700;
+            background: linear-gradient(135deg, #F6AE2D 0%, #FFD66B 55%, #F6AE2D 100%);
+            box-shadow: 0 0 22px rgba(246, 174, 45, .45), inset 0 1px 0 rgba(255, 255, 255, .5);
+        }
+
+        /* ---------- KHUNG TRANH ---------- */
+        .glass-panel, .gilded-frame { position: relative; backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+        .glass-panel {
+            background: linear-gradient(150deg, rgba(14, 24, 56, .80), rgba(8, 14, 36, .88));
+            border: 1px solid rgba(246, 174, 45, .24);
+            border-radius: 1.1rem;
+            box-shadow: 0 24px 50px -16px rgba(2, 5, 18, .85), inset 0 0 0 1px rgba(255, 224, 130, .05);
+        }
+        .gilded-frame {
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(13, 23, 54, .88), rgba(7, 13, 34, .92));
+            border: 1px solid rgba(246, 174, 45, .5);
+            border-radius: 1.25rem;
+            box-shadow:
+                0 0 0 1px rgba(7, 13, 32, .95),
+                0 0 0 6px rgba(246, 174, 45, .09),
+                0 34px 70px -22px rgba(0, 0, 0, .9),
+                0 0 60px -10px rgba(246, 174, 45, .12),
+                inset 0 0 90px rgba(246, 174, 45, .035);
+        }
+        .gilded-frame::before {
+            content: ''; position: absolute; inset: 9px; border-radius: .85rem; pointer-events: none;
+            border: 1px solid rgba(246, 174, 45, .2);
+        }
+        .glass-panel::after, .gilded-frame::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+            background-image: var(--noise); opacity: .05; mix-blend-mode: overlay;
+        }
+        .frame-corner {
+            position: absolute; width: 36px; height: 36px; pointer-events: none; z-index: 3; opacity: .95;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M2 38V13C2 6.9 6.9 2 13 2H38' fill='none' stroke='%23F6AE2D' stroke-width='1.6' stroke-linecap='round'/><path d='M8 38V17C8 12 12 8 17 8H38' fill='none' stroke='%23F6AE2D' stroke-opacity='.4' stroke-width='1'/><circle cx='13' cy='13' r='2.6' fill='%23FFE082'/></svg>") no-repeat center / contain;
+        }
+        .frame-corner.tl { top: 5px; left: 5px; }
+        .frame-corner.tr { top: 5px; right: 5px; transform: scaleX(-1); }
+        .frame-corner.bl { bottom: 5px; left: 5px; transform: scaleY(-1); }
+        .frame-corner.br { bottom: 5px; right: 5px; transform: scale(-1, -1); }
+
+        .watermark-sun { position: absolute; top: -70px; right: -70px; width: 280px; height: 280px; opacity: .07; pointer-events: none; z-index: 0; animation: spin 180s linear infinite; }
+        .big-sun { width: 120px; height: 120px; filter: drop-shadow(0 0 28px rgba(246, 174, 45, .55)); animation: spin 90s linear infinite; }
+        .footer-sun { width: 44px; height: 44px; margin: 0 auto .75rem; opacity: .9; filter: drop-shadow(0 0 12px rgba(246, 174, 45, .5)); animation: spin 120s linear infinite; }
+
+        /* ---------- TABS & ANIMATION ---------- */
+        .tab-pane { display: none; animation: fadeIn .45s cubic-bezier(.16, 1, .3, 1); }
         .tab-pane.active { display: block; }
-        
-        .theory-content { display: none; animation: slideIn 0.3s ease-out; }
+        .theory-content { display: none; position: relative; z-index: 1; animation: slideIn .5s cubic-bezier(.16, 1, .3, 1); }
         .theory-content.active { display: block; }
 
+        @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
-        }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
         @keyframes hardShake {
-            0%, 100% { transform: translateX(0) rotate(0deg); }
-            15%, 45%, 75% { transform: translateX(-10px) rotate(-1deg); }
-            30%, 60%, 90% { transform: translateX(10px) rotate(1deg); }
+            0%, 100% { transform: translateX(0) rotate(0); }
+            15%, 45%, 75% { transform: translateX(-9px) rotate(-.8deg); }
+            30%, 60%, 90% { transform: translateX(9px) rotate(.8deg); }
         }
-        .shake-box { animation: shake 0.35s ease-in-out; }
-        .hard-shake-box { animation: hardShake 0.45s ease-in-out; }
+        @keyframes petalFly {
+            0% { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(.4); }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.1); }
+        }
+        .shake-box { animation: shake .35s ease-in-out; }
+        .hard-shake-box { animation: hardShake .45s ease-in-out; }
 
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }
-        
-        .highlight-box { border-left: 4px solid #3b82f6; background-color: #eff6ff; padding: 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 1rem 0; }
-        .rule-title { font-weight: 700; color: #1e3a8a; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;}
-        .verb-tag { background: #e0e7ff; color: #3730a3; padding: 0.1rem 0.4rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.9em;}
-        
-        .emploi-box { border: 1px solid #e2e8f0; border-radius: 0.75rem; overflow: hidden; margin-bottom: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .emploi-header { background-color: #f8fafc; padding: 0.75rem 1.25rem; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #0f172a; display: flex; align-items: center; }
-        .emploi-content { background-color: #ffffff; padding: 1.25rem; }
-        .emploi-item { margin-bottom: 1rem; }
-        .emploi-item:last-child { margin-bottom: 0; }
-        .emploi-title { font-weight: 600; color: #334155; margin-bottom: 0.25rem; }
-        .emploi-example { color: #64748b; font-size: 0.95rem; padding-left: 1rem; border-left: 2px solid #cbd5e1; font-style: italic; }
+        .custom-scrollbar::-webkit-scrollbar { height: 5px; width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(8, 14, 33, .4); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(246, 174, 45, .4); border-radius: 999px; border: 0; }
+
+        /* ---------- MENU CÁC THÌ ---------- */
+        .menu-btn {
+            width: 100%; text-align: left; padding: .9rem 1.1rem; display: flex; align-items: center; gap: .8rem;
+            font-size: .875rem; color: #CBD5E1; white-space: nowrap; border-left: 3px solid transparent; transition: all .25s;
+        }
+        .menu-btn:hover { color: var(--canvas); background: rgba(246, 174, 45, .07); }
+        .menu-btn .roman {
+            width: 1.7rem; height: 1.7rem; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0;
+            font-family: 'Playfair Display', serif; font-style: italic; font-size: .7rem; color: var(--sun);
+            border: 1px solid rgba(246, 174, 45, .4); transition: all .25s;
+        }
+        .menu-btn.active {
+            color: var(--star); font-weight: 600; border-left-color: var(--sun);
+            background: linear-gradient(90deg, rgba(246, 174, 45, .22), rgba(246, 174, 45, .02));
+        }
+        .menu-btn.active .roman { background: var(--sun); color: #1a1204; border-color: var(--sun); box-shadow: 0 0 14px rgba(246, 174, 45, .6); }
+        @media (max-width: 1023px) {
+            .menu-btn { border-left: 0; border-bottom: 3px solid transparent; }
+            .menu-btn.active { border-bottom-color: var(--sun); background: linear-gradient(180deg, rgba(246, 174, 45, .02), rgba(246, 174, 45, .2)); }
+        }
+
+        /* ---------- TIÊU ĐỀ MỖI THÌ ---------- */
+        .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; color: #38BDF8; }
+        .tense-head { position: relative; margin-bottom: 1.75rem; padding-bottom: 1.75rem; }
+        .tense-head::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; opacity: .75;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='14' viewBox='0 0 60 14'><path d='M0 7C10 0 20 0 30 7S50 14 60 7' fill='none' stroke='%23F6AE2D' stroke-width='1.8' stroke-linecap='round'/></svg>") repeat-x;
+            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 100%);
+        }
+        .tense-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 2.7rem); line-height: 1.1; margin-top: .3rem; }
+
+        /* ---------- THẺ LÝ THUYẾT ---------- */
+        .emploi-box {
+            border: 1px solid rgba(246, 174, 45, .24); border-radius: 1rem; overflow: hidden; margin-bottom: 2.25rem;
+            background: linear-gradient(160deg, rgba(12, 21, 48, .75), rgba(8, 14, 34, .7));
+        }
+        .emploi-header {
+            background: linear-gradient(90deg, rgba(246, 174, 45, .2) 0%, rgba(15, 27, 61, .75) 100%);
+            padding: .85rem 1.5rem; border-bottom: 1px solid rgba(246, 174, 45, .22);
+            font-weight: 600; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--star);
+            display: flex; align-items: center; gap: .65rem;
+        }
+        .emploi-content { padding: 1.5rem; }
+        .emploi-item { margin-bottom: 1.15rem; padding-bottom: 1.15rem; border-bottom: 1px dashed rgba(245, 240, 230, .12); }
+        .emploi-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .emploi-title { font-weight: 600; color: var(--canvas); margin-bottom: .45rem; font-size: .975rem; }
+        .emploi-example {
+            color: #CBD5E1; font-size: .925rem; font-style: italic; padding: .55rem .9rem;
+            border-left: 2px solid rgba(246, 174, 45, .65); border-radius: 0 .5rem .5rem 0;
+            background: linear-gradient(90deg, rgba(246, 174, 45, .08), transparent);
+        }
+        .emploi-example strong { color: var(--sun); font-style: normal; font-weight: 600; }
+
+        .highlight-box {
+            border-left: 3px solid var(--sun); padding: 1.1rem 1.35rem; margin: 1.25rem 0; border-radius: 0 .75rem .75rem 0;
+            background: linear-gradient(90deg, rgba(246, 174, 45, .14) 0%, rgba(56, 189, 248, .05) 100%);
+            color: var(--canvas);
+        }
+        .hl-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--sun); margin-bottom: .3rem; }
+
+        .rule-title { font-weight: 600; font-size: 1.125rem; color: var(--star); margin-bottom: .75rem; display: flex; align-items: center; gap: .65rem; }
+        .verb-tag {
+            background: rgba(56, 189, 248, .14); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, .28);
+            padding: .1rem .45rem; border-radius: .3rem; font-family: 'JetBrains Mono', monospace; font-size: .85em; font-weight: 500;
+        }
+        .group-badge { font-family: 'JetBrains Mono', monospace; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .65rem; border-radius: .4rem; border: 1px solid; }
+        .gb-1 { background: rgba(14, 165, 233, .15); color: #38BDF8; border-color: rgba(56, 189, 248, .35); }
+        .gb-2 { background: rgba(16, 185, 129, .15); color: #6EE7B7; border-color: rgba(52, 211, 153, .35); }
+        .gb-3 { background: rgba(244, 63, 94, .15); color: #FB7185; border-color: rgba(251, 113, 133, .35); }
+
+        .palette-card {
+            position: relative; padding: 1rem 1.1rem; border-radius: .95rem;
+            background: linear-gradient(160deg, rgba(15, 28, 62, .85), rgba(8, 15, 36, .85));
+            border: 1px solid rgba(246, 174, 45, .2);
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+        }
+        .palette-card::before {
+            content: ''; position: absolute; left: 16px; top: -1px; width: 42px; height: 3px; border-radius: 3px;
+            background: linear-gradient(90deg, var(--sun), transparent);
+        }
+        .palette-card:hover { transform: translateY(-3px); border-color: rgba(246, 174, 45, .5); box-shadow: 0 16px 32px -14px rgba(0, 0, 0, .8), 0 0 26px rgba(246, 174, 45, .1); }
+        .pc-title { font-weight: 600; font-size: .875rem; margin-bottom: .25rem; }
+        .pc-note { font-size: .75rem; color: #94A3B8; margin-bottom: .55rem; }
+        .formula {
+            font-family: 'JetBrains Mono', monospace; font-size: .75rem; line-height: 1.75; color: var(--canvas);
+            background: rgba(4, 8, 20, .7); border: 1px solid rgba(255, 255, 255, .06); border-radius: .6rem; padding: .7rem .85rem;
+        }
+
+        /* ---------- LUYỆN TẬP ---------- */
+        .sunflower-checkbox {
+            appearance: none; width: 1.2rem; height: 1.2rem; flex-shrink: 0; cursor: pointer; position: relative;
+            border: 1.5px solid rgba(246, 174, 45, .55); border-radius: .35rem; background: rgba(8, 14, 33, .7); transition: all .2s;
+        }
+        .sunflower-checkbox:checked { background: linear-gradient(135deg, #F6AE2D, #FFD66B); border-color: #F6AE2D; box-shadow: 0 0 12px rgba(246, 174, 45, .5); }
+        .sunflower-checkbox:checked::after {
+            content: ''; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 9px;
+            border: solid #1a1204; border-width: 0 2px 2px 0; transform: rotate(45deg);
+        }
+        .tense-opt {
+            display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none;
+            padding: .65rem .8rem; border-radius: .8rem; border: 1px solid transparent; transition: all .2s;
+        }
+        .tense-opt:hover { background: rgba(246, 174, 45, .09); border-color: rgba(246, 174, 45, .22); }
+
+        .btn-gold {
+            position: relative; overflow: hidden; color: #1a1204; font-weight: 700; border-radius: .9rem;
+            background: linear-gradient(135deg, #F6AE2D 0%, #FFD66B 55%, #F6AE2D 100%);
+            box-shadow: 0 10px 26px -10px rgba(246, 174, 45, .65), inset 0 1px 0 rgba(255, 255, 255, .55);
+            transition: transform .15s, filter .2s, box-shadow .2s;
+        }
+        .btn-gold:hover { filter: brightness(1.06); box-shadow: 0 14px 32px -10px rgba(246, 174, 45, .8), inset 0 1px 0 rgba(255, 255, 255, .6); }
+        .btn-gold:active { transform: scale(.985); }
+        .btn-gold::after {
+            content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent); transition: left .7s;
+        }
+        .btn-gold:hover::after { left: 130%; }
+        .btn-ghost {
+            color: var(--star); font-weight: 500; border-radius: .9rem; background: rgba(11, 20, 46, .9);
+            border: 1px solid rgba(246, 174, 45, .32); transition: all .2s;
+        }
+        .btn-ghost:hover { background: rgba(246, 174, 45, .16); border-color: rgba(246, 174, 45, .6); }
+        .btn-ghost:active { transform: scale(.985); }
+
+        .stat-pill { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: #CBD5E1; }
+        .answer-shell {
+            display: flex; align-items: baseline; gap: .8rem; padding: .9rem 1.3rem; border-radius: 1rem;
+            background: rgba(4, 8, 20, .85); border: 1px solid rgba(246, 174, 45, .32);
+            box-shadow: inset 0 2px 12px rgba(0, 0, 0, .5); transition: all .25s;
+        }
+        .answer-shell:focus-within { border-color: var(--sun); box-shadow: inset 0 2px 12px rgba(0, 0, 0, .5), 0 0 28px rgba(246, 174, 45, .35); }
+
+        .feedback { position: relative; margin-top: 1.5rem; padding: 1.25rem; border-radius: 1rem; text-align: center; max-width: 32rem; margin-left: auto; margin-right: auto; width: 100%; }
+        .fb-ok { background: rgba(2, 44, 34, .72); color: #A7F3D0; border: 1px solid rgba(52, 211, 153, .45); }
+        .fb-bad { background: rgba(76, 5, 25, .62); color: #FFE4E6; border: 1px solid rgba(251, 113, 133, .45); }
+        .fb-harsh { background: rgba(76, 5, 25, .85); color: #FFE4E6; border: 2px solid rgba(244, 63, 94, .75); box-shadow: 0 0 36px rgba(244, 63, 94, .25); }
+        .petal {
+            position: absolute; left: 50%; top: 50%; width: 9px; height: 16px; pointer-events: none; z-index: 5;
+            border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%; animation: petalFly .95s ease-out forwards;
+        }
+
+        .gold-text-glow { text-shadow: 0 0 28px rgba(246, 174, 45, .35); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .logo-sun, .watermark-sun, .big-sun, .footer-sun { animation: none; }
+            .tab-pane, .theory-content { animation: none; }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-sunflower selection:text-night">
 
-    <header class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white shadow-lg sticky top-0 z-40">
-        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
-            <div class="flex items-center space-x-3 mb-4 md:mb-0">
-                <i class="fa-solid fa-graduation-cap text-3xl text-yellow-400"></i>
-                <h1 class="text-2xl font-bold font-serif-fr tracking-wide">La Conjugaison Pro</h1>
+    <!-- Bức tranh Đêm Đầy Sao & Hoa Hướng Dương (vẽ bằng canvas) -->
+    <canvas id="vangogh-canvas" aria-hidden="true"></canvas>
+    <div class="painting-vignette"></div>
+    <div class="grain"></div>
+
+    <!-- Header -->
+    <header class="site-header content-layer sticky top-0 z-40">
+        <div class="container mx-auto px-5 py-3.5 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="logo-sun" data-sunflower aria-hidden="true"></div>
+                <div>
+                    <h1 class="font-serif font-bold text-2xl sm:text-[1.9rem] leading-none tracking-tight title-gold">La Conjugaison<span class="text-sunflower">.</span></h1>
+                    <p class="font-hand text-[1.2rem] text-starlight/90 leading-none mt-1.5">Nuit Étoilée &amp; Tournesols</p>
+                </div>
             </div>
-            
-            <div class="flex space-x-2 bg-indigo-950 p-1.5 rounded-lg border border-indigo-700">
-                <button onclick="switchMainTab('ly-thuyet')" id="nav-theory" class="px-6 py-2 rounded-md font-semibold transition-all bg-white text-indigo-900 shadow-sm">Lý thuyết chi tiết</button>
-                <button onclick="switchMainTab('luyen-tap')" id="nav-practice" class="px-6 py-2 rounded-md font-semibold transition-all text-indigo-200 hover:text-white hover:bg-indigo-800">Luyện tập</button>
-            </div>
+
+            <nav class="nav-pill" role="tablist">
+                <button onclick="switchMainTab('ly-thuyet')" id="nav-theory" class="nav-btn active" role="tab">
+                    <i class="fa-solid fa-book-open text-xs"></i> Lý thuyết
+                </button>
+                <button onclick="switchMainTab('luyen-tap')" id="nav-practice" class="nav-btn" role="tab">
+                    <i class="fa-solid fa-pen-nib text-xs"></i> Luyện tập
+                </button>
+            </nav>
         </div>
     </header>
 
-    <main class="flex-grow container mx-auto px-4 py-8 max-w-7xl">
-        
-        <!-- ================= LÝ THUYẾT SECTION ================= -->
+    <main class="content-layer flex-grow container mx-auto px-5 py-8 md:py-12 max-w-6xl">
+
+        <!-- ================= LÝ THUYẾT ================= -->
         <section id="ly-thuyet" class="tab-pane active">
-            <div class="flex flex-col lg:flex-row gap-6">
-                
-                <!-- Sidebar Menu -->
-                <div class="w-full lg:w-1/4 flex-shrink-0">
-                    <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden sticky top-28">
-                        <div class="bg-slate-800 px-5 py-4 border-b border-slate-200 font-bold text-white uppercase tracking-wider flex items-center">
-                            <i class="fa-solid fa-list-ul mr-2"></i> Các Thì (Temps)
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+                <aside class="w-full lg:w-64 flex-shrink-0 lg:sticky lg:top-28">
+                    <div class="glass-panel overflow-hidden">
+                        <div class="px-5 py-3.5 border-b border-sunflower/20 flex items-center justify-between bg-sunflower/5">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-starlight">Các Thì</span>
+                            <span class="font-serif italic text-sm text-sunflower">Temps</span>
                         </div>
-                        <ul class="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible custom-scrollbar" id="theory-menu">
-                            <!-- JS will populate menu items here -->
+                        <ul class="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible custom-scrollbar divide-x lg:divide-x-0 lg:divide-y divide-sunflower/10" id="theory-menu">
+                            <!-- JS populates menu items -->
                         </ul>
                     </div>
-                </div>
+                </aside>
 
-                <!-- Theory Content Area -->
-                <div class="w-full lg:w-3/4 bg-white rounded-xl shadow-md border border-slate-200 p-6 lg:p-10" id="theory-container">
-                    
+                <div class="w-full flex-1 gilded-frame p-6 sm:p-10 lg:p-12" id="theory-container">
+                    <div class="watermark-sun" data-sunflower aria-hidden="true"></div>
+
+                    <!-- 1. PRÉSENT -->
                     <div id="content-present" class="theory-content active">
-                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Présent de l'indicatif (Hiện tại)</h2>
-                        
+                        <div class="tense-head">
+                            <span class="eyebrow">Temps I · Indicatif</span>
+                            <h2 class="tense-title title-gold">Présent de l'indicatif</h2>
+                            <p class="text-slate-300 text-sm mt-2">Thì Hiện tại đơn — Nền tảng của giao tiếp và chia động từ.</p>
+                        </div>
+
                         <div class="emploi-box">
-                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
-                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng thì Hiện tại?
-                            </div>
+                            <div class="emploi-header"><i class="fa-solid fa-palette text-sunflower"></i> Khi nào sử dụng thì Hiện tại?</div>
                             <div class="emploi-content">
                                 <div class="emploi-item">
-                                    <div class="emploi-title">1. Một hành động đang diễn ra tại thời điểm nói</div>
+                                    <div class="emploi-title">01. Một hành động đang diễn ra tại thời điểm nói</div>
                                     <div class="emploi-example">Je <strong>mange</strong> une pomme. (Tôi đang ăn một quả táo.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">2. Một thói quen, hành động lặp đi lặp lại</div>
+                                    <div class="emploi-title">02. Một thói quen, hành động lặp đi lặp lại</div>
                                     <div class="emploi-example">Je <strong>vais</strong> à l'école tous les jours. (Tôi đi học mỗi ngày.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">3. Một sự thật hiển nhiên, chân lý</div>
+                                    <div class="emploi-title">03. Một sự thật hiển nhiên, chân lý</div>
                                     <div class="emploi-example">Le soleil se <strong>lève</strong> à l'est. (Mặt trời mọc ở hướng Đông.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">4. Một hành động ở tương lai rất gần (dự định chắc chắn)</div>
+                                    <div class="emploi-title">04. Một hành động ở tương lai rất gần (dự định chắc chắn)</div>
                                     <div class="emploi-example">J'<strong>arrive</strong> dans 5 minutes. (Tôi sẽ đến trong 5 phút nữa.)</div>
                                 </div>
                             </div>
@@ -120,157 +397,157 @@
 
                         <div class="space-y-8">
                             <div>
-                                <h3 class="rule-title"><span class="bg-blue-100 text-blue-800 px-2 rounded">Nhóm 1</span> Động từ đuôi -ER</h3>
-                                <p>Bỏ <em>-er</em>, thêm: <strong class="text-blue-600">-e, -es, -e, -ons, -ez, -ent</strong>.</p>
-                                <ul class="list-disc pl-5 mt-2 text-sm space-y-1 text-slate-600">
-                                    <li><strong>Đặc biệt:</strong> <span class="verb-tag">commencer</span> -> nous commençons (giữ âm s).</li>
-                                    <li><span class="verb-tag">manger</span> -> nous mangeons (giữ âm j).</li>
-                                    <li><span class="verb-tag">jeter/appeler</span> -> je jette, j'appelle (nhân đôi phụ âm trước e câm).</li>
+                                <h3 class="rule-title"><span class="group-badge gb-1">Nhóm 1</span> Động từ đuôi -ER</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">Bỏ đuôi <em>-er</em>, thêm bộ đuôi chuẩn: <strong class="font-mono text-sunflower">-e, -es, -e, -ons, -ez, -ent</strong>.</p>
+                                <ul class="list-disc pl-5 mt-3 text-sm space-y-1.5 text-slate-300 marker:text-sunflower">
+                                    <li><strong class="text-canvas">Đặc biệt:</strong> <span class="verb-tag">commencer</span> → <span class="font-mono text-starlight">nous commençons</span> (thêm dấu móc để giữ âm /s/).</li>
+                                    <li><span class="verb-tag">manger</span> → <span class="font-mono text-starlight">nous mangeons</span> (thêm <em>e</em> để giữ âm /ʒ/).</li>
+                                    <li><span class="verb-tag">jeter / appeler</span> → <span class="font-mono text-starlight">je jette, j'appelle</span> (nhân đôi phụ âm trước âm <em>e</em> câm).</li>
                                 </ul>
                             </div>
-                            
-                            <div>
-                                <h3 class="rule-title"><span class="bg-emerald-100 text-emerald-800 px-2 rounded">Nhóm 2</span> Động từ đuôi -IR (-issant)</h3>
-                                <p>Bỏ <em>-ir</em>, thêm: <strong class="text-emerald-600">-is, -is, -it, -issons, -issez, -issent</strong>. (VD: <em>finir, choisir</em>)</p>
+
+                            <div class="pt-6 border-t border-sunflower/15">
+                                <h3 class="rule-title"><span class="group-badge gb-2">Nhóm 2</span> Động từ đuôi -IR (-issant)</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">Bỏ <em>-ir</em>, thêm: <strong class="font-mono text-emerald-300">-is, -is, -it, -issons, -issez, -issent</strong>. <span class="italic">(VD: finir, choisir)</span></p>
                             </div>
 
-                            <div>
-                                <h3 class="rule-title"><span class="bg-rose-100 text-rose-800 px-2 rounded">Nhóm 3</span> Các nhóm Bất quy tắc chi tiết</h3>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
-                                    <div class="border rounded p-4 bg-slate-50">
-                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">1. partir, dormir, sortir...</h4>
-                                        <p class="text-xs text-slate-600 mb-2">Bỏ phụ âm cuối ở số ít. (-s, -s, -t, -ons, -ez, -ent)</p>
-                                        <p class="text-sm font-mono">je pars, il part, nous partons<br>je dors, tu dors, ils dorment</p>
+                            <div class="pt-6 border-t border-sunflower/15">
+                                <h3 class="rule-title"><span class="group-badge gb-3">Nhóm 3</span> Các nhóm Bất quy tắc chi tiết</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight">1. partir, dormir, sortir...</h4>
+                                        <p class="pc-note">Bỏ phụ âm cuối ở số ít (-s, -s, -t, -ons, -ez, -ent).</p>
+                                        <p class="formula">je pars, il part, nous partons<br>je dors, tu dors, ils dorment</p>
                                     </div>
-                                    <div class="border rounded p-4 bg-slate-50">
-                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">2. ouvrir, offrir, souffrir...</h4>
-                                        <p class="text-xs text-slate-600 mb-2">Chia như nhóm 1 (-e, -es, -e...).</p>
-                                        <p class="text-sm font-mono">j'ouvre, tu ouvres, nous ouvrons</p>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight">2. ouvrir, offrir, souffrir...</h4>
+                                        <p class="pc-note">Chia giống hệt nhóm 1 (-e, -es, -e...).</p>
+                                        <p class="formula">j'ouvre, tu ouvres, nous ouvrons</p>
                                     </div>
-                                    <div class="border rounded p-4 bg-slate-50">
-                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">3. venir, tenir (và phái sinh)</h4>
-                                        <p class="text-xs text-slate-600 mb-2">en -> ien ở số ít và ils.</p>
-                                        <p class="text-sm font-mono">je viens, il vient, n. venons, ils viennent</p>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight">3. venir, tenir (và phái sinh)</h4>
+                                        <p class="pc-note">Biến đổi <em>en → ien</em> ở số ít và <em>ils</em>.</p>
+                                        <p class="formula">je viens, il vient, n. venons, ils viennent</p>
                                     </div>
-                                    <div class="border rounded p-4 bg-slate-50">
-                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">4. prendre, apprendre...</h4>
-                                        <p class="text-xs text-slate-600 mb-2">-ds, -ds, -d, -nons, -nez, -nnent.</p>
-                                        <p class="text-sm font-mono">je prends, n. prenons, ils prennent</p>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight">4. prendre, apprendre...</h4>
+                                        <p class="pc-note">Đuôi -ds, -ds, -d, -nons, -nez, -nnent.</p>
+                                        <p class="formula">je prends, n. prenons, ils prennent</p>
                                     </div>
-                                    <div class="border rounded p-4 bg-slate-50">
-                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">5. pouvoir, vouloir, valoir</h4>
-                                        <p class="text-xs text-slate-600 mb-2">-x, -x, -t, -ons, -ez, -ent.</p>
-                                        <p class="text-sm font-mono">je peux, tu veux, il vaut</p>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight">5. pouvoir, vouloir, valoir</h4>
+                                        <p class="pc-note">Đuôi -x, -x, -t, -ons, -ez, -ent.</p>
+                                        <p class="formula">je peux, tu veux, il vaut</p>
                                     </div>
-                                    <div class="border rounded p-4 bg-slate-50">
-                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">6. courir, mourir</h4>
-                                        <p class="text-xs text-slate-600 mb-2">Gốc biến đổi mạnh.</p>
-                                        <p class="text-sm font-mono">je cours... / je meurs, n. mourons</p>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight">6. courir, mourir</h4>
+                                        <p class="pc-note">Gốc biến đổi mạnh ở ngôi số ít &amp; <em>ils</em>.</p>
+                                        <p class="formula">je cours... / je meurs, n. mourons</p>
                                     </div>
-                                    <div class="border rounded p-4 bg-slate-50">
-                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">7. boire, devoir, recevoir</h4>
-                                        <p class="text-xs text-slate-600 mb-2">Biến âm o/u.</p>
-                                        <p class="text-sm font-mono">je bois, n. buvons / je dois, n. devons</p>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight">7. boire, devoir, recevoir</h4>
+                                        <p class="pc-note">Biến âm nguyên âm o / u.</p>
+                                        <p class="formula">je bois, n. buvons / je dois, n. devons</p>
                                     </div>
-                                    <div class="border rounded p-4 bg-slate-50">
-                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">8. Kinh điển</h4>
-                                        <p class="text-sm font-mono"><strong>être:</strong> suis, es, est, sommes, êtes, sont<br>
-                                        <strong>avoir:</strong> ai, as, a, avons, avez, ont<br>
-                                        <strong>aller:</strong> vais, vas, va, allons, allez, vont<br>
-                                        <strong>faire:</strong> fais, fais, fait, faisons, faites, font</p>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight">8. Tứ trụ kinh điển</h4>
+                                        <p class="formula">
+                                            <strong class="text-sunflower">être:</strong> suis, es, est, sommes, êtes, sont<br>
+                                            <strong class="text-sunflower">avoir:</strong> ai, as, a, avons, avez, ont<br>
+                                            <strong class="text-sunflower">aller:</strong> vais, vas, va, allons, allez, vont<br>
+                                            <strong class="text-sunflower">faire:</strong> fais, fais, fait, faisons, faites, font
+                                        </p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- 2. PASSÉ COMPOSÉ -->
                     <div id="content-passe_compose" class="theory-content">
-                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Passé Composé (Quá khứ kép)</h2>
-                        
+                        <div class="tense-head">
+                            <span class="eyebrow">Temps II · Passé</span>
+                            <h2 class="tense-title title-gold">Passé Composé</h2>
+                            <p class="text-slate-300 text-sm mt-2">Thì Quá khứ kép — Diễn tả sự kiện trọn vẹn trong quá khứ.</p>
+                        </div>
+
                         <div class="emploi-box">
-                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
-                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Passé Composé?
-                            </div>
+                            <div class="emploi-header"><i class="fa-solid fa-palette text-sunflower"></i> Khi nào sử dụng Passé Composé?</div>
                             <div class="emploi-content">
                                 <div class="emploi-item">
-                                    <div class="emploi-title">1. Một hành động đã xảy ra và ĐÃ KẾT THÚC hoàn toàn trong quá khứ</div>
+                                    <div class="emploi-title">01. Một hành động đã xảy ra và ĐÃ KẾT THÚC hoàn toàn trong quá khứ</div>
                                     <div class="emploi-example">Hier, j'<strong>ai regardé</strong> un film. (Hôm qua, tôi đã xem một bộ phim.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">2. Một chuỗi các sự kiện liên tiếp nhau trong quá khứ</div>
+                                    <div class="emploi-title">02. Một chuỗi các sự kiện liên tiếp nhau trong quá khứ</div>
                                     <div class="emploi-example">Il <strong>est entré</strong>, <strong>a pris</strong> son sac et <strong>est parti</strong>. (Anh ấy bước vào, lấy túi và rời đi.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">3. Một hành động xen vào (cắt ngang) một hành động khác đang diễn ra</div>
+                                    <div class="emploi-title">03. Một hành động xen vào (cắt ngang) một hành động khác đang diễn ra</div>
                                     <div class="emploi-example">Je dormais (Imparfait) quand le téléphone <strong>a sonné</strong> (PC). (Tôi đang ngủ thì điện thoại reo.)</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
-                            <strong>Cấu trúc:</strong> Trợ động từ (Être hoặc Avoir ở Hiện tại) + Participe Passé (Phân từ quá khứ).
+                        <div class="highlight-box">
+                            <span class="hl-label">Công thức cấu tạo</span>
+                            <strong>Trợ động từ (Être hoặc Avoir ở Hiện tại) + Participe Passé (Phân từ quá khứ)</strong>
                         </div>
-                        
+
                         <div class="space-y-6 mt-6">
                             <div>
-                                <h3 class="rule-title"><i class="fa-solid fa-scale-balanced text-indigo-500"></i> 1. Chọn Trợ động từ</h3>
-                                <ul class="list-disc pl-5 text-slate-700 space-y-2">
-                                    <li><strong>ÊTRE:</strong> Dùng cho 14 động từ chuyển động (DR MRS VANDERTRAMP: <em>Devenir, Revenir, Monter, Rester, Sortir, Venir, Aller, Naître, Descendre, Entrer, Rentrer, Tomber, Retourner, Arriver, Partir, Mourir</em>) và các động từ phản thân (se laver...). <strong>Phải hợp giống & số với chủ ngữ (+e, +s).</strong></li>
-                                    <li><strong>AVOIR:</strong> Dùng cho tất cả các động từ còn lại.</li>
+                                <h3 class="rule-title"><i class="fa-solid fa-scale-balanced text-sunflower text-sm"></i> 1. Quy tắc chọn Trợ động từ</h3>
+                                <ul class="list-disc pl-5 text-slate-300 text-sm space-y-2.5 leading-relaxed marker:text-sunflower">
+                                    <li><strong class="text-starlight">ÊTRE:</strong> Dùng cho 16 động từ chuyển động (<em>DR MRS VANDERTRAMP: Devenir, Revenir, Monter, Rester, Sortir, Venir, Aller, Naître, Descendre, Entrer, Rentrer, Tomber, Retourner, Arriver, Partir, Mourir</em>) và các động từ phản thân (<em>se laver...</em>). <strong class="text-crimson">Bắt buộc hợp giống &amp; số với chủ ngữ (+e, +s).</strong></li>
+                                    <li><strong class="text-starlight">AVOIR:</strong> Dùng cho tất cả các động từ còn lại.</li>
                                 </ul>
                             </div>
 
-                            <div>
-                                <h3 class="rule-title"><i class="fa-solid fa-puzzle-piece text-indigo-500"></i> 2. Phân loại Participe Passé CỰC CHI TIẾT</h3>
-                                <p class="text-sm text-slate-500 mb-3">Phân từ quá khứ nhóm 3 rất phức tạp, được chia thành các đuôi sau:</p>
-                                
+                            <div class="pt-6 border-t border-sunflower/15">
+                                <h3 class="rule-title"><i class="fa-solid fa-puzzle-piece text-sunflower text-sm"></i> 2. Phân loại Participe Passé chi tiết</h3>
+                                <p class="text-sm text-slate-300 mb-4">Phân từ quá khứ nhóm 3 được hệ thống hóa theo 4 nhóm đuôi đặc trưng:</p>
+
                                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                    <div class="bg-blue-50 border border-blue-100 p-4 rounded-lg">
-                                        <h4 class="font-bold text-blue-800 mb-2">Đuôi -É & -I (Có quy tắc)</h4>
-                                        <ul class="text-sm space-y-1">
-                                            <li><span class="verb-tag">-er</span> -> <strong>-é</strong> (parler -> parlé, aller -> allé)</li>
-                                            <li><span class="verb-tag">-ir</span> (nhóm 2) -> <strong>-i</strong> (finir -> fini, choisir -> choisi)</li>
-                                            <li>Một số nhóm 3: <span class="verb-tag">partir</span> -> parti, <span class="verb-tag">dormir</span> -> dormi, <span class="verb-tag">sortir</span> -> sorti</li>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-cerulean mb-2">Đuôi -É &amp; -I (Có quy tắc)</h4>
+                                        <ul class="text-xs space-y-1.5 text-slate-300">
+                                            <li><span class="verb-tag">-er</span> → <strong class="font-mono text-sunflower">-é</strong> (parler → parlé, aller → allé)</li>
+                                            <li><span class="verb-tag">-ir</span> (nhóm 2) → <strong class="font-mono text-sunflower">-i</strong> (finir → fini, choisir → choisi)</li>
+                                            <li>Nhóm 3 tiêu biểu: <span class="verb-tag">partir</span> → parti, <span class="verb-tag">dormir</span> → dormi, <span class="verb-tag">sortir</span> → sorti</li>
                                         </ul>
                                     </div>
 
-                                    <div class="bg-amber-50 border border-amber-100 p-4 rounded-lg">
-                                        <h4 class="font-bold text-amber-800 mb-2">Đuôi -U</h4>
-                                        <ul class="text-sm space-y-1 grid grid-cols-2">
-                                            <li>lire -> <strong>lu</strong></li>
-                                            <li>voir -> <strong>vu</strong></li>
-                                            <li>boire -> <strong>bu</strong></li>
-                                            <li>devoir -> <strong>dû</strong></li>
-                                            <li>pouvoir -> <strong>pu</strong></li>
-                                            <li>savoir -> <strong>su</strong></li>
-                                            <li>vouloir -> <strong>voulu</strong></li>
-                                            <li>venir -> <strong>venu</strong></li>
-                                            <li>courir -> <strong>couru</strong></li>
-                                            <li>connaître -> <strong>connu</strong></li>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-starlight mb-2">Đuôi -U</h4>
+                                        <ul class="text-xs font-mono space-y-1 grid grid-cols-2 text-slate-300">
+                                            <li>lire → <strong class="text-sunflower">lu</strong></li>
+                                            <li>voir → <strong class="text-sunflower">vu</strong></li>
+                                            <li>boire → <strong class="text-sunflower">bu</strong></li>
+                                            <li>devoir → <strong class="text-sunflower">dû</strong></li>
+                                            <li>pouvoir → <strong class="text-sunflower">pu</strong></li>
+                                            <li>savoir → <strong class="text-sunflower">su</strong></li>
+                                            <li>vouloir → <strong class="text-sunflower">voulu</strong></li>
+                                            <li>venir → <strong class="text-sunflower">venu</strong></li>
+                                            <li>courir → <strong class="text-sunflower">couru</strong></li>
+                                            <li>connaître → <strong class="text-sunflower">connu</strong></li>
                                         </ul>
                                     </div>
 
-                                    <div class="bg-rose-50 border border-rose-100 p-4 rounded-lg">
-                                        <h4 class="font-bold text-rose-800 mb-2">Đuôi -IS & -IT</h4>
-                                        <ul class="text-sm space-y-1">
-                                            <li>prendre (và phái sinh) -> <strong>pris</strong>, compris, appris</li>
-                                            <li>mettre (và phái sinh) -> <strong>mis</strong>, promis</li>
-                                            <li>dire -> <strong>dit</strong></li>
-                                            <li>écrire -> <strong>écrit</strong></li>
-                                            <li>faire -> <strong>fait</strong></li>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-crimson mb-2">Đuôi -IS &amp; -IT</h4>
+                                        <ul class="text-xs space-y-1.5 text-slate-300">
+                                            <li>prendre (và phái sinh) → <strong class="font-mono text-sunflower">pris</strong>, compris, appris</li>
+                                            <li>mettre (và phái sinh) → <strong class="font-mono text-sunflower">mis</strong>, promis</li>
+                                            <li>dire → <strong class="font-mono text-sunflower">dit</strong> · écrire → <strong class="font-mono text-sunflower">écrit</strong> · faire → <strong class="font-mono text-sunflower">fait</strong></li>
                                         </ul>
                                     </div>
 
-                                    <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-lg">
-                                        <h4 class="font-bold text-emerald-800 mb-2">Đuôi -ERT & Ngoại lệ lớn</h4>
-                                        <ul class="text-sm space-y-1">
-                                            <li>ouvrir -> <strong>ouvert</strong></li>
-                                            <li>offrir -> <strong>offert</strong></li>
-                                            <li>découvrir -> <strong>découvert</strong></li>
-                                            <li class="mt-2 pt-2 border-t border-emerald-200">être -> <strong>été</strong> (dùng avoir: j'ai été)</li>
-                                            <li>avoir -> <strong>eu</strong> (dùng avoir: j'ai eu)</li>
-                                            <li>naître -> <strong>né</strong> (dùng être)</li>
-                                            <li>mourir -> <strong>mort</strong> (dùng être)</li>
+                                    <div class="palette-card">
+                                        <h4 class="pc-title text-emerald-300 mb-2">Đuôi -ERT &amp; Ngoại lệ lớn</h4>
+                                        <ul class="text-xs space-y-1.5 text-slate-300">
+                                            <li>ouvrir → <strong class="font-mono text-sunflower">ouvert</strong> · offrir → <strong class="font-mono text-sunflower">offert</strong> · découvrir → <strong class="font-mono text-sunflower">découvert</strong></li>
+                                            <li class="pt-1.5 border-t border-white/10">être → <strong class="font-mono text-sunflower">été</strong> (avoir) · avoir → <strong class="font-mono text-sunflower">eu</strong> (avoir)</li>
+                                            <li>naître → <strong class="font-mono text-sunflower">né</strong> (être) · mourir → <strong class="font-mono text-sunflower">mort</strong> (être)</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -278,229 +555,253 @@
                         </div>
                     </div>
 
+                    <!-- 3. IMPARFAIT -->
                     <div id="content-imparfait" class="theory-content">
-                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Imparfait (Quá khứ chưa hoàn thành)</h2>
-                        
+                        <div class="tense-head">
+                            <span class="eyebrow">Temps III · Passé</span>
+                            <h2 class="tense-title title-gold">Imparfait</h2>
+                            <p class="text-slate-300 text-sm mt-2">Thì Quá khứ chưa hoàn thành — Bối cảnh, hồi ức và thói quen xưa.</p>
+                        </div>
+
                         <div class="emploi-box">
-                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
-                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Imparfait?
-                            </div>
+                            <div class="emploi-header"><i class="fa-solid fa-palette text-sunflower"></i> Khi nào sử dụng Imparfait?</div>
                             <div class="emploi-content">
                                 <div class="emploi-item">
-                                    <div class="emploi-title">1. Mô tả bối cảnh, khung cảnh, thời tiết, trạng thái trong quá khứ</div>
+                                    <div class="emploi-title">01. Mô tả bối cảnh, khung cảnh, thời tiết, trạng thái trong quá khứ</div>
                                     <div class="emploi-example">Il <strong>faisait</strong> beau, le ciel <strong>était</strong> bleu. (Trời rất đẹp, bầu trời trong xanh.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">2. Một thói quen trong quá khứ (thường đi với chaque jour, autrefois...)</div>
+                                    <div class="emploi-title">02. Một thói quen trong quá khứ (thường đi với chaque jour, autrefois...)</div>
                                     <div class="emploi-example">Quand j'<strong>étais</strong> petit, je <strong>jouais</strong> au foot. (Khi còn nhỏ, tôi thường chơi đá bóng.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">3. Một hành động đang kéo dài trong quá khứ (làm nền cho hành động khác xen vào)</div>
+                                    <div class="emploi-title">03. Một hành động đang kéo dài trong quá khứ (làm nền cho hành động khác xen vào)</div>
                                     <div class="emploi-example">Je <strong>regardais</strong> la télé quand il est arrivé. (Tôi ĐANG xem TV thì anh ấy đến.)</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
-                            <strong>Cách chia:</strong> Lấy gốc động từ ở ngôi <strong>NOUS</strong> thì Hiện tại, bỏ đuôi <em>-ons</em>. Thêm đuôi Imparfait: <strong class="text-blue-600">-ais, -ais, -ait, -ions, -iez, -aient</strong>.
+                        <div class="highlight-box">
+                            <span class="hl-label">Quy tắc chia</span>
+                            Lấy gốc động từ ở ngôi <strong>NOUS</strong> thì Hiện tại, bỏ đuôi <em>-ons</em>, rồi thêm: <strong class="font-mono text-sunflower">-ais, -ais, -ait, -ions, -iez, -aient</strong>.
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                            <div class="border rounded p-4 bg-slate-50 text-sm">
-                                <strong class="text-slate-800">Ví dụ có quy tắc:</strong><br>
-                                Finir -> <em>nous finissons</em> -> gốc <strong>finiss-</strong><br>
-                                👉 je finissais, nous finissions<br><br>
-                                Prendre -> <em>nous prenons</em> -> gốc <strong>pren-</strong><br>
-                                👉 je prenais, ils prenaient
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                            <div class="palette-card text-sm">
+                                <strong class="text-starlight block mb-2">Ví dụ có quy tắc:</strong>
+                                <p class="text-slate-300 mb-3">Finir → <em>nous finissons</em> → gốc <strong class="font-mono text-canvas">finiss-</strong><br>
+                                <span class="font-mono text-xs text-cerulean">→ je finissais, nous finissions</span></p>
+                                <p class="text-slate-300">Prendre → <em>nous prenons</em> → gốc <strong class="font-mono text-canvas">pren-</strong><br>
+                                <span class="font-mono text-xs text-cerulean">→ je prenais, ils prenaient</span></p>
                             </div>
-                            <div class="border rounded p-4 bg-rose-50 text-sm border-rose-200">
-                                <strong class="text-rose-800">Đặc biệt & Ngoại lệ:</strong><br>
-                                <ul class="list-disc pl-4 mt-1">
-                                    <li><strong>Être:</strong> Là ngoại lệ duy nhất không lấy từ 'nous'. Gốc là <strong>ét-</strong> (j'étais, tu étais...).</li>
-                                    <li><strong>Manger:</strong> je mangeais (giữ 'e' trước a để giữ âm j).</li>
-                                    <li><strong>Commencer:</strong> je commençais (đổi c -> ç trước a).</li>
+                            <div class="palette-card text-sm" style="border-color: rgba(251,113,133,.35); background: linear-gradient(160deg, rgba(60,10,30,.45), rgba(8,15,36,.85));">
+                                <strong class="text-crimson block mb-2">Đặc biệt &amp; Ngoại lệ duy nhất:</strong>
+                                <ul class="list-disc pl-4 space-y-1.5 text-slate-300 text-xs leading-relaxed marker:text-crimson">
+                                    <li><strong class="text-canvas">Être:</strong> Ngoại lệ duy nhất không lấy từ 'nous'. Gốc là <strong class="font-mono text-crimson">ét-</strong> (<em>j'étais, tu étais...</em>).</li>
+                                    <li><strong class="text-canvas">Manger:</strong> <span class="font-mono text-starlight">je mangeais</span> (giữ 'e' trước a để giữ âm /ʒ/).</li>
+                                    <li><strong class="text-canvas">Commencer:</strong> <span class="font-mono text-starlight">je commençais</span> (đổi c → ç trước a).</li>
                                 </ul>
                             </div>
                         </div>
                     </div>
 
+                    <!-- 4. PLUS-QUE-PARFAIT -->
                     <div id="content-plus_que_parfait" class="theory-content">
-                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Plus-que-parfait (Tiền quá khứ)</h2>
-                        
+                        <div class="tense-head">
+                            <span class="eyebrow">Temps IV · Antériorité</span>
+                            <h2 class="tense-title title-gold">Plus-que-parfait</h2>
+                            <p class="text-slate-300 text-sm mt-2">Thì Tiền quá khứ — Hành động xảy ra trước một mốc quá khứ khác.</p>
+                        </div>
+
                         <div class="emploi-box">
-                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
-                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Plus-que-parfait?
-                            </div>
+                            <div class="emploi-header"><i class="fa-solid fa-palette text-sunflower"></i> Khi nào sử dụng Plus-que-parfait?</div>
                             <div class="emploi-content">
                                 <div class="emploi-item">
-                                    <div class="emploi-title">1. Diễn tả một hành động xảy ra và hoàn thành TRƯỚC một hành động khác trong quá khứ</div>
+                                    <div class="emploi-title">01. Diễn tả một hành động xảy ra và hoàn thành TRƯỚC một hành động khác trong quá khứ</div>
                                     <div class="emploi-example">Quand je suis arrivé à la gare, le train <strong>était</strong> déjà <strong>parti</strong>. (Khi tôi đến ga [xảy ra sau], thì tàu đã rời đi từ trước rồi [xảy ra trước].)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">2. Dùng trong câu điều kiện loại 3 (Si + Plus-que-parfait, Conditionnel passé) để diễn tả điều kiện không có thật trong quá khứ</div>
-                                    <div class="emploi-example">Si j'<strong>avais étudié</strong>, j'aurais réussi l'examen. (Nếu tôi đã học bài [nhưng thực tế là tôi không học], tôi đã vượt qua kỳ thi.)</div>
+                                    <div class="emploi-title">02. Dùng trong câu điều kiện loại 3 (Si + Plus-que-parfait, Conditionnel passé)</div>
+                                    <div class="emploi-example">Si j'<strong>avais étudié</strong>, j'aurais réussi l'examen. (Nếu tôi đã học bài [thực tế không học], tôi đã vượt qua kỳ thi.)</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
-                            <strong>Cấu trúc:</strong> Trợ động từ (Avoir/Être chia ở <strong>Imparfait</strong>) + Participe passé.
+                        <div class="highlight-box">
+                            <span class="hl-label">Công thức cấu tạo</span>
+                            <strong>Trợ động từ (Avoir / Être chia ở Imparfait) + Participe passé</strong>
                         </div>
-                        <p class="mb-2 text-slate-700">Cách chọn trợ động từ, cách tìm Participe passé và quy tắc hợp giống/số giống hệt như thì <strong>Passé Composé</strong>.</p>
-                        <div class="bg-slate-50 p-4 rounded border text-sm font-mono mt-4">
-                            Mourir: j'étais mort(e) (Tôi đã chết trước khi...)<br>
-                            Boire: j'avais bu (Tôi đã uống...)<br>
-                            Aller: j'étais allé(e)<br>
-                            Faire: j'avais fait
+                        <p class="text-sm text-slate-300 mb-4">Cách chọn trợ động từ, tìm Participe passé và quy tắc hợp giống/số giống hệt thì <strong>Passé Composé</strong>.</p>
+                        <div class="formula space-y-1.5">
+                            <div>Mourir → <strong class="text-sunflower">j'étais mort(e)</strong> <span class="text-slate-400 font-sans">(Tôi đã chết trước khi...)</span></div>
+                            <div>Boire → <strong class="text-sunflower">j'avais bu</strong> <span class="text-slate-400 font-sans">(Tôi đã uống...)</span></div>
+                            <div>Aller → <strong class="text-sunflower">j'étais allé(e)</strong> · Faire → <strong class="text-sunflower">j'avais fait</strong></div>
                         </div>
                     </div>
 
+                    <!-- 5. FUTUR SIMPLE -->
                     <div id="content-futur_simple" class="theory-content">
-                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Futur simple (Tương lai đơn)</h2>
-                        
+                        <div class="tense-head">
+                            <span class="eyebrow">Temps V · Futur</span>
+                            <h2 class="tense-title title-gold">Futur simple</h2>
+                            <p class="text-slate-300 text-sm mt-2">Thì Tương lai đơn — Dự định, lời hứa và viễn cảnh phía trước.</p>
+                        </div>
+
                         <div class="emploi-box">
-                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
-                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Futur Simple?
-                            </div>
+                            <div class="emploi-header"><i class="fa-solid fa-palette text-sunflower"></i> Khi nào sử dụng Futur Simple?</div>
                             <div class="emploi-content">
                                 <div class="emploi-item">
-                                    <div class="emploi-title">1. Một dự định, kế hoạch, sự việc chắc chắn sẽ xảy ra trong tương lai</div>
+                                    <div class="emploi-title">01. Một dự định, kế hoạch, sự việc chắc chắn sẽ xảy ra trong tương lai</div>
                                     <div class="emploi-example">L'année prochaine, j'<strong>irai</strong> en France. (Năm sau, tôi sẽ đi Pháp.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">2. Đưa ra một dự đoán hoặc một lời hứa</div>
-                                    <div class="emploi-example">Je te <strong>rappellerai</strong> ce soir. (Tôi sẽ gọi lại cho bạn tối nay.) / Il <strong>pleuvra</strong> demain. (Ngày mai trời sẽ mưa.)</div>
+                                    <div class="emploi-title">02. Đưa ra một dự đoán hoặc một lời hứa</div>
+                                    <div class="emploi-example">Je te <strong>rappellerai</strong> ce soir. / Il <strong>pleuvra</strong> demain.</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">3. Trong câu điều kiện loại 1 (Si + Présent, Futur simple)</div>
+                                    <div class="emploi-title">03. Trong câu điều kiện loại 1 (Si + Présent, Futur simple)</div>
                                     <div class="emploi-example">S'il fait beau, nous <strong>irons</strong> à la plage. (Nếu trời đẹp, chúng ta sẽ đi biển.)</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
-                            <strong>Cấu trúc:</strong> Nguyên thể (Infinitive) + Đuôi: <strong class="text-blue-600">-ai, -as, -a, -ons, -ez, -ont</strong>.
+                        <div class="highlight-box">
+                            <span class="hl-label">Công thức cấu tạo</span>
+                            <strong>Động từ nguyên thể (Infinitive) + Đuôi: <span class="font-mono text-sunflower">-ai, -as, -a, -ons, -ez, -ont</span></strong>
                         </div>
-                        
-                        <div class="space-y-4 text-slate-700">
-                            <p><strong>Nhóm 1 & 2:</strong> Giữ nguyên động từ, thêm đuôi (parler -> je parlerai, finir -> je finirai).</p>
-                            <p><strong>Nhóm 3 (đuôi -re):</strong> Bỏ 'e' cuối rồi thêm đuôi (prendre -> je prendrai, boire -> je boirai).</p>
-                            
-                            <h3 class="rule-title text-rose-700 pt-4 border-t"><i class="fa-solid fa-bolt"></i> Phân loại Gốc Bất Quy Tắc Nhóm 3</h3>
-                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>être</strong> -> ser-</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>avoir</strong> -> aur-</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>aller</strong> -> ir-</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>faire</strong> -> fer-</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>savoir</strong> -> saur-</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>devoir</strong> -> devr-</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>pouvoir</strong> -> pourr- (2 r)</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>courir</strong> -> courr- (2 r)</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>mourir</strong> -> mourr- (2 r)</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>voir</strong> -> verr- (2 r)</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>vouloir</strong> -> voudr-</div>
-                                <div class="bg-rose-50 p-2 rounded border border-rose-100"><strong>venir/tenir</strong> -> viendr-</div>
+
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-starlight">Nhóm 1 &amp; 2:</strong> Giữ nguyên động từ, thêm đuôi (<span class="font-mono text-canvas">parler → je parlerai</span>, <span class="font-mono text-canvas">finir → je finirai</span>).</p>
+                            <p><strong class="text-starlight">Nhóm 3 (đuôi -re):</strong> Bỏ chữ <em>'e'</em> cuối rồi thêm đuôi (<span class="font-mono text-canvas">prendre → je prendrai</span>, <span class="font-mono text-canvas">boire → je boirai</span>).</p>
+
+                            <div class="pt-4 border-t border-sunflower/15">
+                                <h3 class="rule-title text-crimson"><i class="fa-solid fa-bolt text-xs"></i> Phân loại Gốc Bất Quy Tắc Nhóm 3</h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono mt-3">
+                                    <div class="palette-card !p-2.5"><strong>être</strong> → <span class="text-sunflower">ser-</span></div>
+                                    <div class="palette-card !p-2.5"><strong>avoir</strong> → <span class="text-sunflower">aur-</span></div>
+                                    <div class="palette-card !p-2.5"><strong>aller</strong> → <span class="text-sunflower">ir-</span></div>
+                                    <div class="palette-card !p-2.5"><strong>faire</strong> → <span class="text-sunflower">fer-</span></div>
+                                    <div class="palette-card !p-2.5"><strong>savoir</strong> → <span class="text-sunflower">saur-</span></div>
+                                    <div class="palette-card !p-2.5"><strong>devoir</strong> → <span class="text-sunflower">devr-</span></div>
+                                    <div class="palette-card !p-2.5"><strong>pouvoir</strong> → <span class="text-sunflower">pourr-</span> (2r)</div>
+                                    <div class="palette-card !p-2.5"><strong>courir</strong> → <span class="text-sunflower">courr-</span> (2r)</div>
+                                    <div class="palette-card !p-2.5"><strong>mourir</strong> → <span class="text-sunflower">mourr-</span> (2r)</div>
+                                    <div class="palette-card !p-2.5"><strong>voir</strong> → <span class="text-sunflower">verr-</span> (2r)</div>
+                                    <div class="palette-card !p-2.5"><strong>vouloir</strong> → <span class="text-sunflower">voudr-</span></div>
+                                    <div class="palette-card !p-2.5"><strong>venir/tenir</strong> → <span class="text-sunflower">viendr-</span></div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- 6. CONDITIONNEL -->
                     <div id="content-conditionnel" class="theory-content">
-                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Conditionnel présent (Điều kiện cách)</h2>
-                        
+                        <div class="tense-head">
+                            <span class="eyebrow">Temps VI · Mode Conditionnel</span>
+                            <h2 class="tense-title title-gold">Conditionnel présent</h2>
+                            <p class="text-slate-300 text-sm mt-2">Thức Điều kiện — Sự lịch thiệp tinh tế của người Pháp và giả định.</p>
+                        </div>
+
                         <div class="emploi-box">
-                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
-                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Conditionnel?
-                            </div>
+                            <div class="emploi-header"><i class="fa-solid fa-palette text-sunflower"></i> Khi nào sử dụng Conditionnel?</div>
                             <div class="emploi-content">
                                 <div class="emploi-item">
-                                    <div class="emploi-title">1. Đưa ra yêu cầu, mong muốn một cách vô cùng lịch sự (Politesse)</div>
-                                    <div class="emploi-example">Je <strong>voudrais</strong> un café, s'il vous plaît. (Cho tôi một ly cà phê - thay vì nói "Je veux")</div>
+                                    <div class="emploi-title">01. Đưa ra yêu cầu, mong muốn một cách lịch sự (Politesse)</div>
+                                    <div class="emploi-example">Je <strong>voudrais</strong> un café, s'il vous plaît. (Cho tôi một ly cà phê — lịch sự hơn "Je veux")</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">2. Đưa ra lời khuyên (Conseil)</div>
+                                    <div class="emploi-title">02. Đưa ra lời khuyên (Conseil)</div>
                                     <div class="emploi-example">Tu <strong>devrais</strong> te reposer. (Bạn nên nghỉ ngơi.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">3. Một sự kiện không có thật ở hiện tại, phụ thuộc vào điều kiện (Câu điều kiện loại 2: Si + Imparfait, Conditionnel)</div>
-                                    <div class="emploi-example">Si j'avais beaucoup d'argent, j'<strong>achèterais</strong> une villa. (Nếu tôi có nhiều tiền, tôi sẽ mua một căn biệt thự.)</div>
+                                    <div class="emploi-title">03. Giả định không có thật ở hiện tại (Câu điều kiện loại 2: Si + Imparfait, Conditionnel)</div>
+                                    <div class="emploi-example">Si j'avais beaucoup d'argent, j'<strong>achèterais</strong> une villa. (Nếu có nhiều tiền, tôi sẽ mua một căn biệt thự.)</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="highlight-box bg-indigo-50 border-indigo-500 text-slate-800 font-medium">
-                            <strong>Cấu trúc:</strong> Gốc của thì <strong>Futur Simple</strong> + Đuôi của thì <strong>Imparfait</strong> (-ais, -ais, -ait, -ions, -iez, -aient).
+                        <div class="highlight-box">
+                            <span class="hl-label">Công thức lai ghép</span>
+                            <strong>Gốc của Futur Simple + Đuôi của Imparfait (<span class="font-mono text-sunflower">-ais, -ais, -ait, -ions, -iez, -aient</span>)</strong>
                         </div>
-                        <p class="mb-4 text-slate-700">Mọi quy tắc về gốc bất quy tắc (ser-, ir-, aur-, pourr-, mourr-...) đều giống y hệt Futur simple, chỉ khác đuôi.</p>
-                        
-                        <div class="bg-slate-50 p-4 rounded border text-sm font-mono mt-4">
-                            Mourir: je mourrais (so với Futur: je mourrai)<br>
-                            Pouvoir: je pourrais<br>
-                            Vouloir: je voudrais (Tôi muốn - rất lịch sự)<br>
-                            Être: je serais
+                        <p class="text-sm text-slate-300 mb-4">Toàn bộ gốc bất quy tắc (<em>ser-, ir-, aur-, pourr-, mourr-...</em>) giống hệt Futur simple, chỉ thay bằng bộ đuôi Imparfait.</p>
+
+                        <div class="formula space-y-1.5">
+                            <div>Mourir → <strong class="text-sunflower">je mourrais</strong> <span class="text-slate-400 font-sans">(so với Futur: je mourrai)</span></div>
+                            <div>Pouvoir → <strong class="text-sunflower">je pourrais</strong> · Être → <strong class="text-sunflower">je serais</strong></div>
+                            <div>Vouloir → <strong class="text-sunflower">je voudrais</strong> <span class="text-slate-400 font-sans">(Tôi muốn — trang trọng, lịch sự)</span></div>
                         </div>
                     </div>
 
+                    <!-- 7. SUBJONCTIF -->
                     <div id="content-subjonctif" class="theory-content">
-                        <h2 class="text-3xl font-bold font-serif-fr text-blue-900 mb-4 border-b-2 border-blue-100 pb-3">Subjonctif présent (Thức giả định)</h2>
-                        
+                        <div class="tense-head">
+                            <span class="eyebrow">Temps VII · Mode Subjonctif</span>
+                            <h2 class="tense-title title-gold">Subjonctif présent</h2>
+                            <p class="text-slate-300 text-sm mt-2">Thức Giả định — Thế giới của cảm xúc, mong muốn và sự chủ quan.</p>
+                        </div>
+
                         <div class="emploi-box">
-                            <div class="emploi-header text-blue-800 bg-blue-50 border-blue-200">
-                                <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 text-xl"></i> Khi nào sử dụng Subjonctif?
-                            </div>
+                            <div class="emploi-header"><i class="fa-solid fa-palette text-sunflower"></i> Khi nào sử dụng Subjonctif?</div>
                             <div class="emploi-content">
-                                <p class="text-sm text-slate-600 mb-3 font-medium">Subjonctif luôn đi sau chữ "que", dùng trong mệnh đề phụ để diễn tả sự chủ quan của người nói, sự việc chưa chắc chắn xảy ra.</p>
+                                <p class="text-xs text-slate-300 mb-3 italic">Subjonctif thường đi sau liên từ "que", dùng trong mệnh đề phụ diễn tả thái độ chủ quan hoặc sự việc chưa chắc chắn xảy ra.</p>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">1. Diễn tả sự bắt buộc, tính cần thiết</div>
+                                    <div class="emploi-title">01. Diễn tả sự bắt buộc, tính cần thiết</div>
                                     <div class="emploi-example">Il faut que tu <strong>fasses</strong> tes devoirs. (Cậu cần phải làm bài tập.)</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">2. Diễn tả mong muốn, cảm xúc (vui, buồn, sợ hãi...)</div>
-                                    <div class="emploi-example">Je veux qu'elle <strong>vienne</strong>. (Tôi muốn cô ấy đến.) / Je suis content que tu <strong>sois</strong> là. (Tôi vui vì bạn ở đây.)</div>
+                                    <div class="emploi-title">02. Diễn tả mong muốn, cảm xúc (vui, buồn, sợ hãi...)</div>
+                                    <div class="emploi-example">Je veux qu'elle <strong>vienne</strong>. / Je suis content que tu <strong>sois</strong> là.</div>
                                 </div>
                                 <div class="emploi-item">
-                                    <div class="emploi-title">3. Diễn tả sự nghi ngờ, không chắc chắn</div>
+                                    <div class="emploi-title">03. Diễn tả sự nghi ngờ, không chắc chắn</div>
                                     <div class="emploi-example">Je doute qu'il <strong>pleuve</strong> demain. (Tôi nghi ngờ việc ngày mai trời sẽ mưa.)</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="highlight-box bg-slate-50 border-slate-300 text-slate-800 font-medium">
-                            <strong>Đuôi chung:</strong> <strong class="text-blue-600">-e, -es, -e, -ions, -iez, -ent</strong>.
+                        <div class="highlight-box">
+                            <span class="hl-label">Bộ đuôi chuẩn</span>
+                            <strong class="font-mono text-sunflower text-base">-e, -es, -e, -ions, -iez, -ent</strong>
                         </div>
 
-                        <div class="space-y-6 text-slate-700">
+                        <div class="space-y-6 text-sm text-slate-300">
                             <div>
-                                <h3 class="rule-title"><i class="fa-regular fa-folder"></i> Loại 1: Động từ có 1 gốc duy nhất</h3>
-                                <p class="text-sm text-slate-600 mb-2">Lấy gốc từ ngôi <strong>ILS</strong> ở thì Hiện tại, áp dụng cho tất cả các ngôi.</p>
-                                <div class="bg-slate-50 border p-3 rounded text-sm grid grid-cols-2 gap-2 font-mono">
-                                    <div><strong>Parler:</strong> ils parlent -> <em>que je parle...</em></div>
-                                    <div><strong>Finir:</strong> ils finissent -> <em>que je finisse</em></div>
-                                    <div><strong>Partir:</strong> ils partent -> <em>que je parte</em></div>
-                                    <div><strong>Mettre:</strong> ils mettent -> <em>que je mette</em></div>
+                                <h3 class="rule-title">Loại 1: Động từ có 1 gốc duy nhất</h3>
+                                <p class="text-xs text-slate-300 mb-3">Lấy gốc từ ngôi <strong class="text-starlight">ILS</strong> ở thì Hiện tại, áp dụng cho toàn bộ 6 ngôi.</p>
+                                <div class="formula grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div><strong>Parler:</strong> ils parlent → <em class="text-sunflower">que je parle...</em></div>
+                                    <div><strong>Finir:</strong> ils finissent → <em class="text-sunflower">que je finisse</em></div>
+                                    <div><strong>Partir:</strong> ils partent → <em class="text-sunflower">que je parte</em></div>
+                                    <div><strong>Mettre:</strong> ils mettent → <em class="text-sunflower">que je mette</em></div>
                                 </div>
                             </div>
 
-                            <div>
-                                <h3 class="rule-title"><i class="fa-regular fa-folder-open text-amber-500"></i> Loại 2: Động từ có 2 gốc (Boot verbs)</h3>
-                                <p class="text-sm text-slate-600 mb-2">Je, Tu, Il, Ils dùng gốc của ngôi <strong>ILS</strong> hiện tại.<br>Nous, Vous dùng gốc của ngôi <strong>NOUS</strong> hiện tại.</p>
-                                <div class="bg-amber-50 border border-amber-200 p-3 rounded text-sm space-y-2">
-                                    <p><strong>Boire:</strong> que je <strong>boiv</strong>e, que tu <strong>boiv</strong>es, qu'il <strong>boiv</strong>e, que n. <strong>buv</strong>ions, que v. <strong>buv</strong>iez, qu'ils <strong>boiv</strong>ent</p>
-                                    <p><strong>Prendre:</strong> que je <strong>prenn</strong>e, que n. <strong>pren</strong>ions</p>
-                                    <p><strong>Venir:</strong> que je <strong>vienn</strong>e, que n. <strong>ven</strong>ions</p>
-                                    <p><strong>Devoir:</strong> que je <strong>doiv</strong>e, que n. <strong>dev</strong>ions</p>
-                                    <p><strong>Mourir:</strong> que je <strong>meur</strong>e, que n. <strong>mour</strong>ions</p>
+                            <div class="pt-5 border-t border-sunflower/15">
+                                <h3 class="rule-title">Loại 2: Động từ có 2 gốc (Boot verbs)</h3>
+                                <p class="text-xs text-slate-300 mb-3 leading-relaxed">
+                                    • <strong>Je, Tu, Il, Ils</strong> dùng gốc của ngôi <strong class="text-starlight">ILS</strong> hiện tại.<br>
+                                    • <strong>Nous, Vous</strong> dùng gốc của ngôi <strong class="text-starlight">NOUS</strong> hiện tại.
+                                </p>
+                                <div class="formula space-y-2">
+                                    <p><strong>Boire:</strong> que je <span class="text-sunflower font-semibold">boiv</span>e, que n. <span class="text-cerulean font-semibold">buv</span>ions, qu'ils <span class="text-sunflower font-semibold">boiv</span>ent</p>
+                                    <p><strong>Prendre:</strong> que je <span class="text-sunflower font-semibold">prenn</span>e, que n. <span class="text-cerulean font-semibold">pren</span>ions</p>
+                                    <p><strong>Venir:</strong> que je <span class="text-sunflower font-semibold">vienn</span>e, que n. <span class="text-cerulean font-semibold">ven</span>ions</p>
+                                    <p><strong>Devoir:</strong> que je <span class="text-sunflower font-semibold">doiv</span>e, que n. <span class="text-cerulean font-semibold">dev</span>ions</p>
+                                    <p><strong>Mourir:</strong> que je <span class="text-sunflower font-semibold">meur</span>e, que n. <span class="text-cerulean font-semibold">mour</span>ions</p>
                                 </div>
                             </div>
 
-                            <div>
-                                <h3 class="rule-title"><i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Loại 3: Bất quy tắc hoàn toàn</h3>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Être:</strong> sois, sois, soit, soyons, soyez, soient</div>
-                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Avoir:</strong> aie, aies, ait, ayons, ayez, aient</div>
-                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Aller:</strong> aille, ailles, aille, allions, alliez, aillent</div>
-                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Faire:</strong> fasse, fasses, fasse, fassions, fassiez, fassent</div>
-                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Pouvoir:</strong> puisse, puisses, puisse, puissions, puissiez, puissent</div>
-                                    <div class="border rounded p-3 bg-rose-50 border-rose-200"><strong>Savoir:</strong> sache, saches, sache, sachions, sachiez, sachent</div>
-                                    <div class="border rounded p-3 bg-rose-50 border-rose-200 md:col-span-2"><strong>Vouloir:</strong> veuille, veuilles, veuille, voulions, vouliez, veuillent</div>
+                            <div class="pt-5 border-t border-sunflower/15">
+                                <h3 class="rule-title text-crimson">Loại 3: Bất quy tắc hoàn toàn</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs font-mono text-canvas">
+                                    <div class="palette-card !p-3"><strong class="text-sunflower">Être:</strong> sois, sois, soit, soyons, soyez, soient</div>
+                                    <div class="palette-card !p-3"><strong class="text-sunflower">Avoir:</strong> aie, aies, ait, ayons, ayez, aient</div>
+                                    <div class="palette-card !p-3"><strong class="text-sunflower">Aller:</strong> aille, ailles, aille, allions, alliez, aillent</div>
+                                    <div class="palette-card !p-3"><strong class="text-sunflower">Faire:</strong> fasse, fasses, fasse, fassions, fassiez, fassent</div>
+                                    <div class="palette-card !p-3"><strong class="text-sunflower">Pouvoir:</strong> puisse, puisses, puisse, puissions, puissiez, puissent</div>
+                                    <div class="palette-card !p-3"><strong class="text-sunflower">Savoir:</strong> sache, saches, sache, sachions, sachiez, sachent</div>
+                                    <div class="palette-card !p-3 md:col-span-2"><strong class="text-sunflower">Vouloir:</strong> veuille, veuilles, veuille, voulions, vouliez, veuillent</div>
                                 </div>
                             </div>
                         </div>
@@ -510,90 +811,98 @@
             </div>
         </section>
 
-        <!-- ================= LUYỆN TẬP SECTION ================= -->
+        <!-- ================= LUYỆN TẬP ================= -->
         <section id="luyen-tap" class="tab-pane">
-            <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-8">
-                
-                <!-- Practice Settings -->
-                <div class="w-full md:w-1/3">
-                    <div class="bg-white rounded-xl shadow-lg border-t-4 border-indigo-600 p-6 sticky top-28">
-                        <h3 class="font-bold text-xl text-slate-800 mb-4 flex items-center">
-                            <i class="fa-solid fa-gear text-indigo-500 mr-2"></i> Cài đặt bài tập
-                        </h3>
-                        
-                        <p class="text-sm text-slate-500 mb-4">Hệ thống sẽ chọn ngẫu nhiên từ kho động từ tiêu biểu nhất (có bao gồm bất quy tắc khó). Hãy chọn các thì muốn luyện tập:</p>
-                        
-                        <div class="space-y-3 text-sm font-medium text-slate-700" id="tense-checkboxes">
+            <div class="max-w-5xl mx-auto flex flex-col lg:flex-row gap-8 items-start">
+
+                <!-- Bảng chọn thì -->
+                <div class="w-full lg:w-80 flex-shrink-0 lg:sticky lg:top-28">
+                    <div class="glass-panel p-6">
+                        <div class="pb-4 mb-4 border-b border-sunflower/20">
+                            <span class="eyebrow">Atelier</span>
+                            <h3 class="font-serif font-bold text-xl text-canvas mt-0.5">Chọn thì luyện tập</h3>
+                        </div>
+
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Ngẫu nhiên từ kho động từ tiêu biểu (bao gồm các nhóm bất quy tắc). Tích chọn các thì muốn thử sức:
+                        </p>
+
+                        <div class="space-y-1 text-sm text-canvas" id="tense-checkboxes">
                             <!-- Populated by JS -->
                         </div>
 
-                        <div class="mt-8">
-                            <button onclick="startPracticeSession()" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition shadow-md active:scale-[0.98]">
-                                Bắt đầu ngay
+                        <div class="mt-6 pt-5 border-t border-sunflower/20">
+                            <button onclick="startPracticeSession()" class="btn-gold w-full text-sm py-3.5 px-5 flex items-center justify-center gap-2">
+                                <span>Bắt đầu phiên luyện tập</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Practice Flashcard Area -->
-                <div class="w-full md:w-2/3">
-                    
-                    <div id="practice-empty-state" class="bg-white rounded-xl shadow-md border border-slate-200 p-12 text-center text-slate-400 h-full flex flex-col items-center justify-center min-h-[400px]">
-                        <i class="fa-solid fa-layer-group text-6xl mb-4 text-slate-200"></i>
-                        <p class="text-lg">Chọn thì ở cột bên trái và bấm <strong>Bắt đầu</strong> để kiểm tra kỹ năng của bạn.</p>
+                <!-- Khung luyện tập -->
+                <div class="w-full flex-1">
+
+                    <div id="practice-empty-state" class="gilded-frame p-12 text-center min-h-[470px] flex flex-col items-center justify-center">
+                        <div class="big-sun mb-6" data-sunflower aria-hidden="true"></div>
+                        <h4 class="font-serif text-2xl sm:text-3xl font-semibold title-gold mb-3">Dưới bầu trời sao nước Pháp</h4>
+                        <p class="text-sm text-slate-300 max-w-sm leading-relaxed">
+                            Chọn ít nhất một thì ở bảng bên trái và nhấn <strong class="text-starlight">Bắt đầu phiên luyện tập</strong> để kiểm tra phản xạ chia động từ.
+                        </p>
                     </div>
 
-                    <div class="bg-white rounded-xl shadow-xl border border-slate-100 p-8 relative overflow-hidden hidden min-h-[400px] flex-col" id="practice-card">
-                        <div class="absolute top-0 right-0 p-6 opacity-5 pointer-events-none">
-                            <i class="fa-solid fa-pen-fancy text-9xl"></i>
+                    <div class="gilded-frame p-6 sm:p-10 hidden min-h-[470px] flex-col justify-between" id="practice-card">
+
+                        <div class="flex items-center justify-between pb-6 border-b border-sunflower/15 relative z-[1]">
+                            <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest font-semibold text-starlight bg-sunflower/15 border border-sunflower/35 px-3.5 py-1 rounded-full" id="pr-tense">
+                                Présent
+                            </span>
+                            <div class="flex items-center gap-3">
+                                <span class="stat-pill">Đúng: <strong id="stat-correct" class="text-emerald-400">0</strong></span>
+                                <span class="text-sunflower/30">|</span>
+                                <span class="stat-pill">Chuỗi sai: <strong id="stat-streak" class="text-crimson">0</strong></span>
+                            </div>
                         </div>
 
-                        <div class="flex-grow flex flex-col justify-center relative z-10">
-                            <!-- Data Display -->
-                            <div class="text-center mb-8">
-                                <div class="inline-block bg-indigo-100 text-indigo-800 text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 shadow-sm" id="pr-tense">
-                                    Thì
-                                </div>
-                                <div class="text-5xl font-extrabold font-serif-fr text-slate-800 mb-4 tracking-tight" id="pr-verb">
-                                    verb
-                                </div>
-                                <div class="text-xl text-slate-500 font-medium flex items-center justify-center gap-2">
-                                    <i class="fa-regular fa-user"></i> <span id="pr-subject" class="font-bold text-slate-700">Pronoun</span>
-                                </div>
+                        <div class="my-8 text-center relative z-[1]">
+                            <div class="eyebrow mb-2">Động từ nguyên thể</div>
+                            <div class="text-5xl sm:text-7xl font-serif font-bold tracking-tight mb-5 title-gold" id="pr-verb">parler</div>
+                            <div class="inline-flex items-center gap-2 text-xs font-mono text-slate-300 bg-night/80 border border-sunflower/25 px-3.5 py-1 rounded-md">
+                                <span>Ngôi:</span>
+                                <strong id="pr-subject" class="text-sunflower font-semibold">je</strong>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 max-w-lg mx-auto w-full relative z-[1]">
+                            <div class="answer-shell">
+                                <span class="text-xl sm:text-2xl font-serif italic text-starlight select-none" id="pr-prefix">je</span>
+                                <input type="text" id="pr-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                                    class="flex-1 min-w-0 focus:outline-none text-xl sm:text-2xl font-mono bg-transparent text-canvas placeholder-slate-600"
+                                    placeholder="gõ động từ đã chia...">
                             </div>
 
-                            <!-- Input Area -->
-                            <div class="space-y-5">
-                                <div class="flex items-center space-x-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus-within:border-indigo-500 focus-within:bg-white transition-all px-5 py-3 shadow-inner">
-                                    <span class="text-2xl font-bold text-slate-700 min-w-[50px] text-right" id="pr-prefix">Je</span>
-                                    <input type="text" id="pr-input" class="flex-1 px-2 py-2 focus:outline-none text-2xl bg-transparent text-slate-800 placeholder-slate-300" placeholder="Nhập đáp án...">
-                                </div>
-                                
-                                <div id="pr-submit-container">
-                                    <button onclick="submitAnswer()" id="pr-submit" class="w-full bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl hover:bg-emerald-600 transition shadow-md text-lg active:scale-[0.98]">
-                                        Kiểm tra
-                                    </button>
-                                </div>
-                                
-                                <div class="flex flex-col md:flex-row gap-3 hidden" id="pr-actions-post">
-                                    <button onclick="nextQuestion()" id="pr-next" class="flex-1 bg-slate-800 text-white font-bold py-3 px-4 rounded-xl hover:bg-slate-700 transition shadow-md text-lg active:scale-[0.98]">
-                                        Câu tiếp theo <i class="fa-solid fa-arrow-right ml-2"></i>
-                                    </button>
-                                    <button onclick="showFullConjugation()" id="pr-show-all" class="flex-1 bg-indigo-50 text-indigo-700 border-2 border-indigo-200 font-bold py-3 px-4 rounded-xl hover:bg-indigo-100 transition shadow-sm text-lg active:scale-[0.98]">
-                                        <i class="fa-solid fa-table-list mr-2"></i> Xem toàn bộ cách chia
-                                    </button>
-                                </div>
+                            <div id="pr-submit-container">
+                                <button onclick="submitAnswer()" id="pr-submit" class="btn-gold w-full py-3.5 px-5 text-sm tracking-wide">
+                                    Kiểm tra đáp án <span class="opacity-70 font-mono text-xs ml-1">[Enter]</span>
+                                </button>
                             </div>
 
-                            <!-- Feedback -->
-                            <div id="pr-feedback" class="mt-6 hidden p-5 rounded-xl font-medium text-center text-lg shadow-inner"></div>
-                            
-                            <!-- Full Conjugation Box -->
-                            <div id="pr-full-conjugation" class="mt-6 hidden bg-white border-2 border-indigo-100 rounded-xl p-6 shadow-sm text-left"></div>
-                            
-                            <div class="mt-8 text-center text-sm text-slate-400 bg-slate-50 p-3 rounded-lg border border-slate-100">
-                                <i class="fa-solid fa-circle-info mr-1"></i> Với Passé composé/Plus-que-parfait, nhớ nhập cả <strong>trợ động từ</strong>. Nếu dùng Être, chỉ cần chia ở dạng <strong>số ít giống đực</strong> (ví dụ: <em>suis parti</em>).
+                            <div class="flex flex-col sm:flex-row gap-2.5 hidden" id="pr-actions-post">
+                                <button onclick="nextQuestion()" id="pr-next" class="btn-gold flex-1 py-3 px-4 text-sm">
+                                    Câu tiếp theo <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                                </button>
+                                <button onclick="showFullConjugation()" id="pr-show-all" class="btn-ghost flex-1 py-3 px-4 text-sm">
+                                    <i class="fa-solid fa-table-list mr-1.5 text-sunflower text-xs"></i> Bảng chia đầy đủ
+                                </button>
                             </div>
+                        </div>
+
+                        <div id="pr-feedback" class="feedback hidden relative z-[1]"></div>
+
+                        <div id="pr-full-conjugation" class="mt-6 hidden bg-night/90 border border-sunflower/25 rounded-xl p-6 text-left max-w-lg mx-auto w-full relative z-[1]"></div>
+
+                        <div class="mt-8 pt-4 border-t border-sunflower/15 text-center text-xs text-slate-400 relative z-[1]">
+                            Với <em>Passé composé / Plus-que-parfait</em>, nhập cả trợ động từ. Với động từ dùng <strong class="text-starlight">Être</strong>, chia theo giống đực (VD: <span class="font-mono text-sunflower">suis parti</span>, <span class="font-mono text-sunflower">sommes partis</span>).
                         </div>
                     </div>
                 </div>
@@ -601,6 +910,12 @@
         </section>
 
     </main>
+
+    <footer class="content-layer text-center px-5 pb-10 pt-4">
+        <div class="footer-sun" data-sunflower aria-hidden="true"></div>
+        <p class="font-serif italic text-starlight/90 text-base">« Je rêve ma peinture, et puis je peins mon rêve. »</p>
+        <p class="text-xs text-slate-400 mt-1.5">Tôi mơ về bức tranh của mình, rồi vẽ lại giấc mơ ấy. — Vincent van Gogh</p>
+    </footer>
 
     <script>
         // =========================================================================
@@ -633,23 +948,541 @@
         // 👆 HẾT KHU VỰC CHỈNH SỬA CÂU KHỊA 👆
         // =========================================================================
 
+
+        // =========================================================================
+        //  BỨC TRANH VAN GOGH — vẽ bằng canvas
+        //  Lớp tĩnh (vẽ 1 lần): bầu trời xoáy sơn dầu, trăng lưỡi liềm, 11 ngôi sao,
+        //  đồi núi, ngôi làng + tháp chuông, cây bách, hoa hướng dương.
+        //  Lớp động: sao nhấp nháy, nét cọ trôi theo dòng xoáy, cửa sổ nhà sáng đèn,
+        //  sao băng thỉnh thoảng bay ngang.
+        // =========================================================================
+        function initVanGoghCanvas() {
+            const canvas = document.getElementById('vangogh-canvas');
+            const ctx = canvas.getContext('2d');
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const TAU = Math.PI * 2;
+
+            let W = 0, H = 0, DPR = 1, SC = 1, SKY = 0;
+            let paint = null;
+            let vortices = [], moon = { x: 0, y: 0, r: 10 }, stars = [], lights = [], drifters = [], shoot = null;
+            let time = 0, last = 0, nextShoot = 7;
+            const F = { a: 0, s: 0 };                 // kết quả trường dòng chảy (góc, độ xoáy)
+            const art = { wind: 1, glow: 0 };         // phản ứng theo tương tác người dùng
+            window.VanGogh = art;
+
+            // Đúng → sao rực sáng. Sai → gió lốc cuộn mạnh hơn (càng sai liên tiếp càng dữ).
+            art.kick = (type, streak) => {
+                if (type === 'ok') { art.glow = 1; art.wind = Math.max(art.wind, 1.8); }
+                else { art.wind = Math.min(9, 2.5 + (streak || 1) * 1.4); }
+            };
+
+            function mulberry32(a) {
+                return function () {
+                    a |= 0; a = a + 0x6D2B79F5 | 0;
+                    let t = Math.imul(a ^ a >>> 15, 1 | a);
+                    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+                    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+                };
+            }
+
+            // Bố cục tranh theo kích thước màn hình
+            function layout() {
+                const m = Math.min(W, H);
+                SC = Math.max(.7, Math.min(1.5, m / 900));
+                SKY = H * .84;
+                vortices = [
+                    { x: W * .40, y: H * .30, s: 1,  r: m * .30 },
+                    { x: W * .63, y: H * .22, s: -1, r: m * .24 },
+                    { x: W * .20, y: H * .52, s: 1,  r: m * .17 }
+                ];
+                moon = { x: W * .87, y: H * .17, r: m * .055 };
+                const pts = [[.12,.10,1],[.22,.28,1.1],[.33,.13,.9],[.46,.31,1.2],[.55,.09,1],[.64,.38,1.1],
+                             [.72,.13,.9],[.78,.31,1],[.94,.42,.85],[.05,.40,.9],[.40,.52,.8]];
+                stars = pts.map((p, i) => ({
+                    x: W * p[0], y: H * p[1], r: Math.max(5, m * .0085) * p[2],
+                    ph: i * 1.7, dir: i % 2 ? 1 : -1
+                }));
+            }
+
+            // Trường dòng chảy: dòng ngang gợn sóng + các xoáy nước kiểu "La Nuit étoilée"
+            function field(x, y) {
+                let vx = 1, vy = Math.sin(x * .006 + y * .003) * .55, sw = 0;
+                for (let i = 0; i < vortices.length; i++) {
+                    const v = vortices[i], dx = x - v.x, dy = y - v.y, d2 = dx * dx + dy * dy;
+                    const g = Math.exp(-d2 / (v.r * v.r)), d = Math.sqrt(d2) + 1e-3;
+                    vx += (-dy / d) * v.s * g * 3.4 - (dx / d) * g * .9;
+                    vy += ( dx / d) * v.s * g * 3.4 - (dy / d) * g * .9;
+                    sw += g;
+                }
+                F.a = Math.atan2(vy, vx);
+                F.s = sw > 1 ? 1 : sw;
+            }
+
+            function warm(x, y) {
+                let w = Math.max(0, 1 - Math.hypot(x - moon.x, y - moon.y) / (moon.r * 3.3)) * .8;
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    const d = 1 - Math.hypot(x - s.x, y - s.y) / (s.r * 4.2);
+                    if (d * .9 > w) w = d * .9;
+                }
+                return w;
+            }
+
+            function strokeAlong(c, x, y, steps, step, width, color) {
+                c.beginPath(); c.moveTo(x, y);
+                for (let i = 0; i < steps; i++) {
+                    field(x, y);
+                    x += Math.cos(F.a) * step; y += Math.sin(F.a) * step;
+                    c.lineTo(x, y);
+                }
+                c.strokeStyle = color; c.lineWidth = width; c.stroke();
+            }
+
+            function skyColor(x, y, rnd, alpha, under) {
+                field(x, y);
+                const v = Math.min(1, y / (H * .8));
+                let h = 224 - v * 24 + (rnd() - .5) * 16;
+                let s = 58 + rnd() * 26;
+                let l = 13 + v * 24 + (rnd() - .5) * 11;
+                if (!under && rnd() < F.s * .8) { l += 20 + rnd() * 24; h -= 14 + rnd() * 10; s -= 6; }
+                const w = warm(x, y);
+                if (w > 0 && rnd() < w * .85) { h = 44 + rnd() * 14; s = 82 + rnd() * 14; l = 54 + rnd() * 22; }
+                if (under) l -= 5;
+                return `hsla(${h.toFixed(0)},${Math.max(20, s).toFixed(0)}%,${Math.min(90, l).toFixed(0)}%,${alpha})`;
+            }
+
+            function paintSky(c, rnd) {
+                const passes = [
+                    { n: W * H / 260, w: 12,  steps: [5, 8], step: 4.4, alpha: .9,  under: true },
+                    { n: W * H / 150, w: 6.2, steps: [5, 9], step: 3.6, alpha: .78, under: false },
+                    { n: W * H / 230, w: 3,   steps: [4, 8], step: 3.2, alpha: .6,  under: false }
+                ];
+                passes.forEach(p => {
+                    const n = Math.min(26000, p.n | 0);
+                    for (let i = 0; i < n; i++) {
+                        const x = rnd() * W, y = rnd() * SKY;
+                        const col = skyColor(x, y, rnd, p.alpha, p.under);
+                        const steps = p.steps[0] + ((rnd() * (p.steps[1] - p.steps[0] + 1)) | 0);
+                        strokeAlong(c, x, y, steps, p.step * SC, p.w * SC * (.75 + rnd() * .5), col);
+                    }
+                });
+            }
+
+            function paintMoon(c, rnd) {
+                const { x, y, r } = moon;
+                const g = c.createRadialGradient(x, y, r * .6, x, y, r * 6);
+                g.addColorStop(0, 'rgba(255,226,130,.55)');
+                g.addColorStop(.3, 'rgba(246,174,45,.20)');
+                g.addColorStop(1, 'rgba(246,174,45,0)');
+                c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 6, 0, TAU); c.fill();
+
+                // Vầng hào quang bằng những nhát cọ đồng tâm
+                for (let k = 0; k < 5; k++) {
+                    const rr = r * (1.55 + k * .55), n = Math.floor(rr * .9);
+                    for (let i = 0; i < n; i++) {
+                        const a = rnd() * TAU, da = .05 + rnd() * .06;
+                        c.beginPath(); c.arc(x, y, rr + (rnd() - .5) * 5, a, a + da);
+                        c.strokeStyle = `hsla(${42 + rnd() * 10},${80 + rnd() * 15}%,${Math.max(35, 58 + rnd() * 24 - k * 5)}%,${(.55 - k * .08).toFixed(2)})`;
+                        c.lineWidth = (2.2 + rnd() * 2.4) * SC; c.stroke();
+                    }
+                }
+
+                // Vầng trăng lưỡi liềm (vẽ ở canvas phụ rồi khoét bớt)
+                const sz = Math.ceil(r * 2 + 8);
+                const oc = document.createElement('canvas');
+                oc.width = oc.height = Math.round(sz * DPR);
+                const o = oc.getContext('2d');
+                o.setTransform(DPR, 0, 0, DPR, 0, 0); o.lineCap = 'round';
+                const cx = sz / 2, cy = sz / 2;
+                o.fillStyle = '#F7C948'; o.beginPath(); o.arc(cx, cy, r, 0, TAU); o.fill();
+                for (let i = 0; i < 110; i++) {
+                    const rr = r * (.2 + rnd() * .8), a = rnd() * TAU, da = .25 + rnd() * .5;
+                    o.beginPath(); o.arc(cx, cy, rr, a, a + da);
+                    o.strokeStyle = `hsla(${36 + rnd() * 16},${90 + rnd() * 10}%,${56 + rnd() * 26}%,.85)`;
+                    o.lineWidth = 1.6 + rnd() * 2.2; o.stroke();
+                }
+                o.globalCompositeOperation = 'destination-out';
+                o.beginPath(); o.arc(cx + r * .52, cy - r * .1, r * .88, 0, TAU); o.fill();
+                c.drawImage(oc, x - sz / 2, y - sz / 2, sz, sz);
+            }
+
+            function paintStars(c, rnd) {
+                stars.forEach(st => {
+                    for (let k = 0; k < 4; k++) {
+                        const rr = st.r * (1.2 + k * .85), n = Math.floor(rr * 1.1);
+                        for (let i = 0; i < n; i++) {
+                            const a = rnd() * TAU, da = .07 + rnd() * .07;
+                            c.beginPath(); c.arc(st.x, st.y, rr + (rnd() - .5) * 3.5, a, a + da);
+                            c.strokeStyle = k % 2 === 0
+                                ? `hsla(${48 + rnd() * 8},95%,${68 + rnd() * 18}%,${(.7 - k * .12).toFixed(2)})`
+                                : `hsla(${195 + rnd() * 15},80%,${70 + rnd() * 15}%,${(.55 - k * .1).toFixed(2)})`;
+                            c.lineWidth = (1.8 + rnd() * 1.8) * SC; c.stroke();
+                        }
+                    }
+                    const g = c.createRadialGradient(st.x, st.y, 0, st.x, st.y, st.r * 1.3);
+                    g.addColorStop(0, 'rgba(255,252,232,1)');
+                    g.addColorStop(.6, 'rgba(255,226,120,.9)');
+                    g.addColorStop(1, 'rgba(255,200,70,0)');
+                    c.fillStyle = g; c.beginPath(); c.arc(st.x, st.y, st.r * 1.3, 0, TAU); c.fill();
+                });
+            }
+
+            function hillY(x, base, amp, f, ph) {
+                return base + Math.sin(x * f + ph) * amp + Math.sin(x * f * 2.3 + ph * 1.7) * amp * .45;
+            }
+
+            function paintHill(c, rnd, base, amp, f, ph, color, hue, lum) {
+                const pts = [];
+                c.beginPath(); c.moveTo(0, H);
+                for (let x = 0; x <= W + 8; x += 8) {
+                    const y = hillY(x, base, amp, f, ph); pts.push([x, y]); c.lineTo(x, y);
+                }
+                c.lineTo(W + 8, H); c.closePath();
+                c.fillStyle = color; c.fill();
+                const n = Math.min(6500, (W * H / 1900) | 0);
+                for (let i = 0; i < n; i++) {
+                    const p = pts[(rnd() * pts.length) | 0];
+                    const x = p[0] + (rnd() - .5) * 10, y = p[1] + rnd() * rnd() * H * .12;
+                    const a = Math.sin(x * .02 + y * .03) * .5 + (rnd() - .5) * .3;
+                    const len = (10 + rnd() * 14) * SC;
+                    c.beginPath(); c.moveTo(x, y);
+                    c.quadraticCurveTo(x + Math.cos(a) * len * .5, y + Math.sin(a) * len * .5 - 2, x + Math.cos(a) * len, y + Math.sin(a) * len);
+                    c.strokeStyle = `hsla(${hue + (rnd() - .5) * 24},${38 + rnd() * 20}%,${lum + (rnd() - .4) * 12}%,.55)`;
+                    c.lineWidth = (2 + rnd() * 2.2) * SC; c.stroke();
+                }
+            }
+
+            function paintVillage(c, rnd) {
+                paintHill(c, rnd, H * .755, H * .035, .0045, 1.3, 'hsl(228,48%,19%)', 228, 26);
+                paintHill(c, rnd, H * .805, H * .028, .0075, 3.1, 'hsl(205,45%,12%)', 195, 18);
+
+                const gb = H * .915, ga = H * .012;
+                c.beginPath(); c.moveTo(0, H);
+                for (let x = 0; x <= W + 8; x += 8) c.lineTo(x, hillY(x, gb, ga, .011, 2.1));
+                c.lineTo(W + 8, H); c.closePath();
+                c.fillStyle = 'hsl(212,45%,6%)'; c.fill();
+
+                // Những ngôi nhà
+                let x = W * .26;
+                while (x < W * .84) {
+                    const w = (16 + rnd() * 26) * SC, h = (12 + rnd() * 22) * SC;
+                    const y = hillY(x + w / 2, gb, ga, .011, 2.1) + 2;
+                    c.fillStyle = `hsl(${215 + rnd() * 20},40%,${9 + rnd() * 6}%)`;
+                    c.fillRect(x, y - h, w, h + 8);
+                    c.beginPath(); c.moveTo(x - 2, y - h); c.lineTo(x + w / 2, y - h - (6 + rnd() * 9) * SC); c.lineTo(x + w + 2, y - h); c.closePath(); c.fill();
+                    const nw = rnd() < .55 ? 1 : (rnd() < .5 ? 2 : 0);
+                    for (let k = 0; k < nw; k++) {
+                        lights.push({ x: x + w * (.2 + k * .4) + 1, y: y - h * .72, w: 3.2 * SC, h: 4.4 * SC, ph: rnd() * TAU });
+                    }
+                    x += w + (2 + rnd() * 14) * SC;
+                }
+
+                // Tháp chuông nhà thờ
+                const cx = W * .585, cy = hillY(cx, gb, ga, .011, 2.1) + 2;
+                c.fillStyle = 'hsl(222,40%,9%)';
+                c.fillRect(cx - 14 * SC, cy - 46 * SC, 28 * SC, 54 * SC);
+                c.beginPath(); c.moveTo(cx - 15 * SC, cy - 46 * SC); c.lineTo(cx, cy - 150 * SC); c.lineTo(cx + 15 * SC, cy - 46 * SC); c.closePath(); c.fill();
+                lights.push({ x: cx - 3 * SC, y: cy - 34 * SC, w: 6 * SC, h: 10 * SC, ph: 1.2 });
+            }
+
+            function paintCypress(c, rnd) {
+                const m = Math.min(W, H);
+                const cx = W * .075, base = H + 10, h = Math.min(H * .78, m * .95), w = m * .085;
+                const top = base - h;
+                const hw = t => w * 1.15 * Math.pow(1 - t, .75) * (1 + .14 * Math.sin(t * 16 + 1));
+                const ctr = t => cx + w * .35 * Math.sin(t * 4.2);
+
+                c.beginPath();
+                for (let i = 0; i <= 140; i++) { const t = i / 140; const px = ctr(t) - hw(t), py = base - t * h; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+                for (let i = 140; i >= 0; i--) { const t = i / 140; c.lineTo(ctr(t) + hw(t), base - t * h); }
+                c.closePath(); c.fillStyle = '#08130f'; c.fill();
+
+                const n = Math.min(3200, (w * h / 22) | 0);
+                for (let i = 0; i < n; i++) {
+                    const t = Math.pow(rnd(), .85), u = rnd() * 2 - 1;
+                    const px = ctr(t) + u * hw(t), py = base - t * h;
+                    const ang = -Math.PI / 2 + u * .5 + Math.sin(t * 14 + u * 2) * .35;
+                    const len = (14 + rnd() * 16) * SC;
+                    let col;
+                    const q = rnd();
+                    if (q < .62) col = `hsla(${150 + rnd() * 25},${28 + rnd() * 16}%,${5 + rnd() * 11}%,.85)`;
+                    else if (q < .85) col = `hsla(${185 + rnd() * 25},${35 + rnd() * 20}%,${12 + rnd() * 12}%,.8)`;
+                    else col = `hsla(${34 + rnd() * 14},${55 + rnd() * 20}%,${16 + rnd() * 10}%,.75)`;
+                    c.beginPath(); c.moveTo(px, py);
+                    c.quadraticCurveTo(px + Math.cos(ang + .3) * len * .5, py + Math.sin(ang + .3) * len * .5, px + Math.cos(ang) * len, py + Math.sin(ang) * len);
+                    c.strokeStyle = col; c.lineWidth = (3 + rnd() * 3) * SC; c.stroke();
+                }
+            }
+
+            function paintLeaf(c, x, y, len, ang) {
+                c.save(); c.translate(x, y); c.rotate(ang);
+                c.beginPath(); c.ellipse(len / 2, 0, len / 2, len * .22, 0, 0, TAU);
+                c.fillStyle = 'hsl(100,42%,22%)'; c.fill();
+                c.strokeStyle = 'hsla(92,55%,42%,.7)'; c.lineWidth = 1.8;
+                c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
+                c.restore();
+            }
+
+            function paintHead(c, rnd, x, y, r, rot) {
+                const P = 22;
+                for (let layer = 0; layer < 2; layer++) {
+                    for (let i = 0; i < P; i++) {
+                        const a = rot + (i + layer * .5) / P * TAU + (rnd() - .5) * .07;
+                        const len = r * (layer ? 1.0 : 1.18) * (.9 + rnd() * .2);
+                        const px = x + Math.cos(a) * (r * .5 + len * .5), py = y + Math.sin(a) * (r * .5 + len * .5);
+                        c.beginPath(); c.ellipse(px, py, len * .5, r * (layer ? .30 : .32), a, 0, TAU);
+                        c.fillStyle = layer ? `hsl(${40 + rnd() * 8},92%,${52 + rnd() * 10}%)` : `hsl(${28 + rnd() * 8},90%,${40 + rnd() * 6}%)`;
+                        c.fill();
+                        c.lineWidth = 1; c.strokeStyle = 'hsla(25,80%,25%,.55)'; c.stroke();
+                    }
+                }
+                for (let i = 0; i < 70; i++) {
+                    const a = rot + rnd() * TAU, d0 = r * (.6 + rnd() * .6);
+                    c.beginPath();
+                    c.moveTo(x + Math.cos(a) * d0, y + Math.sin(a) * d0);
+                    c.lineTo(x + Math.cos(a) * (d0 + r * .28), y + Math.sin(a) * (d0 + r * .28));
+                    c.strokeStyle = `hsla(50,100%,${70 + rnd() * 20}%,.5)`; c.lineWidth = 1.6; c.stroke();
+                }
+                const cg = c.createRadialGradient(x, y, r * .05, x, y, r * .56);
+                cg.addColorStop(0, '#6b3f12'); cg.addColorStop(.7, '#3b2008'); cg.addColorStop(1, '#241204');
+                c.fillStyle = cg; c.beginPath(); c.arc(x, y, r * .56, 0, TAU); c.fill();
+                const N = 180;
+                for (let i = 0; i < N; i++) {
+                    const rr = r * .54 * Math.sqrt(i / N), a = i * 2.39996 + rot;
+                    c.fillStyle = `hsla(${26 + rnd() * 14},${50 + rnd() * 20}%,${14 + rnd() * 24}%,.9)`;
+                    c.beginPath(); c.arc(x + Math.cos(a) * rr, y + Math.sin(a) * rr, r * .034, 0, TAU); c.fill();
+                }
+                c.strokeStyle = 'hsla(35,80%,45%,.6)'; c.lineWidth = r * .05;
+                c.beginPath(); c.arc(x, y, r * .56, 0, TAU); c.stroke();
+            }
+
+            function paintSunflowers(c, rnd) {
+                const m = Math.min(W, H);
+                const defs = [
+                    { x: W * .895, y: H * .79,  r: m * .046, rot: .2,  lean: -.05 },
+                    { x: W * .800, y: H * .875, r: m * .038, rot: -.5, lean: .05 },
+                    { x: W * .965, y: H * .865, r: m * .042, rot: .9,  lean: -.08 }
+                ];
+                defs.forEach(d => {
+                    const ex = d.x + W * d.lean * .3;
+                    c.lineCap = 'round';
+                    c.strokeStyle = 'hsl(98,42%,16%)'; c.lineWidth = Math.max(5, d.r * .22);
+                    c.beginPath(); c.moveTo(d.x, d.y + d.r * .3);
+                    c.bezierCurveTo(d.x + W * d.lean, d.y + H * .08, d.x - W * d.lean * .5, d.y + H * .14, ex, H + 20); c.stroke();
+                    c.strokeStyle = 'hsla(100,50%,34%,.7)'; c.lineWidth = Math.max(2, d.r * .07);
+                    c.beginPath(); c.moveTo(d.x + 2, d.y + d.r * .4);
+                    c.bezierCurveTo(d.x + W * d.lean + 2, d.y + H * .08, d.x - W * d.lean * .5 + 2, d.y + H * .14, ex + 2, H + 20); c.stroke();
+                    const ly = d.y + (H - d.y) * .38;
+                    paintLeaf(c, d.x + 1, ly, d.r * 1.0, -.5 + (d.lean > 0 ? 3.4 : 0));
+                    paintLeaf(c, d.x - 1, ly + d.r * .5, d.r * .85, Math.PI + .5 - (d.lean > 0 ? 3.4 : 0));
+                });
+                defs.forEach(d => paintHead(c, rnd, d.x, d.y, d.r, d.rot));
+            }
+
+            function buildPaint() {
+                lights = [];
+                paint = document.createElement('canvas');
+                paint.width = Math.round(W * DPR); paint.height = Math.round(H * DPR);
+                const c = paint.getContext('2d');
+                c.setTransform(DPR, 0, 0, DPR, 0, 0);
+                c.lineCap = 'round'; c.lineJoin = 'round';
+                const rnd = mulberry32(1889);   // 1889: năm Van Gogh vẽ La Nuit étoilée
+
+                const g = c.createLinearGradient(0, 0, 0, H);
+                g.addColorStop(0, '#060c24'); g.addColorStop(.45, '#0d1f55'); g.addColorStop(.8, '#1c4a8f'); g.addColorStop(1, '#0b1a30');
+                c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+                paintSky(c, rnd);
+                paintMoon(c, rnd);
+                paintStars(c, rnd);
+                paintVillage(c, rnd);
+                paintCypress(c, rnd);
+                paintSunflowers(c, rnd);
+            }
+
+            function respawn(d) {
+                d.x = Math.random() * W; d.y = Math.random() * SKY;
+                d.life = 0; d.max = 70 + Math.random() * 90;
+            }
+
+            function spawnDrifters() {
+                const n = Math.min(260, Math.max(90, (W * H / 9000) | 0));
+                drifters = [];
+                for (let i = 0; i < n; i++) {
+                    const warmDab = Math.random() < .12;
+                    const d = {
+                        sp: .5 + Math.random() * .9, len: (16 + Math.random() * 22) * SC, w: (2 + Math.random() * 3) * SC,
+                        a: .25 + Math.random() * .35,
+                        h: warmDab ? 46 : 192 + Math.random() * 28, s: warmDab ? 90 : 55 + Math.random() * 35, l: warmDab ? 70 : 62 + Math.random() * 22
+                    };
+                    respawn(d); d.life = (Math.random() * d.max) | 0;
+                    drifters.push(d);
+                }
+            }
+
+            function drawFrame(dt) {
+                ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.drawImage(paint, 0, 0, W, H);
+
+                art.wind += (1 - art.wind) * .025;
+                art.glow *= .96;
+
+                // Nét cọ trôi theo dòng xoáy
+                if (!reduceMotion) {
+                    ctx.lineCap = 'round';
+                    for (let i = 0; i < drifters.length; i++) {
+                        const d = drifters[i];
+                        field(d.x, d.y);
+                        const sp = d.sp * art.wind;
+                        d.x += Math.cos(F.a) * sp; d.y += Math.sin(F.a) * sp; d.life++;
+                        if (d.life > d.max || d.x < -40 || d.x > W + 40 || d.y < -40 || d.y > SKY) { respawn(d); continue; }
+                        const a = Math.sin(Math.PI * d.life / d.max) * d.a;
+                        const dx = Math.cos(F.a) * d.len * .5, dy = Math.sin(F.a) * d.len * .5;
+                        ctx.strokeStyle = `hsla(${d.h.toFixed(0)},${d.s.toFixed(0)}%,${d.l.toFixed(0)}%,${a.toFixed(3)})`;
+                        ctx.lineWidth = d.w;
+                        ctx.beginPath(); ctx.moveTo(d.x - dx, d.y - dy); ctx.lineTo(d.x + dx, d.y + dy); ctx.stroke();
+                    }
+                }
+
+                // Ánh sáng cộng (additive)
+                ctx.globalCompositeOperation = 'lighter';
+
+                // Vầng trăng thở
+                const mp = .9 + .1 * Math.sin(time * .8) + art.glow * .3;
+                const mg = ctx.createRadialGradient(moon.x, moon.y, moon.r * .8, moon.x, moon.y, moon.r * 6.5 * mp);
+                mg.addColorStop(0, 'rgba(255,224,130,.20)'); mg.addColorStop(1, 'rgba(246,174,45,0)');
+                ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(moon.x, moon.y, moon.r * 6.5 * mp, 0, TAU); ctx.fill();
+
+                // Sao nhấp nháy + vòng nét đứt xoay
+                for (let i = 0; i < stars.length; i++) {
+                    const st = stars[i];
+                    const p = .9 + .1 * Math.sin(time * 1.5 + st.ph) + art.glow * .4;
+                    const R = st.r * (3.8 + art.glow * 1.5) * p;
+                    const g = ctx.createRadialGradient(st.x, st.y, 0, st.x, st.y, R);
+                    g.addColorStop(0, 'rgba(255,240,170,.50)'); g.addColorStop(.35, 'rgba(246,190,60,.16)'); g.addColorStop(1, 'rgba(246,174,45,0)');
+                    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(st.x, st.y, R, 0, TAU); ctx.fill();
+
+                    ctx.save(); ctx.translate(st.x, st.y);
+                    ctx.lineWidth = 1.8 * SC; ctx.setLineDash([st.r * .55, st.r * .8]);
+                    ctx.rotate(time * .28 * st.dir + st.ph);
+                    ctx.strokeStyle = 'rgba(255,236,150,.35)';
+                    ctx.beginPath(); ctx.arc(0, 0, st.r * 2.1, 0, TAU); ctx.stroke();
+                    ctx.rotate(-time * .5 * st.dir);
+                    ctx.strokeStyle = 'rgba(140,215,255,.28)';
+                    ctx.beginPath(); ctx.arc(0, 0, st.r * 3.0, 0, TAU); ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Cửa sổ nhà sáng đèn
+                for (let i = 0; i < lights.length; i++) {
+                    const l = lights[i];
+                    const fl = .78 + .22 * Math.sin(time * (1.3 + (i % 5) * .31) + l.ph);
+                    ctx.fillStyle = `rgba(255,208,96,${(.85 * fl).toFixed(2)})`;
+                    ctx.fillRect(l.x, l.y, l.w, l.h);
+                    const lg = ctx.createRadialGradient(l.x + l.w / 2, l.y + l.h / 2, 0, l.x + l.w / 2, l.y + l.h / 2, 11 * SC);
+                    lg.addColorStop(0, `rgba(255,196,80,${(.35 * fl).toFixed(2)})`); lg.addColorStop(1, 'rgba(255,196,80,0)');
+                    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(l.x + l.w / 2, l.y + l.h / 2, 11 * SC, 0, TAU); ctx.fill();
+                }
+
+                // Sao băng
+                if (!reduceMotion) {
+                    nextShoot -= dt;
+                    if (!shoot && nextShoot <= 0) {
+                        shoot = { x: W * (.3 + Math.random() * .6), y: H * (.03 + Math.random() * .25), vx: -9 - Math.random() * 5, vy: 3.5 + Math.random() * 2.5, life: 0 };
+                        nextShoot = 12 + Math.random() * 14;
+                    }
+                    if (shoot) {
+                        shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life++;
+                        const a = Math.sin(Math.PI * Math.min(1, shoot.life / 60));
+                        const tx = shoot.x - shoot.vx * 7, ty = shoot.y - shoot.vy * 7;
+                        const lg = ctx.createLinearGradient(shoot.x, shoot.y, tx, ty);
+                        lg.addColorStop(0, `rgba(255,250,220,${(.9 * a).toFixed(2)})`); lg.addColorStop(1, 'rgba(255,230,150,0)');
+                        ctx.strokeStyle = lg; ctx.lineWidth = 2.4 * SC; ctx.lineCap = 'round';
+                        ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(tx, ty); ctx.stroke();
+                        if (shoot.life > 60) shoot = null;
+                    }
+                }
+                ctx.globalCompositeOperation = 'source-over';
+            }
+
+            function loop(now) {
+                requestAnimationFrame(loop);
+                if (now - last < 33) return;      // ~30fps cho nhẹ máy
+                const dt = Math.min(.1, (now - last) / 1000);
+                last = now; time += dt;
+                drawFrame(dt);
+            }
+
+            function setup() {
+                DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+                W = window.innerWidth; H = window.innerHeight;
+                canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+                layout(); buildPaint(); spawnDrifters();
+                if (reduceMotion) drawFrame(0);
+            }
+
+            let rt;
+            window.addEventListener('resize', () => {
+                // Bỏ qua thay đổi nhỏ do thanh địa chỉ trên điện thoại ẩn/hiện
+                if (Math.abs(window.innerWidth - W) < 2 && Math.abs(window.innerHeight - H) < 150) return;
+                clearTimeout(rt); rt = setTimeout(setup, 180);
+            });
+
+            setup();
+            if (!reduceMotion) requestAnimationFrame(loop);
+        }
+
+        // --- Hoa hướng dương SVG (logo, hình mờ, đầu trang, chân trang) ---
+        function buildSunflowerSVG() {
+            let s = '';
+            const P = 20, step = 360 / P;
+            for (let i = 0; i < P; i++) s += `<ellipse cx="0" cy="-32" rx="6.2" ry="15" transform="rotate(${(i * step).toFixed(1)})" fill="#C2680A" stroke="#7a3d05" stroke-width=".5"/>`;
+            for (let i = 0; i < P; i++) s += `<ellipse cx="0" cy="-30" rx="6" ry="14.5" transform="rotate(${(i * step + step / 2).toFixed(1)})" fill="#F6B92F" stroke="#B45309" stroke-width=".45"/>`;
+            for (let i = 0; i < P; i++) s += `<path d="M0 -40 L0 -22" transform="rotate(${(i * step + step / 2).toFixed(1)})" stroke="#FFE08A" stroke-width="1" stroke-linecap="round" opacity=".7"/>`;
+            s += `<circle r="15.5" fill="#3a2008"/><circle r="13.5" fill="#5a3410"/>`;
+            const seedCols = ['#8a5a1c', '#2a1604', '#a86f22'];
+            for (let i = 1; i <= 70; i++) {
+                const rr = 1.55 * Math.sqrt(i), a = i * 2.39996;
+                s += `<circle cx="${(Math.cos(a) * rr).toFixed(2)}" cy="${(Math.sin(a) * rr).toFixed(2)}" r="${(.55 + (i % 3) * .15).toFixed(2)}" fill="${seedCols[i % 3]}"/>`;
+            }
+            return `<svg viewBox="-50 -50 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+        }
+
+        function initSunflowers() {
+            const svg = buildSunflowerSVG();
+            document.querySelectorAll('[data-sunflower]').forEach(el => { el.innerHTML = svg; });
+        }
+
+        // Góc trang trí khung tranh mạ vàng
+        function initFrames() {
+            document.querySelectorAll('.gilded-frame').forEach(f => {
+                ['tl', 'tr', 'bl', 'br'].forEach(pos => {
+                    const d = document.createElement('span');
+                    d.className = 'frame-corner ' + pos;
+                    f.appendChild(d);
+                });
+            });
+        }
+
+        // --- DỮ LIỆU & LOGIC CHIA ĐỘNG TỪ ---
         const TENSES = [
-            { id: "present", name: "Présent" },
-            { id: "passe_compose", name: "Passé composé" },
-            { id: "imparfait", name: "Imparfait" },
-            { id: "plus_que_parfait", name: "Plus-que-parfait" },
-            { id: "futur_simple", name: "Futur simple" },
-            { id: "conditionnel", name: "Conditionnel" },
-            { id: "subjonctif", name: "Subjonctif" }
+            { id: "present", roman: "I", name: "Présent" },
+            { id: "passe_compose", roman: "II", name: "Passé composé" },
+            { id: "imparfait", roman: "III", name: "Imparfait" },
+            { id: "plus_que_parfait", roman: "IV", name: "Plus-que-parfait" },
+            { id: "futur_simple", roman: "V", name: "Futur simple" },
+            { id: "conditionnel", roman: "VI", name: "Conditionnel" },
+            { id: "subjonctif", roman: "VII", name: "Subjonctif" }
         ];
 
         const PRONOUNS = ["je", "tu", "il/elle", "nous", "vous", "ils/elles"];
 
         let wrongStreak = 0;
+        let correctCount = 0;
         let lastNormalIndex = -1;
         let lastHarshIndex = -1;
-        
-        // Massive DB covering all irregular rules
+
         const verbsData = {
             "parler": {
                 "present": ["parle", "parles", "parle", "parlons", "parlez", "parlent"],
@@ -759,7 +1592,7 @@
                 "conditionnel": ["irais", "irais", "irait", "irions", "iriez", "iraient"],
                 "subjonctif": ["aille", "ailles", "aille", "allions", "alliez", "aillent"]
             },
-            "être": { 
+            "être": {
                 "present": ["suis", "es", "est", "sommes", "êtes", "sont"],
                 "passe_compose": ["ai été", "as été", "a été", "avons été", "avez été", "ont été"],
                 "imparfait": ["étais", "étais", "était", "étions", "étiez", "étaient"],
@@ -792,6 +1625,9 @@
         let currentQuestion = null;
 
         window.onload = () => {
+            initVanGoghCanvas();
+            initSunflowers();
+            initFrames();
             initTheoryMenu();
             initPracticeSettings();
         };
@@ -799,17 +1635,8 @@
         function switchMainTab(tabId) {
             document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
-
-            const navTheory = document.getElementById('nav-theory');
-            const navPractice = document.getElementById('nav-practice');
-
-            if (tabId === 'ly-thuyet') {
-                navTheory.className = "px-6 py-2 rounded-md font-semibold transition-all bg-white text-indigo-900 shadow-sm";
-                navPractice.className = "px-6 py-2 rounded-md font-semibold transition-all text-indigo-200 hover:text-white hover:bg-indigo-800";
-            } else {
-                navPractice.className = "px-6 py-2 rounded-md font-semibold transition-all bg-white text-indigo-900 shadow-sm";
-                navTheory.className = "px-6 py-2 rounded-md font-semibold transition-all text-indigo-200 hover:text-white hover:bg-indigo-800";
-            }
+            document.getElementById('nav-theory').classList.toggle('active', tabId === 'ly-thuyet');
+            document.getElementById('nav-practice').classList.toggle('active', tabId !== 'ly-thuyet');
         }
 
         function initTheoryMenu() {
@@ -817,48 +1644,53 @@
             TENSES.forEach((tense, index) => {
                 const li = document.createElement('li');
                 li.className = "flex-shrink-0 lg:w-full";
-                
+
                 const btn = document.createElement('button');
-                btn.className = `w-full text-left px-5 py-4 border-b border-slate-100 font-medium transition-colors whitespace-nowrap lg:whitespace-normal ${index === 0 ? 'bg-indigo-50 text-indigo-800 border-l-4 border-l-indigo-600' : 'text-slate-600 hover:bg-slate-50 border-l-4 border-l-transparent'}`;
-                btn.innerText = tense.name;
+                btn.className = 'menu-btn' + (index === 0 ? ' active' : '');
+                btn.innerHTML = `<span class="roman">${tense.roman}</span><span>${tense.name}</span>`;
                 btn.onclick = (e) => switchTheoryContent(tense.id, e.currentTarget);
-                
+
                 li.appendChild(btn);
                 menuContainer.appendChild(li);
             });
         }
 
         function switchTheoryContent(tenseId, btnElement) {
-            const buttons = document.querySelectorAll('#theory-menu button');
-            buttons.forEach(btn => {
-                btn.className = "w-full text-left px-5 py-4 border-b border-slate-100 font-medium transition-colors whitespace-nowrap lg:whitespace-normal text-slate-600 hover:bg-slate-50 border-l-4 border-l-transparent";
-            });
-            btnElement.className = "w-full text-left px-5 py-4 border-b border-slate-100 font-medium transition-colors whitespace-nowrap lg:whitespace-normal bg-indigo-50 text-indigo-800 border-l-4 border-l-indigo-600";
+            document.querySelectorAll('#theory-menu .menu-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
 
             document.querySelectorAll('.theory-content').forEach(el => el.classList.remove('active'));
             const targetContent = document.getElementById(`content-${tenseId}`);
-            if (targetContent) {
-                targetContent.classList.add('active');
-            }
+            if (targetContent) targetContent.classList.add('active');
         }
 
         function initPracticeSettings() {
             const container = document.getElementById('tense-checkboxes');
             TENSES.forEach((tense, index) => {
                 const label = document.createElement('label');
-                label.className = "flex items-center space-x-3 cursor-pointer p-3 hover:bg-slate-50 rounded-lg border border-transparent hover:border-slate-200 transition";
-                
+                label.className = "tense-opt";
+
+                const leftWrap = document.createElement('div');
+                leftWrap.className = "flex items-center gap-3";
+
                 const checkbox = document.createElement('input');
                 checkbox.type = "checkbox";
                 checkbox.value = tense.id;
-                checkbox.className = "w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500 border-gray-300";
-                if(index === 0 || index === 1) checkbox.checked = true;
-                
+                checkbox.className = "sunflower-checkbox";
+                if (index === 0 || index === 1) checkbox.checked = true;
+
                 const span = document.createElement('span');
+                span.className = "font-medium text-canvas";
                 span.innerText = tense.name;
-                
-                label.appendChild(checkbox);
-                label.appendChild(span);
+
+                const romanTag = document.createElement('span');
+                romanTag.className = "font-serif italic text-xs text-sunflower/75";
+                romanTag.innerText = tense.roman;
+
+                leftWrap.appendChild(checkbox);
+                leftWrap.appendChild(span);
+                label.appendChild(leftWrap);
+                label.appendChild(romanTag);
                 container.appendChild(label);
             });
         }
@@ -868,17 +1700,42 @@
             return Array.from(checkboxes).map(cb => cb.value);
         }
 
+        function updateStatsUI() {
+            document.getElementById('stat-correct').innerText = correctCount;
+            document.getElementById('stat-streak').innerText = wrongStreak;
+        }
+
+        // Đại từ + élision (je → j' trước nguyên âm / h câm, kể cả chữ có dấu như é)
+        function getPrefix(pronounIndex, answer, forTable) {
+            switch (pronounIndex) {
+                case 0: return /^[aeiouhàâäéèêëîïôöùûü]/i.test(answer) ? "j'" : "je";
+                case 1: return "tu";
+                case 2: return forTable ? "il/elle/on" : "il/elle";
+                case 3: return "nous";
+                case 4: return "vous";
+                default: return "ils/elles";
+            }
+        }
+
         function startPracticeSession() {
             const selectedTenses = getSelectedTenses();
             if (selectedTenses.length === 0) {
                 const emptyState = document.getElementById('practice-empty-state');
-                emptyState.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-6xl mb-4 text-rose-500"></i><p class="text-lg text-rose-600 font-bold">Vui lòng chọn ít nhất một thì để luyện tập!</p>`;
-                emptyState.classList.add('animate-pulse');
-                setTimeout(() => emptyState.classList.remove('animate-pulse'), 1000);
+                emptyState.innerHTML = `
+                    <div class="w-16 h-16 rounded-full bg-rose-500/15 border border-rose-400/40 flex items-center justify-center mb-5 text-crimson relative z-[1]">
+                        <i class="fa-solid fa-exclamation text-2xl"></i>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-crimson mb-1 relative z-[1]">Chưa chọn thì luyện tập</h4>
+                    <p class="text-sm text-slate-300 relative z-[1]">Vui lòng tích chọn ít nhất một thì ở cột bên trái trước khi bắt đầu.</p>
+                `;
+                emptyState.classList.add('shake-box');
+                setTimeout(() => emptyState.classList.remove('shake-box'), 400);
                 return;
             }
-            
+
             wrongStreak = 0;
+            correctCount = 0;
+            updateStatsUI();
             document.getElementById('practice-empty-state').style.display = 'none';
             document.getElementById('practice-card').classList.remove('hidden');
             document.getElementById('practice-card').classList.add('flex');
@@ -887,56 +1744,39 @@
 
         function nextQuestion() {
             const selectedTenses = getSelectedTenses();
-            
+
             const rTenseId = selectedTenses[Math.floor(Math.random() * selectedTenses.length)];
             const rVerb = VERB_LIST[Math.floor(Math.random() * VERB_LIST.length)];
             const rPronounIndex = Math.floor(Math.random() * PRONOUNS.length);
-            
+
             const rTenseObj = TENSES.find(t => t.id === rTenseId);
             const rawAnswer = verbsData[rVerb][rTenseId][rPronounIndex];
-
-            // Élisition logic
-            let displayPronoun = PRONOUNS[rPronounIndex];
-            let prefix = displayPronoun.split('/')[0].trim(); 
-            
-            if (rPronounIndex === 0) {
-                if (/^[aeiouh]/i.test(rawAnswer)) {
-                    prefix = "j'";
-                }
-            } else if (rPronounIndex === 2) {
-                prefix = "il/elle";
-            } else if (rPronounIndex === 5) {
-                prefix = "ils/elles";
-            }
 
             currentQuestion = {
                 verb: rVerb,
                 tenseId: rTenseId,
                 tenseName: rTenseObj.name,
-                pronoun: displayPronoun,
-                prefix: prefix,
+                pronoun: PRONOUNS[rPronounIndex],
+                prefix: getPrefix(rPronounIndex, rawAnswer, false),
                 answer: rawAnswer
             };
 
-            // Update UI
             document.getElementById('pr-tense').innerText = currentQuestion.tenseName;
             document.getElementById('pr-verb').innerText = currentQuestion.verb;
             document.getElementById('pr-subject').innerText = currentQuestion.pronoun;
             document.getElementById('pr-prefix').innerText = currentQuestion.prefix;
-            
+
             const input = document.getElementById('pr-input');
             input.value = '';
             input.disabled = false;
             input.focus();
-            
+
             document.getElementById('pr-submit-container').classList.remove('hidden');
             document.getElementById('pr-actions-post').classList.add('hidden');
             document.getElementById('pr-full-conjugation').classList.add('hidden');
             document.getElementById('pr-show-all').classList.remove('hidden');
-            
-            const feedback = document.getElementById('pr-feedback');
-            feedback.classList.add('hidden');
-            feedback.className = "mt-6 hidden p-5 rounded-xl font-medium text-center text-lg shadow-inner";
+
+            document.getElementById('pr-feedback').className = "feedback hidden relative z-[1]";
         }
 
         function getRoastMessage(isHarsh) {
@@ -955,56 +1795,80 @@
             return pool[index];
         }
 
+        // Cánh hoa vàng bung ra khi trả lời đúng
+        function petalBurst(container) {
+            const colors = ['#F6AE2D', '#FFD66B', '#FFE082', '#F59E0B', '#FDBA74'];
+            const n = 16;
+            for (let i = 0; i < n; i++) {
+                const p = document.createElement('span');
+                p.className = 'petal';
+                const ang = (Math.PI * 2 * i) / n + Math.random() * .4;
+                const dist = 70 + Math.random() * 80;
+                p.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(0) + 'px');
+                p.style.setProperty('--dy', (Math.sin(ang) * dist - 24).toFixed(0) + 'px');
+                p.style.setProperty('--rot', Math.floor(Math.random() * 360) + 'deg');
+                p.style.background = colors[i % colors.length];
+                container.appendChild(p);
+                setTimeout(() => p.remove(), 1000);
+            }
+        }
+
         function submitAnswer() {
             const inputEl = document.getElementById('pr-input');
             const userVal = inputEl.value.trim().toLowerCase();
-            
+
             if (userVal === "") return;
 
             const correctVal = currentQuestion.answer.toLowerCase();
             const feedback = document.getElementById('pr-feedback');
-            feedback.classList.remove('hidden', 'shake-box', 'hard-shake-box');
 
             const cleanUser = userVal.replace(/\s+/g, ' ');
 
             if (cleanUser === correctVal) {
                 const brokeBadStreak = wrongStreak >= 2;
                 wrongStreak = 0;
+                correctCount++;
+                updateStatsUI();
+                if (window.VanGogh) window.VanGogh.kick('ok');
 
-                feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'border', 'border-emerald-200');
-                const praise = brokeBadStreak 
-                    ? `<strong>Cuối cùng cũng đúng được 1 câu rồi đó! 🎉</strong>` 
-                    : `<strong>Tuyệt vời!</strong> Đáp án hoàn toàn chính xác.`;
-                feedback.innerHTML = `<i class="fa-solid fa-circle-check mb-2 text-3xl"></i><br>${praise}`;
+                feedback.className = "feedback fb-ok relative z-[1]";
+                const praise = brokeBadStreak
+                    ? `<strong>Cuối cùng cũng đúng được 1 câu rồi đó! 🎉</strong>`
+                    : `<strong>Parfait !</strong> Đáp án hoàn toàn chính xác.`;
+                feedback.innerHTML = `<div class="text-amber-300 text-xl mb-1"><i class="fa-solid fa-sun"></i></div><div class="text-sm">${praise}</div>`;
+                petalBurst(feedback);
             } else {
                 wrongStreak++;
+                updateStatsUI();
                 const isHarsh = wrongStreak >= 2;
                 const roastText = getRoastMessage(isHarsh);
+                if (window.VanGogh) window.VanGogh.kick('bad', wrongStreak);
 
                 if (isHarsh) {
-                    feedback.classList.add('bg-rose-200', 'text-rose-950', 'border-2', 'border-rose-400', 'hard-shake-box');
+                    feedback.className = "feedback fb-harsh hard-shake-box relative z-[1]";
                     feedback.innerHTML = `
-                        <div class="inline-block bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-                            🔥 Sai liên tiếp ${wrongStreak} câu rồi đó!
-                        </div><br>
-                        <i class="fa-solid fa-skull-crossbones mb-2 text-3xl text-rose-700"></i><br>
-                        <strong class="text-xl">${roastText}</strong><br>
-                        <span class="text-base mt-2 inline-block">Đáp án đúng là: <span class="font-bold font-mono bg-white px-3 py-1 rounded-md border border-rose-400 mx-1 shadow-sm text-xl text-rose-900">${currentQuestion.answer}</span></span>
+                        <div class="inline-block bg-rose-600 text-white text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">
+                            🔥 Sai liên tiếp ${wrongStreak} câu
+                        </div>
+                        <div class="font-semibold text-base sm:text-lg leading-snug mb-2 text-rose-200">${roastText}</div>
+                        <div class="text-xs text-rose-300 pt-2 border-t border-rose-500/30">
+                            Đáp án đúng: <span class="font-mono font-semibold bg-night text-sunflower px-2.5 py-1 rounded border border-sunflower/40 ml-1 text-sm">${currentQuestion.answer}</span>
+                        </div>
                     `;
                 } else {
-                    feedback.classList.add('bg-rose-100', 'text-rose-800', 'border', 'border-rose-200', 'shake-box');
+                    feedback.className = "feedback fb-bad shake-box relative z-[1]";
                     feedback.innerHTML = `
-                        <i class="fa-solid fa-face-grin-tears mb-2 text-3xl text-rose-600"></i><br>
-                        <strong>${roastText}</strong><br>
-                        <span class="text-base mt-1 inline-block">Đáp án đúng là: <span class="font-bold font-mono bg-white px-3 py-1 rounded-md border border-rose-300 mx-1 shadow-sm text-xl">${currentQuestion.answer}</span></span>
+                        <div class="font-semibold text-base mb-2 text-crimson">${roastText}</div>
+                        <div class="text-xs text-slate-300">
+                            Đáp án đúng: <span class="font-mono font-semibold bg-night text-starlight px-2.5 py-1 rounded border border-sunflower/30 ml-1 text-sm">${currentQuestion.answer}</span>
+                        </div>
                     `;
                 }
             }
 
             inputEl.disabled = true;
             document.getElementById('pr-submit-container').classList.add('hidden');
-            const actionsPost = document.getElementById('pr-actions-post');
-            actionsPost.classList.remove('hidden');
+            document.getElementById('pr-actions-post').classList.remove('hidden');
             document.getElementById('pr-next').focus();
         }
 
@@ -1012,43 +1876,44 @@
             const verb = currentQuestion.verb;
             const tenseId = currentQuestion.tenseId;
             const answers = verbsData[verb][tenseId];
-            
-            let html = `<h4 class="font-bold text-indigo-900 mb-4 border-b border-indigo-100 pb-2 flex items-center"><i class="fa-solid fa-book-open mr-2 text-indigo-500"></i> Cách chia toàn bộ: <span class="uppercase ml-1 text-indigo-600">${verb}</span> <span class="text-slate-500 font-normal ml-2 text-sm">(${currentQuestion.tenseName})</span></h4>`;
-            html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-lg">`;
-            
+
+            let html = `
+                <div class="flex items-baseline justify-between mb-4 pb-2.5 border-b border-sunflower/20">
+                    <h4 class="font-serif font-bold text-lg text-canvas">${verb}</h4>
+                    <span class="text-xs font-mono text-sunflower uppercase">${currentQuestion.tenseName}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+            `;
+
             PRONOUNS.forEach((pronoun, index) => {
-                let prefix = pronoun.split('/')[0].trim();
                 const ans = answers[index];
-                if (index === 0 && /^[aeiouh]/i.test(ans)) {
-                    prefix = "j'";
-                } else if (index === 2) {
-                    prefix = "il/elle/on";
-                } else if (index === 5) {
-                    prefix = "ils/elles";
-                }
-                html += `<div class="flex justify-between border-b border-slate-100 py-2 border-dashed"><span class="text-slate-500 font-medium">${prefix}</span> <strong class="text-slate-800 text-right font-mono">${ans}</strong></div>`;
+                const prefix = getPrefix(index, ans, true);
+                html += `
+                    <div class="flex justify-between items-baseline border-b border-dashed border-sunflower/15 py-1.5">
+                        <span class="font-serif italic text-slate-400">${prefix}</span>
+                        <strong class="font-mono font-medium text-starlight">${ans}</strong>
+                    </div>
+                `;
             });
-            
+
             html += `</div>`;
-            
+
             const container = document.getElementById('pr-full-conjugation');
             container.innerHTML = html;
             container.classList.remove('hidden');
-            container.classList.add('animate-[fadeIn_0.3s_ease]');
-            
+
             document.getElementById('pr-show-all').classList.add('hidden');
             document.getElementById('pr-next').focus();
         }
 
-        // Enter key logic fixes: submit when writing, next when done.
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Enter') {
                 if (document.getElementById('luyen-tap').classList.contains('active')) {
                     e.preventDefault();
-                    
+
                     const inputEl = document.getElementById('pr-input');
                     const actionsPost = document.getElementById('pr-actions-post');
-                    
+
                     if (!inputEl.disabled) {
                         submitAnswer();
                     } else if (!actionsPost.classList.contains('hidden')) {
@@ -1057,7 +1922,6 @@
                 }
             }
         });
-
     </script>
 </body>
 </html>
