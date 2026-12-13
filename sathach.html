@@ -268,11 +268,14 @@
 
       <!-- 3. Active Stage Progress Banner (15m Start or 100m Speed Test) -->
       <section id="activeCommandBanner" class="hidden bg-[#111927] border-2 border-amber-400/80 rounded-2xl p-2 shrink-0">
-        <!-- 15m Start Progress -->
+        <!-- 15m Start Progress & 30s Departure Countdown -->
         <div id="banner15m" class="hidden flex-col gap-1">
-          <div class="flex items-center justify-between text-[11px] font-extrabold">
-            <span class="text-emerald-300">🚀 Xuất phát 15m đầu — Tăng đủ 3 số</span>
-            <span id="banner15mText" class="font-mono text-amber-300">0.0 / 15m</span>
+          <div class="flex items-center justify-between text-[11px] font-extrabold gap-1">
+            <span class="text-emerald-300 truncate">🚀 Xuất phát 15m đầu — Tăng đủ 3 số</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="bannerDepartTimer" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-300">⏳ Khởi hành: 30s</span>
+              <span id="banner15mText" class="font-mono text-amber-300">0.0 / 15m</span>
+            </div>
           </div>
           <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
             <div id="banner15mBar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
@@ -519,6 +522,8 @@
     // =========================================================================
     // 1. STATE & CONTEXTUAL PENALTY PRESETS
     // =========================================================================
+    const START_DEPART_TIMEOUT_S = 30;
+    const START_DEPART_DIST_M = 1.5;
     const START_GEAR_DIST_M = 15;
     const SPEED_WINDOW_M = 100;
     const SPEED_DELTA_KMH = 5;
@@ -554,9 +559,11 @@
       diagUntil: 0,
       beepOnFix: false,
 
-      // Stage 1: 15m Start Gear Check
+      // Stage 1: 30s Departure Limit & 15m Start Gear Check
       start15m: {
         active: false,
+        departed: false,
+        departElapsedSec: 0,
         prompted: false,
         resolved: false
       },
@@ -1442,7 +1449,13 @@
       state.elapsedSec = 0;
       state.distanceMeters = 0;
       state.examBase = GpsEngine.distance(performance.now());
-      state.start15m = { active: true, prompted: false, resolved: false };
+      state.start15m = {
+        active: true,
+        departed: false,
+        departElapsedSec: 0,
+        prompted: false,
+        resolved: false
+      };
 
       if (state.gpsLocked) {
         document.getElementById('gpsBanner').classList.add('hidden');
@@ -1457,7 +1470,7 @@
       updateTelemetryDisplay();
 
       speakVoice('Bắt đầu xuất phát', 'START', 'BEEP');
-      recordLog('Xuất phát — Bắt đầu đo 15m đầu đủ 3 số', 0, 'cmd');
+      recordLog('Xuất phát — Khởi hành trong 30 giây & đo 15m đầu đủ 3 số', 0, 'cmd');
     }
 
     function resolve15mCheck(isPassed) {
@@ -1593,6 +1606,12 @@
 
       state.distanceMeters += deltaMeters;
 
+      // Confirm vehicle has departed once it moves >= 1.5m within 30s
+      if (state.start15m.active && !state.start15m.departed && state.distanceMeters >= START_DEPART_DIST_M) {
+        state.start15m.departed = true;
+        recordLog(`Xe đã khởi hành sau ${state.start15m.departElapsedSec.toFixed(1)}s`, 0, 'pass');
+      }
+
       // Check 15m start gear milestone
       if (state.start15m.active && !state.start15m.prompted && state.distanceMeters >= START_GEAR_DIST_M) {
         state.start15m.prompted = true;
@@ -1604,6 +1623,16 @@
       // Subtract from 100m speed challenge window
       if (state.speedCmd.active) {
         state.speedCmd.windowRemaining = Math.max(0, state.speedCmd.windowRemaining - deltaMeters);
+      }
+    }
+
+    function evaluateStartDeparture(dtSec) {
+      if (!state.isRunning || !state.start15m.active || state.start15m.departed) return;
+
+      state.start15m.departElapsedSec += dtSec;
+      if (state.start15m.departElapsedSec >= START_DEPART_TIMEOUT_S) {
+        state.start15m.active = false;
+        triggerDisqualify('Quá 30 giây không khởi hành được sau lệnh xuất phát');
       }
     }
 
@@ -1774,13 +1803,13 @@
       state.errorCount = 0;
       state.disqualified = false;
       state.disqualifyReason = '';
-      state.elapsedSec = 0;
-      state.distanceMeters = 0;
-      state.examBase = GpsEngine.distance(performance.now());
-      state.diagBase = state.examBase;
-      state.penaltyHistory = [];
-      state.logs = [];
-      state.start15m = { active: false, prompted: false, resolved: false };
+      state.start15m = {
+        active: false,
+        departed: false,
+        departElapsedSec: 0,
+        prompted: false,
+        resolved: false
+      };
       state.speedCmd = {
         active: false,
         type: null,
@@ -1856,6 +1885,21 @@
         b15.classList.add('flex');
         b100.classList.add('hidden');
         b100.classList.remove('flex');
+
+        if (state.start15m.departed) {
+          setText('bannerDepartTimer', '✓ Đã khởi hành');
+          setCls('bannerDepartTimer', 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/60 text-emerald-300');
+        } else {
+          const remSec = Math.max(0, Math.ceil(START_DEPART_TIMEOUT_S - state.start15m.departElapsedSec));
+          setText('bannerDepartTimer', `⏳ Khởi hành: ${remSec}s`);
+          if (remSec <= 5) {
+            setCls('bannerDepartTimer', 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-rose-500/30 border border-rose-400 text-rose-200 animate-pulse');
+          } else if (remSec <= 10) {
+            setCls('bannerDepartTimer', 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/30 border border-amber-400 text-amber-200');
+          } else {
+            setCls('bannerDepartTimer', 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 border border-sky-400/60 text-sky-200');
+          }
+        }
 
         const d = Math.min(START_GEAR_DIST_M, state.distanceMeters);
         setText('banner15mText', `${d.toFixed(1)} / 15m`);
@@ -2056,6 +2100,12 @@
           } else {
             const delta = (GpsEngine.distance(now) - state.examBase) - state.distanceMeters;
             if (delta > 0) advanceDistance(delta);
+          }
+
+          evaluateStartDeparture(dtSec);
+          if (!state.isRunning) {
+            updateTelemetryDisplay();
+            return;
           }
 
           if (state.simMode || state.gpsFresh) evaluateSpeedChallenge(now);
