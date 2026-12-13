@@ -75,12 +75,12 @@
     /* Clean Wrapping Penalty Button */
     .penalty-btn {
       width: 100%;
-      min-height: 50px;
+      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       text-align: left;
     }
     .penalty-label {
@@ -221,15 +221,15 @@
     <!-- =================================================================== -->
     <!-- BOTTOM 75%: EXAMINER REMOTE & CLEAN CONTEXTUAL PENALTY PANEL        -->
     <!-- =================================================================== -->
-    <main class="flex-1 flex flex-col overflow-hidden px-2.5 py-2 gap-2">
+    <main class="flex-1 flex flex-col overflow-hidden px-2.5 pt-2 pb-1.5 gap-2">
 
-      <!-- 1. Dismissible GPS Permission / Diagnostic Banner -->
+      <!-- 1. Dismissible GPS Permission / Diagnostic Banner (No line truncation) -->
       <section id="gpsBanner" class="bg-amber-950/75 border border-amber-500/80 rounded-2xl p-2 shrink-0 flex items-center justify-between gap-2">
         <div class="min-w-0 flex-1">
-          <div id="gpsBannerTitle" class="text-[11px] font-extrabold text-amber-300 leading-tight truncate">
+          <div id="gpsBannerTitle" class="text-[11px] font-extrabold text-amber-300 leading-tight">
             📡 Cần quyền GPS để đo quãng đường thực
           </div>
-          <div id="gpsBannerDesc" class="text-[10px] text-amber-100/85 leading-snug mt-0.5 break-words">
+          <div id="gpsBannerDesc" class="text-[10px] text-amber-100/90 leading-snug mt-0.5 break-words">
             Bấm "Cấp quyền GPS" rồi nhấn "1. XUẤT PHÁT" để máy tính mét khi đi bộ hoặc lái xe.
           </div>
         </div>
@@ -295,33 +295,13 @@
             <div id="banner100mBar" class="h-full bg-sky-400 transition-all duration-150" style="width: 100%"></div>
           </div>
         </div>
-
-        <!-- Finish Stage: Waiting for Full Vehicle Stop -->
-        <div id="bannerFinish" class="hidden flex-col gap-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold text-rose-300 truncate">
-              🏁 BÀI KẾT THÚC — Đang chờ xe dừng hẳn
-            </span>
-            <span id="bannerFinishSpeed" class="font-mono text-[11px] font-extrabold text-amber-300 shrink-0">
-              0 km/h
-            </span>
-          </div>
-          <div class="flex items-center justify-between gap-2 bg-black/40 px-2 py-1 rounded-lg border border-slate-800">
-            <span class="text-[10px] text-slate-300 leading-tight">
-              Bật xi-nhan phải, dừng xe hẳn (0 km/h) để kiểm tra phanh tay & số 0
-            </span>
-            <button onclick="promptFinishStopCheck()" class="tactile-btn px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 border border-rose-400 text-[10px] font-extrabold text-white shrink-0 whitespace-nowrap">
-              Xe đã dừng
-            </button>
-          </div>
-        </div>
       </section>
 
       <!-- 4. All 4 Primary Remote Command Buttons (2x2 Grid - Always Visible) -->
       <section class="shrink-0">
         <div class="grid grid-cols-2 gap-2">
           <!-- 1. XUẤT PHÁT -->
-          <button onclick="cmdStartExam()" class="tactile-btn rounded-2xl bg-gradient-to-b from-emerald-800/95 to-emerald-950 border border-emerald-500/75 p-2.5 flex flex-col justify-between text-left min-h-[60px]">
+          <button onclick="cmdStartExam()" class="tactile-btn rounded-2xl bg-gradient-to-b from-emerald-800/95 to-emerald-950 border border-emerald-500/75 p-2 flex flex-col justify-between text-left min-h-[56px]">
             <div class="flex items-center justify-between w-full">
               <span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200">BÀI 1</span>
               <span id="ledCmdStart" class="w-3 h-1 rounded-full bg-emerald-950"></span>
@@ -333,7 +313,7 @@
           </button>
 
           <!-- 2. TĂNG SỐ +5 -->
-          <button onclick="cmdStartSpeed('ACCEL')" class="tactile-btn rounded-2xl bg-gradient-to-b from-sky-800/95 to-sky-950 border border-sky-500/75 p-2.5 flex flex-col justify-between text-left min-h-[60px]">
+          <button onclick="cmdStartSpeed('ACCEL')" class="tactile-btn rounded-2xl bg-gradient-to-b from-sky-800/95 to-sky-950 border border-sky-500/75 p-2 flex flex-col justify-between text-left min-h-[56px]">
             <div class="flex items-center justify-between w-full">
               <span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-200">BÀI 2 • 100M</span>
               <span id="ledCmdAccel" class="w-3 h-1 rounded-full bg-sky-950"></span>
@@ -345,7 +325,7 @@
           </button>
 
           <!-- 3. GIẢM SỐ -5 -->
-          <button onclick="cmdStartSpeed('DECEL')" class="tactile-btn rounded-2xl bg-gradient-to-b from-amber-800/95 to-amber-950 border border-amber-500/75 p-2.5 flex flex-col justify-between text-left min-h-[60px]">
+          <button onclick="cmdStartSpeed('DECEL')" class="tactile-btn rounded-2xl bg-gradient-to-b from-amber-800/95 to-amber-950 border border-amber-500/75 p-2 flex flex-col justify-between text-left min-h-[56px]">
             <div class="flex items-center justify-between w-full">
               <span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200">BÀI 3 • 100M</span>
               <span id="ledCmdDecel" class="w-3 h-1 rounded-full bg-amber-950"></span>
@@ -357,21 +337,21 @@
           </button>
 
           <!-- 4. KẾT THÚC -->
-          <button onclick="cmdFinishExam()" class="tactile-btn rounded-2xl bg-gradient-to-b from-rose-800/95 to-slate-900 border border-rose-500/75 p-2.5 flex flex-col justify-between text-left min-h-[60px]">
+          <button onclick="cmdFinishExam()" class="tactile-btn rounded-2xl bg-gradient-to-b from-rose-800/95 to-slate-900 border border-rose-500/75 p-2 flex flex-col justify-between text-left min-h-[56px]">
             <div class="flex items-center justify-between w-full">
               <span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200">BÀI 4</span>
               <span id="ledCmdFinish" class="w-3 h-1 rounded-full bg-rose-950"></span>
             </div>
             <div class="mt-1">
               <div class="text-[13px] sm:text-sm font-extrabold text-white leading-tight">4. KẾT THÚC</div>
-              <div class="text-[10px] text-rose-200/85 font-medium truncate">Chốt điểm & Xem nhật ký</div>
+              <div class="text-[10px] text-rose-200/85 font-medium truncate">Dừng xe, phanh tay & về 0</div>
             </div>
           </button>
         </div>
       </section>
 
       <!-- 5. Single Clean Full-Width "CHẤM LỖI TRỰC TIẾP" Panel -->
-      <section class="flex-1 flex flex-col min-h-0 bg-[#101622] border border-slate-800 rounded-2xl p-2.5 gap-2">
+      <section class="flex-1 flex flex-col min-h-0 bg-[#101622] border border-slate-800 rounded-2xl p-2 gap-1.5">
         <!-- Header Row -->
         <div class="flex items-center justify-between gap-2 shrink-0">
           <span class="text-xs font-extrabold uppercase tracking-wider text-slate-200">
@@ -389,10 +369,10 @@
 
         <!-- Two Full-Width Equal Context Tabs -->
         <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
-          <button id="tabContextErrors" onclick="setPenaltyTab('CONTEXT')" class="py-1.5 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition">
+          <button id="tabContextErrors" onclick="setPenaltyTab('CONTEXT')" class="py-1 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition">
             Lỗi bài hiện tại
           </button>
-          <button id="tabGeneralErrors" onclick="setPenaltyTab('GENERAL')" class="py-1.5 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition">
+          <button id="tabGeneralErrors" onclick="setPenaltyTab('GENERAL')" class="py-1 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition">
             Lỗi chung trên đường
           </button>
         </div>
@@ -403,11 +383,23 @@
         </div>
 
         <!-- Single Scrollable 2-Column Grid of Wrapping Penalty Buttons -->
-        <div id="penaltyGrid" class="grid grid-cols-2 gap-2 overflow-y-auto pr-0.5 flex-1 content-start" style="-webkit-overflow-scrolling: touch;">
+        <div id="penaltyGrid" class="grid grid-cols-2 gap-1.5 overflow-y-auto pr-0.5 flex-1 content-start" style="-webkit-overflow-scrolling: touch;">
           <!-- Rendered cleanly by JS -->
         </div>
       </section>
     </main>
+
+    <!-- =================================================================== -->
+    <!-- DEDICATED BOTTOM FINISH CONFIRMATION BAR (NO POPUP)                 -->
+    <!-- =================================================================== -->
+    <footer id="finishBottomBar" class="hidden shrink-0 px-2.5 pb-2.5 pt-1.5 bg-[#0a101b] border-t border-slate-800 z-30">
+      <div class="text-[10px] font-bold text-slate-300 text-center mb-1.5 leading-tight">
+        Kiểm tra: Xi-nhan phải • Dừng xe hẳn • Kéo phanh tay • Về số 0 (mo)
+      </div>
+      <button id="btnConfirmFinishBottom" onclick="confirmCompleteFinish()" class="tactile-btn w-full py-3.5 px-3 rounded-2xl bg-amber-950/90 border-2 border-amber-500/80 text-amber-200 font-extrabold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 transition-all">
+        <span id="finishBottomBtnLabel">⏳ Chờ xe dừng hẳn (0 km/h) — Bấm sau khi dừng</span>
+      </button>
+    </footer>
   </div>
 
   <!-- ===================================================================== -->
@@ -433,34 +425,6 @@
         </button>
         <button onclick="resolve15mCheck(false)" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-rose-900/90 hover:bg-rose-800 border border-rose-500 text-rose-100 font-extrabold text-sm">
           ✕ Chưa đủ 3 số (-5đ)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- CENTERED FINISH STOP HANDBRAKE & NEUTRAL GEAR CONFIRMATION MODAL      -->
-  <!-- ===================================================================== -->
-  <div id="modalFinishCheck" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-[#111827] border-2 border-rose-400 rounded-3xl max-w-sm w-full p-5 shadow-2xl text-center">
-      <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400 text-2xl flex items-center justify-center mx-auto mb-3">
-        🅿️
-      </div>
-      <div class="text-xs font-mono font-extrabold uppercase tracking-wider text-rose-300">
-        ĐÃ DỪNG XE KẾT THÚC
-      </div>
-      <h3 class="text-lg font-extrabold text-white mt-1">
-        Thí sinh đã kéo phanh tay và về số 0 (mo) chưa?
-      </h3>
-      <p class="text-xs text-slate-400 mt-1.5 mb-4 leading-relaxed">
-        Xác nhận thí sinh đã bật xi-nhan phải tấp lề, kéo hết phanh tay và đưa cần số về vị trí 0 (mo / P) trước khi chốt điểm.
-      </p>
-      <div class="flex flex-col gap-2.5">
-        <button onclick="resolveFinishCheck(true)" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white font-extrabold text-sm">
-          ✓ Đã thực hiện đầy đủ
-        </button>
-        <button onclick="resolveFinishCheck(false)" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-rose-900/90 hover:bg-rose-800 border border-rose-500 text-rose-100 font-extrabold text-sm">
-          ✕ Chưa kéo phanh tay / Chưa về số (-5đ)
         </button>
       </div>
     </div>
@@ -531,7 +495,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT ENGINE: GPS SMOOTHING + 15M GEAR + 100M SPEED + AUDIO      -->
+  <!-- JAVASCRIPT ENGINE: GPS KALMAN/DOPPLER + 15M GEAR + 100M SPEED + AUDIO -->
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
@@ -545,7 +509,6 @@
       ACCEL: '',        // "Tăng số, tăng tốc độ"
       DECEL: '',        // "Giảm số, giảm tốc độ"
       FINISH_CMD: '',   // "Kết thúc bài thi. Vui lòng bật xi-nhan phải và cho xe dừng hẳn"
-      CHECK_STOP: '',   // "Xe đã dừng hẳn. Thí sinh đã kéo phanh tay và về số 0 chưa?"
       PENALTY_5: '',    // Giọng báo trừ 5 điểm
       PENALTY_10: '',   // Giọng báo trừ 10 điểm
       DISQUALIFY: '',   // Giọng báo truất quyền thi
@@ -559,10 +522,11 @@
     const START_GEAR_DIST_M = 15;
     const SPEED_WINDOW_M = 100;
     const SPEED_DELTA_KMH = 5;
+    const SPEED_CONFIRM_FIXES = 2;
 
     const state = {
       isRunning: false,
-      phase: 'IDLE', // 'IDLE' | 'RUNNING' | 'FINISHED'
+      phase: 'IDLE', // 'IDLE' | 'RUNNING' | 'FINISHING' | 'FINISHED'
       score: 100,
       deducted: 0,
       errorCount: 0,
@@ -570,19 +534,25 @@
       disqualifyReason: '',
       elapsedSec: 0,
       distanceMeters: 0,
+      examBase: 0,
+      diagBase: 0,
 
-      // Real-world GPS tracking & smoothing state
+      // Real-world GPS state (lõi tính toán nằm trong GpsEngine)
       simMode: false,
       currentSpeedKmh: 0,
+      confirmLowKmh: 0,
+      confirmHighKmh: 0,
       gpsPermission: 'prompt', // 'granted' | 'prompt' | 'denied' | 'unsupported'
       gpsLocked: false,
+      gpsFresh: false,
       gpsAccuracy: null,
       gpsBannerDismissed: false,
-      smoothedLat: null,
-      smoothedLon: null,
-      lastGpsTimeMs: null,
-      diagnosticMeters: 0, // Tracks meters even before pressing Start for GPS check
       watchId: null,
+      watchStartedAt: 0,
+      lastHealthMs: 0,
+      lostShown: false,
+      diagUntil: 0,
+      beepOnFix: false,
 
       // Stage 1: 15m Start Gear Check
       start15m: {
@@ -601,12 +571,6 @@
         steadyStartMs: null,
         recalibrated: false
       },
-
-      // Stage 4: Finish & Full Stop Handbrake/Neutral Check
-      finishPending: false,
-      finishStopPrompted: false,
-      finishCmdAtMs: 0,
-      finishStopSinceMs: null,
 
       // Penalty Panel State
       penaltyContext: 'GENERAL', // 'START' | 'SPEED' | 'FINISH' | 'GENERAL'
@@ -653,8 +617,8 @@
           { points: 5, reason: 'Chưa về số 0 (mo)', kind: 'minus5' },
           { points: 5, reason: 'Chết máy khi dừng xe', kind: 'minus5' },
           { points: 5, reason: 'Mở cửa xe thiếu quan sát', kind: 'minus5' },
-          { points: 10, reason: 'Vi phạm quy tắc giao thông', kind: 'minus10' },
-          { points: 100, reason: 'Mất an toàn khi dừng đỗ', kind: 'dq' }
+          { points: 10, reason: 'Không chấp hành hiệu lệnh', kind: 'minus10' },
+          { points: 100, reason: 'Gây mất an toàn khi dừng', kind: 'dq' }
         ]
       },
       GENERAL: {
@@ -676,6 +640,32 @@
     let activeCustomAudio = null;
     let lastTickMs = performance.now();
 
+    // ---- Tiện ích cập nhật DOM: chỉ ghi khi giá trị thật sự thay đổi ----
+    const elCache = {};
+    function $(id) {
+      return elCache[id] || (elCache[id] = document.getElementById(id));
+    }
+    function setText(id, text) {
+      const el = $(id);
+      if (!el) return;
+      const t = String(text);
+      if (el.textContent !== t) el.textContent = t;
+    }
+    function setCls(id, cls) {
+      const el = $(id);
+      if (!el) return;
+      if (el.className !== cls) el.className = cls;
+    }
+    function setWidth(id, pct) {
+      const el = $(id);
+      if (!el) return;
+      const w = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
+      if (el._w !== w) {
+        el._w = w;
+        el.style.width = w;
+      }
+    }
+
     // =========================================================================
     // 2. AUDIO ENGINE: TWO-TONE "BÍNH BOONG" & VIETNAMESE VOICE
     // =========================================================================
@@ -695,7 +685,26 @@
       }
     }
 
+    // Giữ màn hình sáng: màn hình tắt là trình duyệt giảm/ngắt GPS rất nhanh.
+    let wakeLock = null;
+    async function keepScreenAwake() {
+      try {
+        if (!('wakeLock' in navigator) || wakeLock) return;
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } catch (e) {
+        wakeLock = null;
+      }
+    }
+
     document.addEventListener('pointerdown', unlockAudio, { once: true });
+    document.addEventListener('pointerdown', keepScreenAwake, { once: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        keepScreenAwake();
+        gpsHealthCheck(performance.now(), true);
+      }
+    });
 
     function playBinhBoong() {
       vibrateDevice([40, 50, 80]);
@@ -838,17 +847,230 @@
     }
 
     // =========================================================================
-    // 3. REAL-WORLD GPS TRACKING ENGINE (WALKING 3-6 KM/H & DRIVING 20-80 KM/H)
+    // 3. GPS ENGINE (DOPPLER + 2D KALMAN FILTER + 10Hz INTERPOLATION)
     // =========================================================================
-    function haversineMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371000;
-      const toRad = d => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
+    // <GPS_ENGINE>
+    const GpsEngine = (() => {
+      const CFG = {
+        ACC_MAX: 40,             // m  - bỏ fix có sai số lớn hơn mức này
+        ACC_MAX_NO_DOPPLER: 25,  // m  - máy không có tốc độ Doppler thì cần vị trí tốt hơn
+        V_STOP: 0.40,            // m/s - dưới mức này (Doppler) coi là đứng yên, chống trôi
+        V_STOP_POS: 1.00,        // m/s - ngưỡng đứng yên khi chỉ có vận tốc suy từ vị trí (nhiễu hơn Doppler)
+        A_MAX: 6,                // m/s² - giới hạn gia tốc hợp lý để chặn xung nhiễu tốc độ
+        GAP_RESET_S: 12,         // s  - mất fix lâu hơn: khởi tạo lại bộ lọc, không bù quãng đường
+        GAP_LINE_S: 2.5,         // s  - lỡ fix lâu hơn mức này: bù thêm khoảng cách đường thẳng
+        FRESH_S: 2.5,            // s  - fix "còn mới"
+        LOST_S: 5,               // s  - quá mức này coi như mất tín hiệu (tốc độ về 0)
+        MAX_PREDICT_S: 1.6,      // s  - nội suy tối đa giữa 2 fix
+        A_PREDICT_MAX: 4,        // m/s² - gia tốc tối đa dùng khi nội suy giữa 2 fix
+        Q_ACCEL: 1.5,            // (m/s²)² - nhiễu gia tốc Kalman khi có Doppler (chỉ dùng cho vị trí)
+        Q_ACCEL_POS: 0.1         // (m/s²)² - khi KHÔNG có Doppler: lọc mạnh hơn cho vận tốc suy từ vị trí
+      };
+      const R_EARTH = 6371000;
+      const DEG = Math.PI / 180;
+
+      // Hai bộ lọc Kalman 1D độc lập (trục Đông, trục Bắc), trạng thái [vị trí, vận tốc]
+      const ax = { p: 0, v: 0, p00: 0, p01: 0, p11: 0 };
+      const ay = { p: 0, v: 0, p00: 0, p01: 0, p11: 0 };
+
+      let org = null;          // gốc tọa độ phẳng cục bộ
+      let lastTs = null;       // timestamp (ms) của fix tốt gần nhất
+      let lastPerf = 0;        // performance.now() lúc nhận fix đó
+      let vEst = 0;            // tốc độ ước lượng (m/s)
+      let vPrev = 0;           // tốc độ ước lượng ở fix liền trước (dùng để xác nhận 2 lần liên tiếp)
+      let aEst = 0;            // gia tốc ước lượng giữa 2 fix gần nhất (m/s²)
+      let confirmed = 0;       // quãng đường đã xác nhận bằng fix (m)
+      let display = 0;         // quãng đường hiển thị (đơn điệu tăng, đã nội suy)
+      let hasDoppler = false;
+      let lastAcc = null;
+      let stamps = [];
+
+      function axisInit(a, z, r) {
+        a.p = z; a.v = 0; a.p00 = r; a.p01 = 0; a.p11 = 100;
+      }
+      function axisPredict(a, dt, q) {
+        a.p += a.v * dt;
+        const dt2 = dt * dt;
+        a.p00 += dt * (2 * a.p01 + dt * a.p11) + q * dt2 * dt2 / 4;
+        a.p01 += dt * a.p11 + q * dt2 * dt / 2;
+        a.p11 += q * dt2;
+      }
+      function axisUpdate(a, z, r) {
+        const s = a.p00 + r;
+        const k0 = a.p00 / s;
+        const k1 = a.p01 / s;
+        const y = z - a.p;
+        a.p += k0 * y;
+        a.v += k1 * y;
+        const p00 = (1 - k0) * a.p00;
+        const p01 = (1 - k0) * a.p01;
+        const p11 = a.p11 - k1 * a.p01;
+        a.p00 = p00; a.p01 = p01; a.p11 = p11;
+      }
+
+      function toXY(lat, lon) {
+        return {
+          x: (lon - org.lon) * DEG * R_EARTH * org.cos,
+          y: (lat - org.lat) * DEG * R_EARTH
+        };
+      }
+
+      function pushStamp(perf) {
+        stamps.push(perf);
+        if (stamps.length > 8) stamps.shift();
+      }
+
+      function initialSpeed(hasSpeed, speed) {
+        return (hasSpeed && speed >= CFG.V_STOP) ? speed : 0;
+      }
+
+      // Nhận một fix từ navigator.geolocation. perf = performance.now() lúc nhận.
+      function ingest(pos, perf) {
+        const c = pos.coords;
+        const acc = Number.isFinite(c.accuracy) ? c.accuracy : 999;
+        const ts = pos.timestamp || Date.now();
+        const hasSpeed = Number.isFinite(c.speed) && c.speed >= 0;
+        lastAcc = acc;
+
+        if (acc > CFG.ACC_MAX || (!hasSpeed && acc > CFG.ACC_MAX_NO_DOPPLER)) {
+          return { ok: false, weak: true, acc };
+        }
+
+        if (org === null) {
+          org = { lat: c.latitude, lon: c.longitude, cos: Math.cos(c.latitude * DEG) };
+        }
+        const p = toXY(c.latitude, c.longitude);
+        const r = Math.max(acc, 3) * Math.max(acc, 3);
+
+        if (lastTs === null) {
+          axisInit(ax, p.x, r);
+          axisInit(ay, p.y, r);
+          lastTs = ts;
+          lastPerf = perf;
+          vEst = vPrev = initialSpeed(hasSpeed, c.speed);
+          aEst = 0;
+          hasDoppler = hasSpeed;
+          pushStamp(perf);
+          return { ok: true, first: true, acc, step: 0, dt: 0 };
+        }
+
+        const dt = (ts - lastTs) / 1000;
+        if (dt <= 0) return { ok: false, dup: true, acc }; // fix trùng / sai thứ tự
+
+        if (dt > CFG.GAP_RESET_S) {
+          // Mất tín hiệu quá lâu: khởi tạo lại, không đoán quãng đường đã qua
+          axisInit(ax, p.x, r);
+          axisInit(ay, p.y, r);
+          lastTs = ts;
+          lastPerf = perf;
+          vEst = vPrev = initialSpeed(hasSpeed, c.speed);
+          aEst = 0;
+          hasDoppler = hasSpeed;
+          stamps = [perf];
+          return { ok: true, reset: true, acc, step: 0, dt };
+        }
+
+        const prevX = ax.p;
+        const prevY = ay.p;
+        const q = hasSpeed ? CFG.Q_ACCEL : CFG.Q_ACCEL_POS;
+        axisPredict(ax, dt, q);
+        axisPredict(ay, dt, q);
+        axisUpdate(ax, p.x, r);
+        axisUpdate(ay, p.y, r);
+
+        // --- Tốc độ đo được ---
+        // Có Doppler: dùng thẳng. Không có: suy từ vận tốc Kalman, ngưỡng "đứng yên" tăng theo sai số.
+        const vStop = hasSpeed ? CFG.V_STOP : Math.max(CFG.V_STOP_POS, 0.12 * acc);
+        let vMeas = hasSpeed ? c.speed : Math.hypot(ax.v, ay.v);
+        if (vMeas < vStop) vMeas = 0;
+
+        // Giới hạn gia tốc (chặn xung nhiễu) rồi làm mượt thích ứng theo độ chính xác
+        const prevV = vEst;
+        let vLim = vMeas;
+        if (dt <= 3) {
+          const maxDv = CFG.A_MAX * dt;
+          vLim = prevV + Math.max(-maxDv, Math.min(maxDv, vMeas - prevV));
+        }
+        const alpha = acc <= 10 ? 0.95 : (acc <= 20 ? 0.75 : 0.5);
+        let vNew = prevV + alpha * (vLim - prevV);
+        if (vMeas === 0 && vNew < 0.25) vNew = 0; // dừng hẳn thì không để đuôi EMA rò ra quãng đường
+
+        // --- Quãng đường của khoảng (lastTs -> ts) ---
+        let step = 0.5 * (prevV + vNew) * dt;
+        if (dt > CFG.GAP_LINE_S && (vNew > CFG.V_STOP || prevV > CFG.V_STOP)) {
+          const straight = Math.hypot(ax.p - prevX, ay.p - prevY);
+          const cap = (Math.max(prevV, vNew) + 2) * dt * 1.2;
+          step = Math.max(step, Math.min(straight, cap));
+        }
+
+        confirmed += step;
+        if (confirmed > display) display = confirmed;
+        // Gia tốc chỉ tin được khi có Doppler; dùng để nội suy giữa 2 fix khi đang tăng/giảm tốc
+        const aRaw = hasSpeed && dt <= 3 ? (vNew - prevV) / dt : 0;
+        aEst = Math.max(-CFG.A_PREDICT_MAX, Math.min(CFG.A_PREDICT_MAX, aRaw));
+        vPrev = prevV;
+        vEst = vNew;
+        lastTs = ts;
+        lastPerf = perf;
+        hasDoppler = hasSpeed;
+        pushStamp(perf);
+        return { ok: true, acc, step, dt };
+      }
+
+      function hasFix() { return lastTs !== null; }
+      function ageSec(perf) { return lastTs === null ? Infinity : (perf - lastPerf) / 1000; }
+      function isFresh(perf) { return lastTs !== null && ageSec(perf) <= CFG.FRESH_S; }
+
+      // Tốc độ hiện tại (m/s). Mất tín hiệu thì giảm dần về 0 thay vì giữ giá trị cũ mãi.
+      function speedMs(perf) {
+        if (lastTs === null) return 0;
+        const a = ageSec(perf);
+        if (a <= CFG.FRESH_S) return vEst;
+        if (a >= CFG.LOST_S) return 0;
+        return vEst * (CFG.LOST_S - a) / (CFG.LOST_S - CFG.FRESH_S);
+      }
+
+      // Tốc độ "đã xác nhận qua 2 fix liên tiếp": mode 'min' cho bài tăng tốc (cả 2 lần đều phải
+      // đạt mục tiêu), 'max' cho bài giảm tốc. Một xung nhiễu đơn lẻ không thể qua mặt được.
+      function speedConfirmedMs(perf, mode) {
+        const cur = speedMs(perf);
+        if (lastTs === null) return cur;
+        return mode === 'min' ? Math.min(cur, vPrev) : Math.max(cur, vPrev);
+      }
+
+      // Quãng đường tích lũy (m), đã nội suy giữa 2 fix (có tính gia tốc), không bao giờ giảm.
+      function distance(perf) {
+        if (lastTs !== null) {
+          let tau = Math.min(ageSec(perf), CFG.MAX_PREDICT_S);
+          if (aEst < 0 && vEst > 0) tau = Math.min(tau, vEst / -aEst); // đang phanh: không đi lùi
+          const predicted = confirmed + vEst * tau + 0.5 * aEst * tau * tau;
+          if (predicted > display) display = predicted;
+        }
+        return display;
+      }
+
+      function position() {
+        if (org === null || lastTs === null) return null;
+        return {
+          lat: org.lat + (ay.p / R_EARTH) / DEG,
+          lon: org.lon + (ax.p / (R_EARTH * org.cos)) / DEG
+        };
+      }
+
+      function stats() {
+        let hz = null;
+        if (stamps.length >= 2) {
+          const span = (stamps[stamps.length - 1] - stamps[0]) / 1000;
+          if (span > 0) hz = (stamps.length - 1) / span;
+        }
+        return { acc: lastAcc, hz, doppler: hasDoppler };
+      }
+
+      return { CFG, ingest, hasFix, ageSec, isFresh, speedMs, speedConfirmedMs, distance, position, stats };
+    })();
+    // </GPS_ENGINE>
+
+    const GPS_OPTIONS = { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 };
 
     async function initGpsPermissionCheck() {
       if (!('geolocation' in navigator)) {
@@ -881,6 +1103,24 @@
       updateGpsStatusUI('PROMPT');
     }
 
+    function startGpsWatcher() {
+      if (!('geolocation' in navigator) || state.watchId !== null) return;
+      state.watchId = navigator.geolocation.watchPosition(onGpsFixReceived, onGpsFixError, GPS_OPTIONS);
+      state.watchStartedAt = performance.now();
+    }
+
+    function stopGpsWatcher() {
+      if (state.watchId !== null) {
+        try { navigator.geolocation.clearWatch(state.watchId); } catch (e) {}
+        state.watchId = null;
+      }
+    }
+
+    function restartGpsWatcher() {
+      stopGpsWatcher();
+      startGpsWatcher();
+    }
+
     function requestGpsPermission(userClicked = false) {
       if (userClicked) vibrateDevice([30]);
       if (!('geolocation' in navigator)) {
@@ -890,167 +1130,146 @@
       }
 
       if (state.simMode) setSimMode(false);
-      updateGpsStatusUI('REQUESTING');
+      if (userClicked) state.beepOnFix = !GpsEngine.isFresh(performance.now());
+      if (!state.gpsLocked) updateGpsStatusUI('REQUESTING');
 
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          onGpsFixReceived(pos);
-          startGpsWatcher();
-          if (userClicked) playTone('BEEP');
-        },
-        (err) => {
-          onGpsFixError(err);
-        },
-        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
-      );
+      if (state.watchId !== null && GpsEngine.ageSec(performance.now()) > 6) restartGpsWatcher();
+      else startGpsWatcher();
     }
 
     function checkAndDiagnoseGps() {
       vibrateDevice([30]);
       state.gpsBannerDismissed = false;
+      state.diagUntil = performance.now() + 12000;
       requestGpsPermission(true);
+      $('gpsBanner').classList.remove('hidden');
+      if (state.gpsLocked && GpsEngine.isFresh(performance.now())) renderGpsDiagnostic();
+    }
 
-      const banner = document.getElementById('gpsBanner');
-      const title = document.getElementById('gpsBannerTitle');
-      const desc = document.getElementById('gpsBannerDesc');
-      banner.classList.remove('hidden');
-
-      if (state.gpsLocked && state.smoothedLat !== null) {
-        const latStr = state.smoothedLat.toFixed(5);
-        const lonStr = state.smoothedLon.toFixed(5);
-        const spdStr = Math.round(state.currentSpeedKmh);
-        const diagM = Math.floor(state.diagnosticMeters);
-        title.textContent = `✅ GPS Đã khóa (±${state.gpsAccuracy || '?'}m) • Tốc độ: ${spdStr} km/h`;
-        desc.textContent = state.isRunning
-          ? `Tọa độ: ${latStr}, ${lonStr} | Đang đo quãng đường thi: ${Math.floor(state.distanceMeters)} m.`
-          : `Tọa độ: ${latStr}, ${lonStr} | Thử di chuyển: ${diagM} m. Bấm "1. XUẤT PHÁT" để tính điểm!`;
-      }
+    function renderGpsDiagnostic() {
+      const pos = GpsEngine.position();
+      if (!pos) return;
+      const now = performance.now();
+      const st = GpsEngine.stats();
+      const acc = state.gpsAccuracy === null ? '?' : state.gpsAccuracy;
+      const hz = st.hz ? st.hz.toFixed(1) : '?';
+      $('gpsBanner').classList.remove('hidden');
+      setText('gpsBannerTitle', `✅ GPS ±${acc}m • ${Math.round(state.currentSpeedKmh)} km/h • ${hz} Hz`);
+      const dist = state.isRunning
+        ? `Đã đo: ${Math.floor(state.distanceMeters)} m`
+        : `Đi thử: ${Math.floor(Math.max(0, GpsEngine.distance(now) - state.diagBase))} m`;
+      setText('gpsBannerDesc',
+        `Doppler: ${st.doppler ? 'có' : 'không'} • ${dist} • (${pos.lat.toFixed(5)}, ${pos.lon.toFixed(5)})`);
     }
 
     function dismissGpsBanner() {
       vibrateDevice([20]);
       state.gpsBannerDismissed = true;
+      state.diagUntil = 0;
       document.getElementById('gpsBanner').classList.add('hidden');
     }
 
-    function startGpsWatcher() {
-      if (!('geolocation' in navigator) || state.watchId !== null) return;
-
-      state.watchId = navigator.geolocation.watchPosition(
-        (pos) => onGpsFixReceived(pos),
-        (err) => onGpsFixError(err),
-        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
-      );
+    function refreshSpeed(now) {
+      if (state.simMode) {
+        state.confirmLowKmh = state.currentSpeedKmh;
+        state.confirmHighKmh = state.currentSpeedKmh;
+        return;
+      }
+      state.gpsFresh = GpsEngine.isFresh(now);
+      state.currentSpeedKmh = GpsEngine.speedMs(now) * 3.6;
+      if (SPEED_CONFIRM_FIXES >= 2) {
+        state.confirmLowKmh = GpsEngine.speedConfirmedMs(now, 'min') * 3.6;
+        state.confirmHighKmh = GpsEngine.speedConfirmedMs(now, 'max') * 3.6;
+      } else {
+        state.confirmLowKmh = state.currentSpeedKmh;
+        state.confirmHighKmh = state.currentSpeedKmh;
+      }
     }
 
     function onGpsFixReceived(pos) {
-      const { latitude, longitude, speed, accuracy } = pos.coords;
-      const nowMs = pos.timestamp || Date.now();
-      const acc = typeof accuracy === 'number' ? accuracy : 999;
-
+      const now = performance.now();
       state.gpsPermission = 'granted';
-      state.gpsAccuracy = Math.round(acc);
 
-      // Accept accuracy up to 60m
-      if (acc > 60) {
-        updateGpsStatusUI('WEAK');
+      const res = GpsEngine.ingest(pos, now);
+      state.gpsAccuracy = Math.round(res.acc);
+
+      if (!res.ok) {
+        if (res.weak && !state.simMode) updateGpsStatusUI('WEAK');
         return;
       }
 
       state.gpsLocked = true;
+      state.lostShown = false;
       if (!state.simMode) {
+        refreshSpeed(now);
         updateGpsStatusUI('LOCKED');
-      }
-
-      // Exponential smoothing (alpha = 0.65) to suppress stationary jitter while preserving slow walking steps
-      const alpha = 0.65;
-      if (state.smoothedLat === null || state.smoothedLon === null) {
-        state.smoothedLat = latitude;
-        state.smoothedLon = longitude;
-        state.lastGpsTimeMs = nowMs;
-        if (!state.simMode && typeof speed === 'number' && !isNaN(speed) && speed >= 0) {
-          state.currentSpeedKmh = Math.min(120, speed * 3.6);
+        if (state.beepOnFix) {
+          state.beepOnFix = false;
+          playTone('BEEP');
         }
-        return;
-      }
-
-      const prevLat = state.smoothedLat;
-      const prevLon = state.smoothedLon;
-      const nextLat = alpha * latitude + (1 - alpha) * prevLat;
-      const nextLon = alpha * longitude + (1 - alpha) * prevLon;
-      const dtSec = Math.max(0.1, (nowMs - state.lastGpsTimeMs) / 1000);
-
-      const dHaversine = haversineMeters(prevLat, prevLon, nextLat, nextLon);
-      const rawSpeedMs = (typeof speed === 'number' && !isNaN(speed) && speed > 0) ? speed : 0;
-      const dSpeed = (rawSpeedMs > 0.35 && dtSec <= 4) ? rawSpeedMs * dtSec : 0;
-
-      // Step calculation supporting both slow walking (~0.4m/s) and driving
-      let stepMeters = 0;
-      if (dHaversine >= 0.35 && dHaversine <= 120) {
-        stepMeters = dHaversine;
-      } else if (dSpeed >= 0.35 && dSpeed <= 120) {
-        stepMeters = dSpeed * 0.9;
-      }
-
-      state.smoothedLat = nextLat;
-      state.smoothedLon = nextLon;
-      state.lastGpsTimeMs = nowMs;
-
-      if (!state.simMode) {
-        state.diagnosticMeters += stepMeters;
-        if (state.isRunning && stepMeters > 0) {
-          advanceDistance(stepMeters);
-        }
-
-        // Update speed (prefer hardware Doppler speed if available, fallback to stepMeters / dtSec)
-        let calcKmh = rawSpeedMs > 0.25
-          ? rawSpeedMs * 3.6
-          : (stepMeters >= 0.35 ? (stepMeters / dtSec) * 3.6 : 0);
-        state.currentSpeedKmh = Math.min(120, Math.max(0, calcKmh));
       }
     }
 
     function onGpsFixError(err) {
-      state.gpsLocked = false;
-      if (state.watchId !== null) {
-        navigator.geolocation.clearWatch(state.watchId);
-        state.watchId = null;
+      if (err && err.code === 1) {
+        stopGpsWatcher();
+        state.gpsLocked = false;
+        state.gpsFresh = false;
+        state.gpsPermission = 'denied';
+        if (!state.simMode) updateGpsStatusUI('DENIED');
+        return;
       }
-      if (!state.simMode) {
-        if (err && err.code === 1) {
-          state.gpsPermission = 'denied';
-          updateGpsStatusUI('DENIED');
-        } else {
-          updateGpsStatusUI('WAITING');
-        }
+      if (!state.simMode && !GpsEngine.isFresh(performance.now())) {
+        updateGpsStatusUI(state.gpsLocked ? 'LOST' : 'WAITING');
+      }
+    }
+
+    function gpsHealthCheck(now, force = false) {
+      if (!force && now - state.lastHealthMs < 500) return;
+      state.lastHealthMs = now;
+      if (state.simMode || state.gpsPermission === 'denied' || state.watchId === null) return;
+      if (!GpsEngine.hasFix()) return;
+
+      const age = GpsEngine.ageSec(now);
+      if (age > GpsEngine.CFG.FRESH_S && !state.lostShown) {
+        state.lostShown = true;
+        updateGpsStatusUI('LOST');
+      }
+      if (age > 10 && now - state.watchStartedAt > 10000) {
+        restartGpsWatcher();
       }
     }
 
     function updateGpsStatusUI(status) {
-      const dot = document.getElementById('gpsDot');
-      const label = document.getElementById('gpsStatusLabel');
-      const banner = document.getElementById('gpsBanner');
-      const title = document.getElementById('gpsBannerTitle');
-      const desc = document.getElementById('gpsBannerDesc');
-      const btnGrant = document.getElementById('btnGrantGps');
+      const banner = $('gpsBanner');
 
       if (state.simMode) {
-        dot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
-        label.className = 'text-[10px] font-extrabold text-sky-300 truncate';
-        label.textContent = 'Giả lập GPS';
+        setCls('gpsDot', 'w-2 h-2 rounded-full bg-sky-400 shrink-0');
+        setCls('gpsStatusLabel', 'text-[10px] font-extrabold text-sky-300 truncate');
+        setText('gpsStatusLabel', 'Giả lập GPS');
         banner.classList.add('hidden');
         return;
       }
 
       if (status === 'LOCKED') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
-        label.className = 'text-[10px] font-extrabold text-emerald-300 truncate';
-        label.textContent = state.gpsAccuracy ? `GPS ±${state.gpsAccuracy}m` : 'GPS Thực';
-        if (!state.gpsBannerDismissed && state.isRunning) {
-          banner.classList.add('hidden');
-        }
+        const acc = state.gpsAccuracy;
+        let dotCls = 'bg-emerald-400';
+        let lblCls = 'text-emerald-300';
+        if (acc !== null && acc > 20) { dotCls = 'bg-amber-400'; lblCls = 'text-amber-300'; }
+        else if (acc !== null && acc > 10) { dotCls = 'bg-lime-400'; lblCls = 'text-lime-300'; }
+        setCls('gpsDot', `w-2 h-2 rounded-full ${dotCls} animate-pulse shrink-0`);
+        setCls('gpsStatusLabel', `text-[10px] font-extrabold ${lblCls} truncate`);
+        setText('gpsStatusLabel', acc !== null ? `GPS ±${acc}m` : 'GPS Thực');
+        if (performance.now() < state.diagUntil) renderGpsDiagnostic();
+        else banner.classList.add('hidden');
         return;
       }
+
+      const dot = $('gpsDot');
+      const label = $('gpsStatusLabel');
+      const title = $('gpsBannerTitle');
+      const desc = $('gpsBannerDesc');
+      const btnGrant = $('btnGrantGps');
 
       if (!state.gpsBannerDismissed) {
         banner.classList.remove('hidden');
@@ -1079,6 +1298,14 @@
         desc.textContent = 'Di chuyển ra khu vực thoáng ngoài trời để thiết bị khóa vệ tinh chính xác.';
         btnGrant.textContent = 'Cập nhật GPS';
       } else if (status === 'LOST') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        label.className = 'text-[10px] font-extrabold text-amber-300 truncate';
+        label.textContent = 'Mất tín hiệu';
+        title.textContent = '📡 Mất tín hiệu GPS tạm thời';
+        desc.textContent = 'Đang chờ GPS trở lại. Bài đo 100m tạm dừng, quãng đường sẽ được bù khi có lại tín hiệu.';
+        btnGrant.textContent = 'Thử lại';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
         label.className = 'text-[10px] font-extrabold text-amber-300 truncate';
         label.textContent = 'Chờ GPS';
         title.textContent = '📡 Chưa kết nối GPS thực tế';
@@ -1100,6 +1327,9 @@
       } else {
         state.currentSpeedKmh = 0;
         document.getElementById('simSlider').value = 0;
+        if (state.isRunning) {
+          state.examBase = GpsEngine.distance(performance.now()) - state.distanceMeters;
+        }
         updateGpsStatusUI(state.gpsLocked ? 'LOCKED' : 'PROMPT');
         if (!state.gpsLocked) requestGpsPermission(false);
       }
@@ -1146,11 +1376,11 @@
       const tabCtx = document.getElementById('tabContextErrors');
       const tabGen = document.getElementById('tabGeneralErrors');
       if (state.penaltyTab === 'CONTEXT') {
-        tabCtx.className = 'py-1.5 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition';
-        tabGen.className = 'py-1.5 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition';
+        tabCtx.className = 'py-1 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition';
+        tabGen.className = 'py-1 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition';
       } else {
-        tabCtx.className = 'py-1.5 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition';
-        tabGen.className = 'py-1.5 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition';
+        tabCtx.className = 'py-1 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition';
+        tabGen.className = 'py-1 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition';
       }
 
       const headerEl = document.getElementById('penaltyCategoryHeader');
@@ -1197,11 +1427,12 @@
     function cmdStartExam() {
       vibrateDevice([45]);
       unlockAudio();
+      keepScreenAwake();
       if (!state.gpsLocked && !state.simMode) {
         requestGpsPermission(true);
       }
 
-      if (state.phase === 'FINISHED') {
+      if (state.phase === 'FINISHED' || state.phase === 'FINISHING') {
         resetExam(true);
       }
       if (state.isRunning) return;
@@ -1210,6 +1441,7 @@
       state.phase = 'RUNNING';
       state.elapsedSec = 0;
       state.distanceMeters = 0;
+      state.examBase = GpsEngine.distance(performance.now());
       state.start15m = { active: true, prompted: false, resolved: false };
 
       if (state.gpsLocked) {
@@ -1221,6 +1453,7 @@
       document.getElementById('lcdPhase').textContent = '15m đầu 3 số';
       setCmdLeds('START');
       updateCommandBanner();
+      updateFinishBottomBar();
       updateTelemetryDisplay();
 
       speakVoice('Bắt đầu xuất phát', 'START', 'BEEP');
@@ -1253,7 +1486,7 @@
         requestGpsPermission(true);
       }
 
-      if (state.phase === 'FINISHED' || state.finishPending) return;
+      if (state.phase === 'FINISHED' || state.phase === 'FINISHING') return;
       if (!state.isRunning) {
         state.isRunning = true;
         state.phase = 'RUNNING';
@@ -1294,6 +1527,7 @@
       }
     }
 
+    // Step 1 of Finish: Speak command, switch penalties to FINISH, and reveal bottom bar
     function cmdFinishExam() {
       vibrateDevice([50, 40, 50]);
       unlockAudio();
@@ -1303,97 +1537,52 @@
         return;
       }
 
-      // Nếu đang chờ dừng xe rồi mà bấm lại thì mở bảng hỏi phanh tay / số 0 luôn
-      if (state.finishPending) {
-        if (!state.finishStopPrompted) promptFinishStopCheck();
+      if (state.phase === 'FINISHING') {
         return;
       }
 
-      // Hủy các bài 15m hoặc 100m đang dang dở để chuyển sang giai đoạn dừng xe kết thúc
       state.start15m.active = false;
       state.speedCmd.active = false;
       document.getElementById('modal15mCheck').classList.add('hidden');
 
-      state.finishPending = true;
-      state.finishStopPrompted = false;
-      state.finishCmdAtMs = performance.now();
-      state.finishStopSinceMs = null;
-
+      state.phase = 'FINISHING';
       setPenaltyContext('FINISH');
       document.getElementById('lcdPhase').textContent = 'Chờ dừng xe';
       setCmdLeds('FINISH');
       updateCommandBanner();
+      updateFinishBottomBar();
 
       speakVoice('Kết thúc bài thi. Vui lòng bật xi-nhan phải và cho xe dừng hẳn', 'FINISH_CMD', 'BEEP');
-      recordLog('Hiệu lệnh: Kết thúc bài thi — Chờ xe dừng hẳn để kiểm tra phanh tay & số 0', 0, 'cmd');
+      recordLog('Hiệu lệnh: Kết thúc bài thi — Chờ xe dừng hẳn để xác nhận phanh tay & số 0', 0, 'cmd');
     }
 
-    function evaluateFinishStop(nowMs) {
-      if (!state.finishPending || state.finishStopPrompted) return;
+    // Step 2 of Finish: Examiner taps dedicated bottom button after vehicle stops
+    function confirmCompleteFinish() {
+      if (state.phase !== 'FINISHING') return;
+      vibrateDevice([60, 50, 60]);
 
-      const curSpeed = state.currentSpeedKmh;
-      if (curSpeed <= 0.5) {
-        if (state.finishStopSinceMs === null) {
-          state.finishStopSinceMs = nowMs;
-        }
-        // Chờ xe dừng ổn định ~0.6s và tối thiểu 1.2s sau lệnh Kết thúc để tránh chồng giọng nói
-        const stoppedDuration = nowMs - state.finishStopSinceMs;
-        const sinceCmdDuration = nowMs - state.finishCmdAtMs;
-        if (stoppedDuration >= 600 && sinceCmdDuration >= 1200) {
-          promptFinishStopCheck();
-        }
-      } else {
-        state.finishStopSinceMs = null;
-      }
-    }
-
-    function promptFinishStopCheck() {
-      if (!state.finishPending || state.finishStopPrompted) return;
-      state.finishStopPrompted = true;
-      vibrateDevice([90, 50, 90]);
-      document.getElementById('modalFinishCheck').classList.remove('hidden');
-      speakVoice('Xe đã dừng hẳn. Thí sinh đã kéo phanh tay và về số 0 chưa?', 'CHECK_STOP', 'BEEP');
-    }
-
-    function resolveFinishCheck(isCompleted) {
-      vibrateDevice([45]);
-      document.getElementById('modalFinishCheck').classList.add('hidden');
-
-      if (isCompleted) {
-        recordLog('Đạt thao tác dừng xe kết thúc (đã kéo phanh tay & về số 0)', 0, 'pass');
-      } else {
-        applyPenalty(5, 'Chưa kéo phanh tay / Chưa về số 0 khi kết thúc', true, true);
-      }
-
-      finalizeExam();
-    }
-
-    function finalizeExam() {
       state.isRunning = false;
       state.phase = 'FINISHED';
-      state.finishPending = false;
-      state.finishStopPrompted = false;
       state.start15m.active = false;
       state.speedCmd.active = false;
 
-      document.getElementById('modal15mCheck').classList.add('hidden');
-      document.getElementById('modalFinishCheck').classList.add('hidden');
       document.getElementById('statusLed').className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
       document.getElementById('lcdPhase').textContent = 'Kết thúc';
       setCmdLeds('FINISH');
       updateCommandBanner();
+      updateFinishBottomBar();
       updateTelemetryDisplay();
 
       const isPass = !state.disqualified && state.score >= 80;
       if (isPass) {
         speakVoice(`Kết thúc bài thi. Chúc mừng bạn đã thi đậu với ${state.score} điểm`, 'FINISH_PASS', 'BINH_BOONG');
-        recordLog(`Kết thúc bài thi — THI ĐẬU (${state.score}/100 điểm)`, 0, 'pass');
+        recordLog(`Xác nhận dừng xe kết thúc — THI ĐẬU (${state.score}/100 điểm)`, 0, 'pass');
       } else {
         const msg = state.disqualified
           ? 'Kết thúc bài thi. Bạn không đạt do bị truất quyền thi'
           : `Kết thúc bài thi. Bạn không đạt với ${state.score} điểm`;
         speakVoice(msg, 'FINISH_FAIL', 'ERROR');
-        recordLog(`Kết thúc bài thi — KHÔNG ĐẠT (${state.score}/100 điểm)`, 0, 'error');
+        recordLog(`Xác nhận dừng xe kết thúc — KHÔNG ĐẠT (${state.score}/100 điểm)`, 0, 'error');
       }
 
       openResultPopup();
@@ -1445,8 +1634,8 @@
           cmd.steadyStartMs = nowMs;
         }
 
-        // Must increase by +5 km/h (decreasing by -5 km/h does NOT pass)
-        if (cur >= cmd.baselineSpeed + SPEED_DELTA_KMH - 0.05) {
+        // Must increase by +5 km/h (2-fix confirmation)
+        if (state.confirmLowKmh >= cmd.baselineSpeed + SPEED_DELTA_KMH - 0.05) {
           completeSpeedChallenge(true);
           return;
         }
@@ -1472,7 +1661,8 @@
         }
 
         const target = Math.max(0, cmd.baselineSpeed - SPEED_DELTA_KMH);
-        if (cur <= target + 0.05 || (cmd.baselineSpeed < 8 && cur < 4)) {
+        const curHigh = state.confirmHighKmh;
+        if (curHigh <= target + 0.05 || (cmd.baselineSpeed < 8 && curHigh < 4)) {
           completeSpeedChallenge(true);
           return;
         }
@@ -1515,7 +1705,7 @@
     // =========================================================================
     // 6. PENALTIES, UNDO, DISQUALIFY & RESET
     // =========================================================================
-    function applyPenalty(points, reason, fromAutoRule = false, silentVoice = false) {
+    function applyPenalty(points, reason, fromAutoRule = false) {
       if (state.phase === 'FINISHED') return;
       vibrateDevice([90, 50, 90]);
 
@@ -1524,10 +1714,8 @@
       state.errorCount += 1;
       state.penaltyHistory.push({ points, reason, isManual: !fromAutoRule });
 
-      if (!silentVoice) {
-        const audioKey = points >= 10 ? 'PENALTY_10' : 'PENALTY_5';
-        speakVoice(`${reason}, trừ ${points} điểm`, audioKey, 'ERROR');
-      }
+      const audioKey = points >= 10 ? 'PENALTY_10' : 'PENALTY_5';
+      speakVoice(`${reason}, trừ ${points} điểm`, audioKey, 'ERROR');
       recordLog(`${reason} (-${points}đ)`, -points, 'error');
       updateTelemetryDisplay();
     }
@@ -1541,10 +1729,22 @@
       state.score = 0;
       state.deducted = 100;
       state.errorCount += 1;
+      state.isRunning = false;
+      state.phase = 'FINISHED';
+      state.start15m.active = false;
+      state.speedCmd.active = false;
 
-      recordLog(`TRUẤT QUYỀN THI: ${reason}`, -100, 'disqualify');
+      document.getElementById('modal15mCheck').classList.add('hidden');
+      document.getElementById('statusLed').className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+      document.getElementById('lcdPhase').textContent = 'Truất quyền';
+      setCmdLeds('FINISH');
+      updateCommandBanner();
+      updateFinishBottomBar();
       updateTelemetryDisplay();
-      finalizeExam();
+
+      speakVoice(`Truất quyền thi: ${reason}`, 'DISQUALIFY', 'ERROR');
+      recordLog(`TRUẤT QUYỀN THI: ${reason}`, -100, 'disqualify');
+      openResultPopup();
     }
 
     function undoLastPenalty() {
@@ -1566,14 +1766,9 @@
     function resetExam(silent = false) {
       closeResultPopup();
       document.getElementById('modal15mCheck').classList.add('hidden');
-      document.getElementById('modalFinishCheck').classList.add('hidden');
 
       state.isRunning = false;
       state.phase = 'IDLE';
-      state.finishPending = false;
-      state.finishStopPrompted = false;
-      state.finishCmdAtMs = 0;
-      state.finishStopSinceMs = null;
       state.score = 100;
       state.deducted = 0;
       state.errorCount = 0;
@@ -1581,7 +1776,8 @@
       state.disqualifyReason = '';
       state.elapsedSec = 0;
       state.distanceMeters = 0;
-      state.diagnosticMeters = 0;
+      state.examBase = GpsEngine.distance(performance.now());
+      state.diagBase = state.examBase;
       state.penaltyHistory = [];
       state.logs = [];
       state.start15m = { active: false, prompted: false, resolved: false };
@@ -1605,6 +1801,7 @@
       setCmdLeds(null);
       setPenaltyContext('GENERAL');
       updateCommandBanner();
+      updateFinishBottomBar();
       updateTelemetryDisplay();
 
       if (!silent) {
@@ -1623,38 +1820,42 @@
         FINISH: ['ledCmdFinish', 'bg-rose-300 shadow-[0_0_8px_#fda4af]', 'bg-rose-950']
       };
       Object.entries(map).forEach(([k, [id, onCls, offCls]]) => {
-        const el = document.getElementById(id);
-        if (el) el.className = `w-3 h-1 rounded-full ${activeKey === k ? onCls : offCls}`;
+        setCls(id, `w-3 h-1 rounded-full ${activeKey === k ? onCls : offCls}`);
       });
+    }
+
+    function updateFinishBottomBar() {
+      const bar = $('finishBottomBar');
+      if (state.phase !== 'FINISHING') {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const spd = state.currentSpeedKmh;
+      const isStopped = spd <= 1.0;
+
+      if (isStopped) {
+        setCls('btnConfirmFinishBottom', 'tactile-btn w-full py-3.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 border-2 border-emerald-300 text-white font-extrabold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-[0_0_18px_rgba(16,185,129,0.45)] transition-all');
+        setText('finishBottomBtnLabel', '✅ XE ĐÃ DỪNG HẲN — BẤM XÁC NHẬN & CHỐT THI');
+      } else {
+        setCls('btnConfirmFinishBottom', 'tactile-btn w-full py-3.5 px-3 rounded-2xl bg-amber-950/90 hover:bg-amber-900 border-2 border-amber-500/80 text-amber-200 font-extrabold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 transition-all');
+        setText('finishBottomBtnLabel', `⏳ Chờ xe dừng hẳn (${Math.round(spd)} km/h) — Bấm sau khi dừng`);
+      }
     }
 
     function updateCommandBanner() {
       const banner = $('activeCommandBanner');
       const b15 = $('banner15m');
       const b100 = $('banner100m');
-      const bFin = $('bannerFinish');
 
-      if (state.finishPending) {
-        banner.classList.remove('hidden');
-        setCls('activeCommandBanner', 'bg-[#111927] border-2 border-rose-400/80 rounded-2xl p-2 shrink-0');
-        b15.classList.add('hidden');
-        b15.classList.remove('flex');
-        b100.classList.add('hidden');
-        b100.classList.remove('flex');
-        bFin.classList.remove('hidden');
-        bFin.classList.add('flex');
-
-        const speedStale = !state.simMode && state.gpsLocked && !state.gpsFresh;
-        setText('bannerFinishSpeed', speedStale ? '-- km/h' : `${Math.round(state.currentSpeedKmh)} km/h`);
-      } else if (state.start15m.active) {
+      if (state.start15m.active) {
         banner.classList.remove('hidden');
         setCls('activeCommandBanner', 'bg-[#111927] border-2 border-emerald-400/80 rounded-2xl p-2 shrink-0');
         b15.classList.remove('hidden');
         b15.classList.add('flex');
         b100.classList.add('hidden');
         b100.classList.remove('flex');
-        bFin.classList.add('hidden');
-        bFin.classList.remove('flex');
 
         const d = Math.min(START_GEAR_DIST_M, state.distanceMeters);
         setText('banner15mText', `${d.toFixed(1)} / 15m`);
@@ -1668,8 +1869,6 @@
         b15.classList.remove('flex');
         b100.classList.remove('hidden');
         b100.classList.add('flex');
-        bFin.classList.add('hidden');
-        bFin.classList.remove('flex');
 
         const rem = Math.ceil(state.speedCmd.windowRemaining);
         const base = state.speedCmd.baselineSpeed;
@@ -1687,7 +1886,6 @@
         banner.classList.add('hidden');
         b15.classList.add('hidden');
         b100.classList.add('hidden');
-        bFin.classList.add('hidden');
       }
     }
 
@@ -1697,37 +1895,35 @@
     }
 
     function updateTelemetryDisplay() {
-      document.getElementById('lcdTime').textContent = formatMMSS(state.elapsedSec);
-      document.getElementById('lcdKm').textContent = (state.distanceMeters / 1000).toFixed(2);
-      document.getElementById('lcdSpeed').textContent = Math.round(state.currentSpeedKmh);
-      document.getElementById('lcdDeducted').textContent = state.deducted;
-      document.getElementById('lcdErrorCount').textContent = `${state.errorCount} lỗi`;
+      setText('lcdTime', formatMMSS(state.elapsedSec));
+      setText('lcdKm', (state.distanceMeters / 1000).toFixed(2));
 
-      const metersHintEl = document.getElementById('lcdMetersHint');
-      if (state.isRunning || state.phase === 'FINISHED') {
-        metersHintEl.textContent = `${Math.floor(state.distanceMeters)} m / 2000m`;
-        metersHintEl.className = 'text-[9px] sm:text-[10px] font-mono font-bold text-amber-200 truncate';
+      const speedStale = !state.simMode && state.gpsLocked && !state.gpsFresh;
+      setText('lcdSpeed', speedStale ? '--' : Math.round(state.currentSpeedKmh));
+      setText('lcdDeducted', state.deducted);
+      setText('lcdErrorCount', `${state.errorCount} lỗi`);
+
+      if (state.isRunning || state.phase === 'FINISHED' || state.phase === 'FINISHING') {
+        setText('lcdMetersHint', `${Math.floor(state.distanceMeters)} m / 2000m`);
+        setCls('lcdMetersHint', 'text-[9px] sm:text-[10px] font-mono font-bold text-amber-200 truncate');
       } else {
-        metersHintEl.textContent = 'Bấm 1. Xuất phát để đo';
-        metersHintEl.className = 'text-[9px] sm:text-[10px] font-semibold text-amber-300/80 truncate';
+        setText('lcdMetersHint', 'Bấm 1. Xuất phát để đo');
+        setCls('lcdMetersHint', 'text-[9px] sm:text-[10px] font-semibold text-amber-300/80 truncate');
       }
 
-      const scoreEl = document.getElementById('lcdScore');
-      const boxEl = document.getElementById('lcdScoreBox');
-      const pillEl = document.getElementById('lcdPassPill');
-      scoreEl.textContent = state.score;
+      setText('lcdScore', state.score);
 
       const isPass = !state.disqualified && state.score >= 80;
       if (isPass) {
-        scoreEl.className = 'font-mono font-extrabold text-[#10b981] tabular-nums leading-none my-1';
-        boxEl.className = 'lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px] border-[#10b981]/50';
-        pillEl.textContent = 'ĐẠT';
-        pillEl.className = 'px-1 rounded text-[8px] sm:text-[9px] font-extrabold bg-emerald-500/20 text-[#10b981] shrink-0';
+        setCls('lcdScore', 'font-mono font-extrabold text-[#10b981] tabular-nums leading-none my-1');
+        setCls('lcdScoreBox', 'lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px] border-[#10b981]/50');
+        setText('lcdPassPill', 'ĐẠT');
+        setCls('lcdPassPill', 'px-1 rounded text-[8px] sm:text-[9px] font-extrabold bg-emerald-500/20 text-[#10b981] shrink-0');
       } else {
-        scoreEl.className = 'font-mono font-extrabold text-[#f43f5e] tabular-nums leading-none my-1';
-        boxEl.className = 'lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px] border-[#f43f5e]/60';
-        pillEl.textContent = 'RỚT';
-        pillEl.className = 'px-1 rounded text-[8px] sm:text-[9px] font-extrabold bg-rose-500/20 text-[#f43f5e] shrink-0';
+        setCls('lcdScore', 'font-mono font-extrabold text-[#f43f5e] tabular-nums leading-none my-1');
+        setCls('lcdScoreBox', 'lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px] border-[#f43f5e]/60');
+        setText('lcdPassPill', 'RỚT');
+        setCls('lcdPassPill', 'px-1 rounded text-[8px] sm:text-[9px] font-extrabold bg-rose-500/20 text-[#f43f5e] shrink-0');
       }
     }
 
@@ -1849,15 +2045,25 @@
         const dtSec = (now - lastTickMs) / 1000;
         lastTickMs = now;
 
+        refreshSpeed(now);
+        if (!state.simMode) gpsHealthCheck(now);
+
         if (state.isRunning) {
           state.elapsedSec += dtSec;
-          // Mất GPS thì tạm dừng chấm bài đo tốc độ để khỏi "đạt/rớt oan" vì số liệu cũ
+
+          if (state.simMode) {
+            if (state.currentSpeedKmh > 0) advanceDistance((state.currentSpeedKmh / 3.6) * dtSec);
+          } else {
+            const delta = (GpsEngine.distance(now) - state.examBase) - state.distanceMeters;
+            if (delta > 0) advanceDistance(delta);
+          }
+
           if (state.simMode || state.gpsFresh) evaluateSpeedChallenge(now);
-          evaluateFinishStop(now);
           updateCommandBanner();
-        } else if (state.finishPending) {
-          evaluateFinishStop(now);
-          updateCommandBanner();
+        }
+
+        if (state.phase === 'FINISHING') {
+          updateFinishBottomBar();
         }
 
         updateTelemetryDisplay();
