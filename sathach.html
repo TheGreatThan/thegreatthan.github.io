@@ -1,10 +1,10 @@
-html
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Thiết Bị Chấm Điểm & Remote Sát Hạch Đường Trường VN</title>
+  <title>Thiết bị Chấm điểm & Bộ Remote Sát hạch Lái xe Đường trường Việt Nam</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,35 +32,67 @@ html
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      background-color: #090d16;
+      background-color: #060911;
       color: #f8fafc;
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
       user-select: none;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #090d16;
+      border-left: 1px solid #1e293b;
+      border-right: 1px solid #1e293b;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
     /* Industrial Backlit LCD Panel */
     .lcd-bezel {
-      background: linear-gradient(180deg, #101b18 0%, #09110e 100%);
-      border-bottom: 2px solid #1e332c;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+      flex: 0 0 auto;
+      background: linear-gradient(180deg, #101d19 0%, #09120f 100%);
+      border-bottom: 2px solid #1e3a31;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
     }
     .lcd-cell {
-      background: #0c1613;
-      border: 1px solid #1e332c;
+      background: #0c1714;
+      border: 1px solid #1e3a31;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
     }
     /* Tactile 3D Remote Buttons */
     .tactile-btn {
       transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .tactile-btn:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 rgba(0, 0, 0, 0.8), inset 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+    /* Clean Wrapping Penalty Button */
+    .penalty-btn {
+      width: 100%;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .penalty-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
+      font-size: 12.5px;
+      font-weight: 700;
     }
     /* Range Slider for Simulator Drawer */
     input[type="range"] {
@@ -85,307 +117,279 @@ html
       width: 4px;
     }
     ::-webkit-scrollbar-track {
-      background: #090d16;
+      background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #283548;
+      background: #334155;
       border-radius: 9999px;
     }
   </style>
 </head>
 <body>
+  <div class="app-shell">
 
-  <!-- ===================================================================== -->
-  <!-- TOP 1/4 SCREEN: INDUSTRIAL BACKLIT LCD TELEMETRY DISPLAY              -->
-  <!-- ===================================================================== -->
-  <header class="flex-none min-h-[24dvh] max-h-[28dvh] w-full lcd-bezel px-2.5 pt-2 pb-2 flex flex-col justify-between z-20">
-    <!-- 4 Equal-Width Single-Line LCD Metric Boxes -->
-    <div class="grid grid-cols-4 gap-1.5 flex-1 min-h-0">
-      <!-- 1. THỜI GIAN -->
-      <div class="lcd-cell rounded-xl p-1.5 flex flex-col justify-between overflow-hidden">
-        <div class="flex items-center justify-between gap-1">
-          <span class="text-[9px] sm:text-[11px] font-extrabold tracking-tight text-slate-400 uppercase truncate">THỜI GIAN</span>
-          <span id="statusLed" class="w-2 h-2 rounded-full bg-slate-600 shrink-0"></span>
-        </div>
-        <div id="lcdTime" class="font-mono font-extrabold text-[#38bdf8] tabular-nums leading-none whitespace-nowrap my-auto" style="font-size: clamp(1.15rem, 5.2vw, 2rem);">
-          00:00
-        </div>
-        <div id="lcdPhase" class="text-[9px] sm:text-[11px] text-emerald-300/80 font-semibold truncate">
-          Sẵn sàng
-        </div>
-      </div>
-
-      <!-- 2. QUÃNG ĐƯỜNG -->
-      <div class="lcd-cell rounded-xl p-1.5 flex flex-col justify-between overflow-hidden">
-        <div class="flex items-center justify-between gap-1">
-          <span class="text-[9px] sm:text-[11px] font-extrabold tracking-tight text-slate-400 uppercase truncate">QUÃNG ĐƯỜNG</span>
-        </div>
-        <div class="flex items-baseline gap-0.5 my-auto overflow-hidden">
-          <span id="lcdKm" class="font-mono font-extrabold text-[#fbbf24] tabular-nums leading-none whitespace-nowrap" style="font-size: clamp(1.15rem, 5.2vw, 2rem);">0.00</span>
-          <span class="text-[9px] sm:text-xs font-bold text-amber-300/80 shrink-0">km</span>
-        </div>
-        <div class="flex items-center justify-between text-[9px] sm:text-[11px] font-mono text-slate-300 truncate">
-          <span id="lcdMeters" class="font-bold text-amber-200 tabular-nums">0 m</span>
-          <span class="text-slate-500">/2km</span>
-        </div>
-      </div>
-
-      <!-- 3. ĐIỂM SỐ -->
-      <div id="lcdScoreBox" class="lcd-cell rounded-xl p-1.5 flex flex-col justify-between overflow-hidden border-[#10b981]/50">
-        <div class="flex items-center justify-between gap-1">
-          <span class="text-[9px] sm:text-[11px] font-extrabold tracking-tight text-slate-400 uppercase truncate">ĐIỂM SỐ</span>
-          <span id="lcdPassPill" class="px-1 py-0.2 rounded text-[8px] sm:text-[10px] font-extrabold bg-emerald-500/20 text-[#10b981] shrink-0">ĐẠT</span>
-        </div>
-        <div id="lcdScore" class="font-mono font-extrabold text-[#10b981] tabular-nums leading-none whitespace-nowrap my-auto" style="font-size: clamp(1.3rem, 5.8vw, 2.25rem);">
-          100
-        </div>
-        <div class="text-[9px] sm:text-[11px] text-slate-400 truncate">
-          Chuẩn <span class="text-slate-200 font-bold">≥80</span>
-        </div>
-      </div>
-
-      <!-- 4. ĐIỂM TRỪ -->
-      <div class="lcd-cell rounded-xl p-1.5 flex flex-col justify-between overflow-hidden">
-        <div class="flex items-center justify-between gap-1">
-          <span class="text-[9px] sm:text-[11px] font-extrabold tracking-tight text-slate-400 uppercase truncate">ĐIỂM TRỪ</span>
-        </div>
-        <div id="lcdDeducted" class="font-mono font-extrabold text-[#fb7185] tabular-nums leading-none whitespace-nowrap my-auto" style="font-size: clamp(1.3rem, 5.8vw, 2.25rem);">
-          0
-        </div>
-        <div id="lcdErrorCount" class="text-[9px] sm:text-[11px] font-mono font-bold text-rose-300/90 truncate">
-          0 lỗi
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Status & Controls Strip inside LCD Bezel -->
-    <div class="flex items-center justify-between gap-1 mt-1.5 pt-1.5 border-t border-white/10 shrink-0">
-      <!-- Left: Live Speed & GPS Check Button -->
-      <div class="flex items-center gap-1 min-w-0">
-        <div class="flex items-center gap-1 bg-black/50 border border-emerald-900/70 px-1.5 py-1 rounded-lg shrink-0">
-          <span id="lcdSpeed" class="font-mono font-extrabold text-xs sm:text-sm text-amber-300 tabular-nums">0</span>
-          <span class="text-[9px] sm:text-[11px] text-slate-400 font-bold">km/h</span>
-        </div>
-        <button id="gpsPillBtn" onclick="requestGpsPermission(true)" class="flex items-center gap-1 bg-amber-950/80 hover:bg-amber-900/80 border border-amber-500/70 px-1.5 py-1 rounded-lg truncate active:scale-95 transition" title="Bấm để kiểm tra & cấp quyền GPS">
-          <span id="gpsDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
-          <span id="gpsText" class="text-[10px] sm:text-xs font-extrabold text-amber-200 truncate">Kiểm tra GPS</span>
-        </button>
-      </div>
-
-      <!-- Right: Two Compact Pill Toggles -->
-      <div class="flex items-center gap-1 shrink-0">
-        <button id="btnToggleSim" onclick="toggleSimDrawer()" class="px-1.5 py-1 rounded-lg bg-sky-950/90 border border-sky-600/60 text-sky-300 text-[10px] sm:text-xs font-extrabold active:scale-95 transition whitespace-nowrap">
-          Giả lập
-        </button>
-        <button id="btnToggleVoice" onclick="toggleVoice()" class="px-1.5 py-1 rounded-lg bg-emerald-950/90 border border-emerald-600/60 text-emerald-300 text-[10px] sm:text-xs font-extrabold active:scale-95 transition whitespace-nowrap">
-          🔊 Tiếng
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- BOTTOM 3/4 SCREEN: TACTILE EXAMINER REMOTE CONTROL DECK               -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 min-h-0 overflow-y-auto px-2.5 py-2 flex flex-col gap-2" style="-webkit-overflow-scrolling: touch;">
-
-    <!-- 0. GPS PERMISSION & SIGNAL CHECK BANNER (Visible until GPS locked or Sim active) -->
-    <section id="gpsAlertBanner" class="bg-amber-950/70 border border-amber-500/80 rounded-2xl p-2.5 shrink-0 flex items-center justify-between gap-2 shadow-md">
-      <div class="min-w-0">
-        <div id="gpsAlertTitle" class="text-xs font-extrabold text-amber-300 leading-tight">
-          📡 Chưa có tín hiệu GPS thực tế
-        </div>
-        <div id="gpsAlertDesc" class="text-[11px] text-amber-100/85 leading-snug mt-0.5">
-          Bấm nút bên cạnh để trình duyệt yêu cầu quyền vị trí GPS độ chính xác cao.
-        </div>
-      </div>
-      <button id="btnRequestGpsAction" onclick="requestGpsPermission(true)" class="tactile-btn px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0 whitespace-nowrap">
-        Bật GPS ngay
-      </button>
-    </section>
-
-    <!-- 1. COLLAPSIBLE GPS SIMULATOR DRAWER (Hidden by default) -->
-    <section id="simDrawer" class="hidden bg-[#111827] border border-sky-500/50 rounded-2xl p-2.5 shrink-0 shadow-lg">
-      <div class="flex items-center justify-between mb-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-extrabold text-sky-300">🛰️ BỘ GIẢ LẬP TỐC ĐỘ TEST TẠI NHÀ</span>
-        </div>
-        <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-900 px-2 py-1 rounded-lg border border-slate-700">
-          <input id="chkSimActive" type="checkbox" onchange="setSimMode(this.checked)" class="w-3.5 h-3.5 accent-sky-400">
-          <span class="text-[11px] font-bold text-slate-200">Kích hoạt</span>
-        </label>
-      </div>
-
-      <div class="grid grid-cols-5 gap-1.5 mb-2">
-        <button onclick="adjustSimSpeed(-5)" class="tactile-btn py-2 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-xs text-rose-300">-5</button>
-        <button onclick="adjustSimSpeed(-1)" class="tactile-btn py-2 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-xs text-rose-200">-1</button>
-        <button onclick="holdSteadySpeed()" class="tactile-btn py-2 rounded-xl bg-amber-950/80 border border-amber-500/60 font-bold text-[11px] text-amber-300">Giữ đều</button>
-        <button onclick="adjustSimSpeed(1)" class="tactile-btn py-2 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-xs text-emerald-200">+1</button>
-        <button onclick="adjustSimSpeed(5)" class="tactile-btn py-2 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-xs text-emerald-300">+5 km/h</button>
-      </div>
-
-      <div class="flex items-center gap-2.5">
-        <span class="font-mono text-[11px] text-slate-400">0</span>
-        <input id="simSlider" type="range" min="0" max="80" value="0" oninput="onSimSliderInput(this.value)" class="flex-1">
-        <span class="font-mono text-[11px] text-slate-400">80</span>
-      </div>
-    </section>
-
-    <!-- 2. LIVE ACTIVE COMMAND BANNER (Shows during 15m start or 100m speed test) -->
-    <section id="activeCommandBanner" class="hidden bg-[#111927] border-2 border-amber-400/80 rounded-2xl p-2.5 shrink-0 shadow-md">
-      <!-- Sub-view A: 0-15m Start Progress -->
-      <div id="banner15m" class="hidden flex-col gap-1.5">
-        <div class="flex items-center justify-between text-xs font-extrabold">
-          <span class="text-emerald-300">🚀 Xuất phát 15m đầu — Tăng đủ 3 số</span>
-          <span id="banner15mText" class="font-mono text-amber-300">0.0 / 15m</span>
-        </div>
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-          <div id="banner15mBar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Sub-view B: 100m Speed Challenge -->
-      <div id="banner100m" class="hidden flex-col gap-1.5">
-        <div class="flex items-center justify-between gap-2">
-          <span id="banner100mTitle" class="text-xs font-extrabold text-sky-300 truncate">⚡ TĂNG SỐ, TĂNG TỐC ĐỘ</span>
-          <span id="banner100mRem" class="font-mono text-xs font-extrabold text-amber-300 shrink-0">Còn 100m / 100m</span>
-        </div>
-        <div class="flex items-center justify-between text-xs bg-black/40 px-2.5 py-1.5 rounded-xl border border-slate-800">
-          <span id="banner100mTarget" class="font-mono font-bold text-slate-200">Mốc: 0 km/h → Mục tiêu: ≥ 5 km/h</span>
-          <span id="trafficDipBadge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-[10px] font-extrabold text-amber-300 shrink-0">
-            Đã cập nhật mốc giảm tốc
-          </span>
-        </div>
-        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-          <div id="banner100mBar" class="h-full bg-sky-400 transition-all duration-150" style="width: 100%"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SECTION 1: 4 NÚT HIỆU LỆNH CHÍNH (2x2 Tactile Hardware Keys) -->
-    <section class="shrink-0">
-      <div class="flex items-center justify-between mb-1.5 px-0.5">
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-          HIỆU LỆNH SÁT HẠCH VIÊN
-        </span>
-        <span class="text-[10px] font-semibold text-slate-500">Bấm phát lệnh trực tiếp</span>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2">
-        <!-- Key 1: 1. XUẤT PHÁT -->
-        <button id="cmdBtnStart" onclick="cmdStartExam()" class="tactile-btn relative overflow-hidden rounded-2xl bg-gradient-to-b from-emerald-800/90 to-emerald-950 border border-emerald-500/70 p-3 flex flex-col justify-between text-left min-h-[68px]">
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200">BÀI 1</span>
-            <span id="ledCmdStart" class="w-3 h-1 rounded-full bg-emerald-950"></span>
+    <!-- =================================================================== -->
+    <!-- TOP 25%: INDUSTRIAL BACKLIT LCD TELEMETRY DISPLAY                   -->
+    <!-- =================================================================== -->
+    <header class="lcd-bezel px-2.5 pt-2 pb-2 z-20">
+      <!-- 4 Equal Metric Cards -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <!-- 1. THỜI GIAN -->
+        <div class="lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px]">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[9px] sm:text-[10px] font-extrabold tracking-tight text-slate-400 uppercase truncate">THỜI GIAN</span>
+            <span id="statusLed" class="w-2 h-2 rounded-full bg-slate-600 shrink-0"></span>
           </div>
-          <div class="mt-1.5">
-            <div class="text-sm sm:text-base font-extrabold text-white leading-tight">1. XUẤT PHÁT</div>
-            <div class="text-[10px] text-emerald-200/80 font-medium">Tính 15m đầu đủ 3 số</div>
+          <div id="lcdTime" class="font-mono font-extrabold text-[#38bdf8] tabular-nums leading-none my-1" style="font-size: clamp(1.1rem, 4.8vw, 1.65rem);">
+            00:00
           </div>
-        </button>
+          <div id="lcdPhase" class="text-[9px] sm:text-[10px] text-emerald-300/90 font-semibold truncate">
+            Sẵn sàng
+          </div>
+        </div>
 
-        <!-- Key 2: 2. TĂNG SỐ +5 -->
-        <button id="cmdBtnAccel" onclick="cmdStartSpeed('ACCEL')" class="tactile-btn relative overflow-hidden rounded-2xl bg-gradient-to-b from-sky-800/90 to-sky-950 border border-sky-500/70 p-3 flex flex-col justify-between text-left min-h-[68px]">
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-200">BÀI 2 • 100M</span>
-            <span id="ledCmdAccel" class="w-3 h-1 rounded-full bg-sky-950"></span>
+        <!-- 2. QUÃNG ĐƯỜNG -->
+        <div class="lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px]">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[9px] sm:text-[10px] font-extrabold tracking-tight text-slate-400 uppercase truncate">QUÃNG ĐƯỜNG</span>
           </div>
-          <div class="mt-1.5">
-            <div class="text-sm sm:text-base font-extrabold text-white leading-tight">2. TĂNG SỐ +5</div>
-            <div class="text-[10px] text-sky-200/80 font-medium">Tăng tốc +5 km/h</div>
+          <div class="flex items-baseline gap-0.5 my-1">
+            <span id="lcdKm" class="font-mono font-extrabold text-[#fbbf24] tabular-nums leading-none" style="font-size: clamp(1.1rem, 4.8vw, 1.65rem);">0.00</span>
+            <span class="text-[9px] sm:text-[11px] font-bold text-amber-300/80 shrink-0">km</span>
           </div>
-        </button>
+          <div id="lcdMetersHint" class="text-[9px] sm:text-[10px] font-mono font-bold text-amber-200/90 truncate">
+            Bấm 1. Xuất phát
+          </div>
+        </div>
 
-        <!-- Key 3: 3. GIẢM SỐ -5 -->
-        <button id="cmdBtnDecel" onclick="cmdStartSpeed('DECEL')" class="tactile-btn relative overflow-hidden rounded-2xl bg-gradient-to-b from-amber-800/90 to-amber-950 border border-amber-500/70 p-3 flex flex-col justify-between text-left min-h-[68px]">
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200">BÀI 3 • 100M</span>
-            <span id="ledCmdDecel" class="w-3 h-1 rounded-full bg-amber-950"></span>
+        <!-- 3. ĐIỂM SỐ -->
+        <div id="lcdScoreBox" class="lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px] border-[#10b981]/50">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[9px] sm:text-[10px] font-extrabold tracking-tight text-slate-400 uppercase truncate">ĐIỂM SỐ</span>
+            <span id="lcdPassPill" class="px-1 rounded text-[8px] sm:text-[9px] font-extrabold bg-emerald-500/20 text-[#10b981] shrink-0">ĐẠT</span>
           </div>
-          <div class="mt-1.5">
-            <div class="text-sm sm:text-base font-extrabold text-white leading-tight">3. GIẢM SỐ -5</div>
-            <div class="text-[10px] text-amber-200/80 font-medium">Giảm tốc -5 km/h</div>
+          <div id="lcdScore" class="font-mono font-extrabold text-[#10b981] tabular-nums leading-none my-1" style="font-size: clamp(1.25rem, 5.3vw, 1.85rem);">
+            100
           </div>
-        </button>
+          <div class="text-[9px] sm:text-[10px] text-slate-400 truncate">
+            Chuẩn <span class="text-slate-200 font-bold">≥80</span>
+          </div>
+        </div>
 
-        <!-- Key 4: 4. KẾT THÚC -->
-        <button id="cmdBtnFinish" onclick="cmdFinishExam()" class="tactile-btn relative overflow-hidden rounded-2xl bg-gradient-to-b from-rose-800/90 to-slate-900 border border-rose-500/70 p-3 flex flex-col justify-between text-left min-h-[68px]">
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200">BÀI 4</span>
-            <span id="ledCmdFinish" class="w-3 h-1 rounded-full bg-rose-950"></span>
+        <!-- 4. ĐIỂM TRỪ -->
+        <div class="lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px]">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[9px] sm:text-[10px] font-extrabold tracking-tight text-slate-400 uppercase truncate">ĐIỂM TRỪ</span>
           </div>
-          <div class="mt-1.5">
-            <div class="text-sm sm:text-base font-extrabold text-white leading-tight">4. KẾT THÚC</div>
-            <div class="text-[10px] text-rose-200/80 font-medium">Chốt điểm & Xem nhật ký</div>
+          <div id="lcdDeducted" class="font-mono font-extrabold text-[#fb7185] tabular-nums leading-none my-1" style="font-size: clamp(1.25rem, 5.3vw, 1.85rem);">
+            0
           </div>
-        </button>
+          <div id="lcdErrorCount" class="text-[9px] sm:text-[10px] font-mono font-bold text-rose-300/90 truncate">
+            0 lỗi
+          </div>
+        </div>
       </div>
-    </section>
 
-    <!-- 4. SECTION 2: BÀN PHÍM CHẤM LỖI TRỰC TIẾP -->
-    <section class="flex-1 flex flex-col justify-between bg-[#101622] border border-slate-800 rounded-2xl p-2.5 gap-2">
-      <!-- Header with Utility Buttons -->
-      <div class="flex items-center justify-between gap-1.5 shrink-0">
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300 truncate">
-          CHẤM LỖI TRỰC TIẾP
-        </span>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="undoLastPenalty()" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-amber-300 whitespace-nowrap">
-            ↩ Hoàn tác (-)
+      <!-- Compact Single-Row GPS & Audio Status Bar -->
+      <div class="flex items-center justify-between gap-1 mt-1.5 pt-1.5 border-t border-white/10">
+        <!-- Speed & GPS Status -->
+        <div class="flex items-center gap-1 min-w-0">
+          <div class="flex items-center gap-1 bg-black/50 border border-emerald-900/70 px-1.5 py-1 rounded-lg shrink-0">
+            <span id="lcdSpeed" class="font-mono font-extrabold text-xs text-amber-300 tabular-nums">0</span>
+            <span class="text-[9px] text-slate-400 font-bold">km/h</span>
+          </div>
+          <div id="gpsStatusPill" class="flex items-center gap-1 bg-slate-900/90 border border-slate-700 px-1.5 py-1 rounded-lg truncate">
+            <span id="gpsDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <span id="gpsStatusLabel" class="text-[10px] font-extrabold text-slate-200 truncate">Chờ GPS</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Kiểm tra GPS, Giả lập, Tiếng -->
+        <div class="flex items-center gap-1 shrink-0">
+          <button onclick="checkAndDiagnoseGps()" class="px-1.5 py-1 rounded-lg bg-amber-950/90 hover:bg-amber-900 border border-amber-500/70 text-amber-200 text-[10px] font-extrabold active:scale-95 transition whitespace-nowrap">
+            Kiểm tra GPS
           </button>
-          <button onclick="resetExam()" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-sky-300 whitespace-nowrap">
-            ↻ Thi lại
+          <button onclick="toggleSimDrawer()" class="px-1.5 py-1 rounded-lg bg-sky-950/90 hover:bg-sky-900 border border-sky-600/60 text-sky-300 text-[10px] font-extrabold active:scale-95 transition whitespace-nowrap">
+            Giả lập
+          </button>
+          <button id="btnToggleVoice" onclick="toggleVoice()" class="px-1.5 py-1 rounded-lg bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-600/60 text-emerald-300 text-[10px] font-extrabold active:scale-95 transition whitespace-nowrap">
+            🔊 Tiếng
           </button>
         </div>
       </div>
+    </header>
 
-      <!-- 4 Buttons for -5đ Errors (2x2 Grid) -->
-      <div class="grid grid-cols-2 gap-2 flex-1">
-        <button onclick="applyPenalty(5, 'Không xi-nhan')" class="tactile-btn rounded-xl bg-[#182132] hover:bg-rose-950/60 border border-slate-700 p-2.5 flex items-center justify-between gap-1.5 text-left min-h-[52px]">
-          <span class="text-xs sm:text-sm font-bold text-slate-100 leading-snug">Không xi-nhan</span>
-          <span class="px-1.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 font-mono font-extrabold text-xs text-rose-400 shrink-0">-5đ</span>
-        </button>
+    <!-- =================================================================== -->
+    <!-- BOTTOM 75%: EXAMINER REMOTE & CLEAN CONTEXTUAL PENALTY PANEL        -->
+    <!-- =================================================================== -->
+    <main class="flex-1 flex flex-col overflow-hidden px-2.5 py-2 gap-2">
 
-        <button onclick="applyPenalty(5, 'Chết máy / Rung giật')" class="tactile-btn rounded-xl bg-[#182132] hover:bg-rose-950/60 border border-slate-700 p-2.5 flex items-center justify-between gap-1.5 text-left min-h-[52px]">
-          <span class="text-xs sm:text-sm font-bold text-slate-100 leading-snug">Chết máy / Rung giật</span>
-          <span class="px-1.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 font-mono font-extrabold text-xs text-rose-400 shrink-0">-5đ</span>
-        </button>
-    <!-- 4. SECTION 2: BÀN PHÍM CHẤM LỖI TỰ ĐỘNG ĐỔI THEO BÀI THI -->
-    <section class="flex-1 flex flex-col justify-between bg-[#101622] border border-slate-800 rounded-2xl p-2.5 gap-2">
-      <!-- Header with Context Tab Switcher & Utility Buttons -->
-      <div class="flex items-center justify-between gap-1.5 shrink-0">
-        <div class="flex items-center gap-1 bg-slate-950/90 p-0.5 rounded-xl border border-slate-800 min-w-0">
-          <button id="tabContextErrors" onclick="setPenaltyTab('CONTEXT')" class="px-2 py-1 rounded-lg bg-sky-600 text-white text-[10px] sm:text-xs font-extrabold truncate transition">
-            Lỗi bài hiện tại
-          </button>
-          <button id="tabGeneralErrors" onclick="setPenaltyTab('GENERAL')" class="px-2 py-1 rounded-lg text-slate-400 hover:text-slate-200 text-[10px] sm:text-xs font-extrabold truncate transition">
-            Lỗi chung
-          </button>
+      <!-- 1. Dismissible GPS Permission / Diagnostic Banner -->
+      <section id="gpsBanner" class="bg-amber-950/75 border border-amber-500/80 rounded-2xl p-2 shrink-0 flex items-center justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <div id="gpsBannerTitle" class="text-[11px] font-extrabold text-amber-300 leading-tight truncate">
+            📡 Cần quyền GPS để đo quãng đường thực
+          </div>
+          <div id="gpsBannerDesc" class="text-[10px] text-amber-100/85 leading-snug mt-0.5 line-clamp-2">
+            Bấm "Cấp quyền GPS" rồi nhấn "1. XUẤT PHÁT" để máy tính mét khi đi bộ hoặc lái xe.
+          </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button onclick="undoLastPenalty()" class="tactile-btn px-2 py-1 rounded-xl bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-amber-300 whitespace-nowrap">
-            ↩ Hoàn tác
+          <button id="btnGrantGps" onclick="requestGpsPermission(true)" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] whitespace-nowrap">
+            Cấp quyền GPS
           </button>
-          <button onclick="resetExam()" class="tactile-btn px-2 py-1 rounded-xl bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-sky-300 whitespace-nowrap">
-            ↻ Thi lại
+          <button onclick="dismissGpsBanner()" class="w-7 h-7 rounded-xl bg-black/40 border border-amber-500/40 text-amber-200 font-bold text-xs flex items-center justify-center" title="Ẩn thông báo">
+            ✕
           </button>
         </div>
-      </div>
+      </section>
 
-      <!-- Active Penalty Context Sub-header Badge -->
-      <div class="flex items-center justify-between px-2 py-1 rounded-lg bg-slate-900/90 border border-slate-800/90 shrink-0">
-        <span id="penaltyContextLabel" class="text-[10px] sm:text-[11px] font-extrabold text-sky-300 truncate">
-          📋 DANH MỤC: LỖI GIAO THÔNG TRÊN ĐƯỜNG
-        </span>
-        <span class="text-[10px] font-mono text-slate-400 shrink-0">Chạm để trừ điểm</span>
-      </div>
+      <!-- 2. Collapsible Home Simulator Drawer -->
+      <section id="simDrawer" class="hidden bg-[#111827] border border-sky-500/60 rounded-2xl p-2.5 shrink-0 shadow-lg">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-extrabold text-sky-300">🛰️ BỘ GIẢ LẬP TỐC ĐỘ TEST TẠI NHÀ</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-900 px-2 py-0.5 rounded-lg border border-slate-700">
+            <input id="chkSimActive" type="checkbox" onchange="setSimMode(this.checked)" class="w-3.5 h-3.5 accent-sky-400">
+            <span class="text-[10px] font-bold text-slate-200">Kích hoạt</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5 mb-2">
+          <button onclick="adjustSimSpeed(-5)" class="tactile-btn py-1.5 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-xs text-rose-300">-5</button>
+          <button onclick="adjustSimSpeed(-1)" class="tactile-btn py-1.5 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-xs text-rose-200">-1</button>
+          <button onclick="holdSteadySpeed()" class="tactile-btn py-1.5 rounded-xl bg-amber-950/80 border border-amber-500/60 font-bold text-[10px] text-amber-300">Giữ đều</button>
+          <button onclick="adjustSimSpeed(1)" class="tactile-btn py-1.5 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-xs text-emerald-200">+1</button>
+          <button onclick="adjustSimSpeed(5)" class="tactile-btn py-1.5 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-xs text-emerald-300">+5 km/h</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-[10px] text-slate-400">0</span>
+          <input id="simSlider" type="range" min="0" max="80" value="0" oninput="onSimSliderInput(this.value)" class="flex-1">
+          <span class="font-mono text-[10px] text-slate-400">80</span>
+        </div>
+      </section>
 
-      <!-- Dynamic Penalty Grid (Populated automatically by exam stage) -->
-      <div id="dynamicPenaltyGrid" class="grid grid-cols-2 gap-1.5 flex-1 content-start">
-        <!-- Buttons injected by renderPenaltyButtons() -->
-      </div>
-    </section>
-  </main>
+      <!-- 3. Active Stage Progress Banner (15m Start or 100m Speed Test) -->
+      <section id="activeCommandBanner" class="hidden bg-[#111927] border-2 border-amber-400/80 rounded-2xl p-2 shrink-0">
+        <!-- 15m Start Progress -->
+        <div id="banner15m" class="hidden flex-col gap-1">
+          <div class="flex items-center justify-between text-[11px] font-extrabold">
+            <span class="text-emerald-300">🚀 Xuất phát 15m đầu — Tăng đủ 3 số</span>
+            <span id="banner15mText" class="font-mono text-amber-300">0.0 / 15m</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="banner15mBar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 100m Speed Challenge Progress -->
+        <div id="banner100m" class="hidden flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span id="banner100mTitle" class="text-[11px] font-extrabold text-sky-300 truncate">⚡ 2. TĂNG SỐ, TĂNG TỐC ĐỘ</span>
+            <span id="banner100mRem" class="font-mono text-[11px] font-extrabold text-amber-300 shrink-0">Còn 100m / 100m</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] bg-black/40 px-2 py-1 rounded-lg border border-slate-800">
+            <span id="banner100mTarget" class="font-mono font-bold text-slate-200">Mốc: 0 km/h → Mục tiêu: ≥ 5 km/h</span>
+            <span id="trafficDipBadge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-[9px] font-extrabold text-amber-300 shrink-0">
+              Cập nhật mốc mới
+            </span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="banner100mBar" class="h-full bg-sky-400 transition-all duration-150" style="width: 100%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. All 4 Primary Remote Command Buttons (2x2 Grid - Always Visible) -->
+      <section class="shrink-0">
+        <div class="grid grid-cols-2 gap-2">
+          <!-- 1. XUẤT PHÁT -->
+          <button onclick="cmdStartExam()" class="tactile-btn rounded-2xl bg-gradient-to-b from-emerald-800/95 to-emerald-950 border border-emerald-500/75 p-2.5 flex flex-col justify-between text-left min-h-[60px]">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200">BÀI 1</span>
+              <span id="ledCmdStart" class="w-3 h-1 rounded-full bg-emerald-950"></span>
+            </div>
+            <div class="mt-1">
+              <div class="text-[13px] sm:text-sm font-extrabold text-white leading-tight">1. XUẤT PHÁT</div>
+              <div class="text-[10px] text-emerald-200/85 font-medium truncate">Đo 15m đầu đủ 3 số</div>
+            </div>
+          </button>
+
+          <!-- 2. TĂNG SỐ +5 -->
+          <button onclick="cmdStartSpeed('ACCEL')" class="tactile-btn rounded-2xl bg-gradient-to-b from-sky-800/95 to-sky-950 border border-sky-500/75 p-2.5 flex flex-col justify-between text-left min-h-[60px]">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-200">BÀI 2 • 100M</span>
+              <span id="ledCmdAccel" class="w-3 h-1 rounded-full bg-sky-950"></span>
+            </div>
+            <div class="mt-1">
+              <div class="text-[13px] sm:text-sm font-extrabold text-white leading-tight">2. TĂNG SỐ +5</div>
+              <div class="text-[10px] text-sky-200/85 font-medium truncate">Tăng tốc +5 km/h</div>
+            </div>
+          </button>
+
+          <!-- 3. GIẢM SỐ -5 -->
+          <button onclick="cmdStartSpeed('DECEL')" class="tactile-btn rounded-2xl bg-gradient-to-b from-amber-800/95 to-amber-950 border border-amber-500/75 p-2.5 flex flex-col justify-between text-left min-h-[60px]">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200">BÀI 3 • 100M</span>
+              <span id="ledCmdDecel" class="w-3 h-1 rounded-full bg-amber-950"></span>
+            </div>
+            <div class="mt-1">
+              <div class="text-[13px] sm:text-sm font-extrabold text-white leading-tight">3. GIẢM SỐ -5</div>
+              <div class="text-[10px] text-amber-200/85 font-medium truncate">Giảm tốc -5 km/h</div>
+            </div>
+          </button>
+
+          <!-- 4. KẾT THÚC -->
+          <button onclick="cmdFinishExam()" class="tactile-btn rounded-2xl bg-gradient-to-b from-rose-800/95 to-slate-900 border border-rose-500/75 p-2.5 flex flex-col justify-between text-left min-h-[60px]">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200">BÀI 4</span>
+              <span id="ledCmdFinish" class="w-3 h-1 rounded-full bg-rose-950"></span>
+            </div>
+            <div class="mt-1">
+              <div class="text-[13px] sm:text-sm font-extrabold text-white leading-tight">4. KẾT THÚC</div>
+              <div class="text-[10px] text-rose-200/85 font-medium truncate">Chốt điểm & Xem nhật ký</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Single Clean Full-Width "CHẤM LỖI TRỰC TIẾP" Panel -->
+      <section class="flex-1 flex flex-col min-h-0 bg-[#101622] border border-slate-800 rounded-2xl p-2.5 gap-2">
+        <!-- Header Row -->
+        <div class="flex items-center justify-between gap-2 shrink-0">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-200">
+            CHẤM LỖI TRỰC TIẾP
+          </span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="undoLastPenalty()" class="tactile-btn px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-amber-300 whitespace-nowrap">
+              ↩ Hoàn tác (-)
+            </button>
+            <button onclick="resetExam()" class="tactile-btn px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-600 text-[11px] font-extrabold text-sky-300 whitespace-nowrap">
+              ↻ Thi lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Two Full-Width Equal Context Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
+          <button id="tabContextErrors" onclick="setPenaltyTab('CONTEXT')" class="py-1.5 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition">
+            Lỗi bài hiện tại
+          </button>
+          <button id="tabGeneralErrors" onclick="setPenaltyTab('GENERAL')" class="py-1.5 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition">
+            Lỗi chung trên đường
+          </button>
+        </div>
+
+        <!-- Active Category Indicator -->
+        <div id="penaltyCategoryHeader" class="text-[11px] font-extrabold text-sky-300 px-0.5 shrink-0">
+          🛣️ DANH MỤC: LỖI CHUNG TRÊN ĐƯỜNG
+        </div>
+
+        <!-- Single Scrollable 2-Column Grid of Wrapping Penalty Buttons -->
+        <div id="penaltyGrid" class="grid grid-cols-2 gap-2 overflow-y-auto pr-0.5 flex-1 content-start" style="-webkit-overflow-scrolling: touch;">
+          <!-- Rendered cleanly by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- CENTERED 15M START 3-GEAR CONFIRMATION MODAL                          -->
@@ -396,99 +400,101 @@ html
         ⚙️
       </div>
       <div class="text-xs font-mono font-extrabold uppercase tracking-wider text-amber-300">
-        ĐÃ QUA 15M ĐẦU TIÊN
+        ĐÃ QUA 15M ĐẦU
       </div>
-      <h3 class="text-lg sm:text-xl font-extrabold text-white mt-1">
+      <h3 class="text-lg font-extrabold text-white mt-1">
         Thí sinh đã tăng đủ 3 số chưa?
       </h3>
       <p class="text-xs text-slate-400 mt-1 mb-4">
-        Xác nhận thao tác sang số từ số 1 lên số 3 trong phạm vi 15 mét đầu tiên sau xuất phát.
+        Xác nhận thao tác tăng từ số 1 lên số 3 trong phạm vi 15 mét đầu tiên sau xuất phát.
       </p>
-
       <div class="flex flex-col gap-2.5">
         <button onclick="resolve15mCheck(true)" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white font-extrabold text-sm">
-          ✓ ĐÃ TĂNG ĐỦ 3 SỐ
+          ✓ Đạt (Đủ 3 số)
         </button>
         <button onclick="resolve15mCheck(false)" class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-rose-900/90 hover:bg-rose-800 border border-rose-500 text-rose-100 font-extrabold text-sm">
-          ✕ CHƯA ĐỦ 3 SỐ (-5đ)
+          ✕ Chưa đủ 3 số (-5đ)
         </button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- POST-EXAM RESULT & LOG POPUP MODAL (#result-popup-modal)              -->
+  <!-- POST-EXAM RESULT & LOG POPUP MODAL                                    -->
   <!-- ===================================================================== -->
-  <div id="result-popup-modal" style="display: none; position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(8px);" class="items-center justify-center p-3 sm:p-5">
-    <div id="resultPopupCard" class="bg-[#0f172a] border-2 border-emerald-500 rounded-3xl max-w-md w-full max-h-[88dvh] p-4 sm:p-5 shadow-2xl flex flex-col">
-      <!-- Status Header -->
+  <div id="result-popup-modal" style="display: none; position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(8px);" class="items-center justify-center p-3 sm:p-5">
+    <div id="resultPopupCard" class="bg-[#0f172a] border-2 border-emerald-500 rounded-3xl max-w-md w-full max-h-[90dvh] p-4 shadow-2xl flex flex-col">
+      <!-- Header -->
       <div class="text-center shrink-0">
-        <div id="popupStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-xs font-extrabold text-emerald-300 mb-1.5">
-          BẢNG TỔNG HỢP SÁT HẠCH
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-[11px] font-extrabold text-emerald-300 mb-1">
+          BIÊN BẢN SÁT HẠCH ĐƯỜNG TRƯỜNG
         </div>
-        <h2 id="popupResultTitle" class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-emerald-400">
+        <h2 id="popupResultTitle" class="text-xl font-extrabold uppercase tracking-wide text-emerald-400">
           KẾT QUẢ: ĐẠT
         </h2>
         <p id="popupResultReason" class="hidden text-xs font-semibold text-rose-300 mt-1"></p>
       </div>
 
-      <!-- 4 Summary Cards -->
+      <!-- 4 Summary Metrics -->
       <div class="grid grid-cols-2 gap-2 my-3 shrink-0">
         <div class="bg-[#090d16] border border-slate-800 rounded-2xl p-2.5">
           <div class="text-[10px] font-bold uppercase text-slate-400">Điểm cuối cùng</div>
-          <div id="popupFinalScore" class="font-mono font-extrabold text-xl text-emerald-400 mt-0.5">100 / 100</div>
+          <div id="popupFinalScore" class="font-mono font-extrabold text-lg text-emerald-400 mt-0.5">100 / 100</div>
         </div>
         <div class="bg-[#090d16] border border-slate-800 rounded-2xl p-2.5">
           <div class="text-[10px] font-bold uppercase text-slate-400">Tổng điểm trừ</div>
-          <div id="popupTotalDeducted" class="font-mono font-extrabold text-xl text-rose-400 mt-0.5">0 điểm</div>
+          <div id="popupTotalDeducted" class="font-mono font-extrabold text-lg text-rose-400 mt-0.5">0 điểm</div>
         </div>
         <div class="bg-[#090d16] border border-slate-800 rounded-2xl p-2.5">
           <div class="text-[10px] font-bold uppercase text-slate-400">Quãng đường</div>
-          <div id="popupDistance" class="font-mono font-extrabold text-sm text-amber-300 mt-1">0.00 km (0 m)</div>
+          <div id="popupDistance" class="font-mono font-extrabold text-xs text-amber-300 mt-1">0.00 km (0 m)</div>
         </div>
         <div class="bg-[#090d16] border border-slate-800 rounded-2xl p-2.5">
           <div class="text-[10px] font-bold uppercase text-slate-400">Thời gian thi</div>
-          <div id="popupDuration" class="font-mono font-extrabold text-sm text-sky-400 mt-1">00:00</div>
+          <div id="popupDuration" class="font-mono font-extrabold text-xs text-sky-400 mt-1">00:00</div>
         </div>
       </div>
 
-      <!-- Scrollable Detailed Event Log -->
+      <!-- Detailed Timestamped & Distance-Stamped Event Log -->
       <div class="flex-1 min-h-[150px] bg-[#090d16] border border-slate-800 rounded-2xl p-2.5 mb-3 flex flex-col overflow-hidden">
         <div class="flex items-center justify-between mb-2 shrink-0">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
-            📋 NHẬT KÝ THI CHI TIẾT
+            📋 NHẬT KÝ BÀI THI
           </span>
           <span id="popupLogCount" class="font-mono text-[11px] font-bold text-slate-400">0 sự kiện</span>
         </div>
         <div id="popupLogList" class="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs">
-          <!-- Populated dynamically when exam finishes -->
+          <!-- Populated dynamically -->
         </div>
       </div>
 
-      <!-- Two Footer Buttons -->
-      <div class="grid grid-cols-2 gap-2.5 shrink-0">
-        <button onclick="closeResultPopup()" class="tactile-btn py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-extrabold text-xs sm:text-sm">
-          Đóng xem lại
+      <!-- Footer Action Buttons -->
+      <div class="grid grid-cols-3 gap-2 shrink-0">
+        <button id="btnCopyLog" onclick="copyExamLog()" class="tactile-btn py-2.5 px-2 rounded-2xl bg-sky-900/80 hover:bg-sky-800 border border-sky-500/60 text-sky-200 font-extrabold text-xs">
+          📋 Chép log
         </button>
-        <button onclick="resetExam()" class="tactile-btn py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white font-extrabold text-xs sm:text-sm">
-          Thi lượt mới
+        <button onclick="closeResultPopup()" class="tactile-btn py-2.5 px-2 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-extrabold text-xs">
+          Đóng
+        </button>
+        <button onclick="resetExam()" class="tactile-btn py-2.5 px-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white font-extrabold text-xs">
+          Thi lại
         </button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT ENGINE: GPS + 15M GEAR CHECK + 100M SPEED + BINH BOONG     -->
+  <!-- JAVASCRIPT ENGINE: GPS SMOOTHING + 15M GEAR + 100M SPEED + AUDIO      -->
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
     // 0. CUSTOM VOICE AUDIO HOOKS
-    //    Dán đường dẫn file MP3/WAV hoặc chuỗi Base64 vào các khóa bên dưới.
-    //    Nếu để chuỗi rỗng "", hệ thống sẽ tự động đọc tiếng Việt (vi-VN).
+    //    Dán URL file MP3/WAV hoặc chuỗi Base64 vào các khóa bên dưới.
+    //    Nếu để trống "", hệ thống tự động đọc giọng tiếng Việt (vi-VN).
     // =========================================================================
     const CUSTOM_VOICE_AUDIO = {
       START: '',        // "Bắt đầu xuất phát"
-      CHECK_15M: '',    // "Đã qua 15 mét đầu tiên. Thí sinh đã tăng đủ 3 số chưa?"
+      CHECK_15M: '',    // "Đã qua 15 mét đầu. Thí sinh đã tăng đủ 3 số chưa?"
       ACCEL: '',        // "Tăng số, tăng tốc độ"
       DECEL: '',        // "Giảm số, giảm tốc độ"
       PENALTY_5: '',    // Giọng báo trừ 5 điểm
@@ -499,14 +505,14 @@ html
     };
 
     // =========================================================================
-    // 1. STATE & CONSTANTS
+    // 1. STATE & CONTEXTUAL PENALTY PRESETS
     // =========================================================================
-    const TARGET_DISTANCE_M = 2000;
     const START_GEAR_DIST_M = 15;
     const SPEED_WINDOW_M = 100;
     const SPEED_DELTA_KMH = 5;
 
     const state = {
+      isRunning: false,
       phase: 'IDLE', // 'IDLE' | 'RUNNING' | 'FINISHED'
       score: 100,
       deducted: 0,
@@ -516,13 +522,17 @@ html
       elapsedSec: 0,
       distanceMeters: 0,
 
-      // Speed & GPS
+      // Real-world GPS tracking & smoothing state
       simMode: false,
       currentSpeedKmh: 0,
-      gpsConnected: false,
+      gpsPermission: 'prompt', // 'granted' | 'prompt' | 'denied' | 'unsupported'
+      gpsLocked: false,
       gpsAccuracy: null,
-      gpsPermissionState: 'prompt', // 'granted' | 'prompt' | 'denied' | 'unsupported'
-      lastGpsPos: null,
+      gpsBannerDismissed: false,
+      smoothedLat: null,
+      smoothedLon: null,
+      lastGpsTimeMs: null,
+      diagnosticMeters: 0, // Tracks meters even before pressing Start for GPS check
       watchId: null,
 
       // Stage 1: 15m Start Gear Check
@@ -543,7 +553,7 @@ html
         recalibrated: false
       },
 
-      // Context-Aware Penalty Keyboard State
+      // Penalty Panel State
       penaltyContext: 'GENERAL', // 'START' | 'SPEED' | 'GENERAL'
       penaltyTab: 'CONTEXT',     // 'CONTEXT' | 'GENERAL'
 
@@ -552,45 +562,44 @@ html
       logs: []
     };
 
-    // Context-Specific Penalty Presets (8 buttons per context: 6 scored errors + 2/1 severe/disqualify)
     const PENALTY_PRESETS = {
       START: {
-        title: '🚀 LỖI BÀI XUẤT PHÁT (15M ĐẦU)',
+        header: '🚀 LỖI BÀI XUẤT PHÁT (15M ĐẦU)',
         items: [
-          { points: 5, reason: 'Chưa quan sát gương', type: 'minus' },
-          { points: 5, reason: 'Không nhắc thắt dây an toàn', type: 'minus' },
-          { points: 5, reason: 'Không bật xi-nhan trái', type: 'minus' },
-          { points: 5, reason: 'Chưa nhả hết phanh tay', type: 'minus' },
-          { points: 5, reason: 'Chưa đủ 3 số trong 15m đầu', type: 'minus' },
-          { points: 5, reason: 'Chết máy / giật xe xuất phát', type: 'minus' },
-          { points: 10, reason: 'Vi phạm quy tắc giao thông', type: 'minus10' },
-          { points: 100, reason: 'Mất lái / gây nguy hiểm xuất phát', type: 'dq' }
+          { points: 5, reason: 'Chưa quan sát gương', kind: 'minus5' },
+          { points: 5, reason: 'Không nhắc thắt dây an toàn', kind: 'minus5' },
+          { points: 5, reason: 'Không bật xi-nhan trái', kind: 'minus5' },
+          { points: 5, reason: 'Chưa nhả hết phanh tay', kind: 'minus5' },
+          { points: 5, reason: 'Chưa đủ 3 số trong 15m đầu', kind: 'minus5' },
+          { points: 5, reason: 'Chết máy / Giật xe xuất phát', kind: 'minus5' },
+          { points: 10, reason: 'Vi phạm quy tắc giao thông', kind: 'minus10' },
+          { points: 100, reason: 'Mất lái / Gây nguy hiểm', kind: 'dq' }
         ]
       },
       SPEED: {
-        title: '⚙️ LỖI TĂNG / GIẢM SỐ & TỐC ĐỘ',
+        header: '⚙️ LỖI TĂNG / GIẢM SỐ & TỐC ĐỘ',
         items: [
-          { points: 5, reason: 'Số không phù hợp tốc độ', type: 'minus' },
-          { points: 5, reason: 'Vào sai số / nhầm cửa số', type: 'minus' },
-          { points: 5, reason: 'Không đạt tốc độ (+5/-5 km/h)', type: 'minus' },
-          { points: 5, reason: 'Quá 100m chưa hoàn thành', type: 'minus' },
-          { points: 5, reason: 'Nhìn xuống cần số', type: 'minus' },
-          { points: 5, reason: 'Rung giật / âm côn kéo dài', type: 'minus' },
-          { points: 10, reason: 'Chết máy khi sang số', type: 'minus10' },
-          { points: 100, reason: 'Mất kiểm soát tốc độ', type: 'dq' }
+          { points: 5, reason: 'Số không phù hợp tốc độ', kind: 'minus5' },
+          { points: 5, reason: 'Vào sai số / Nhầm cửa số', kind: 'minus5' },
+          { points: 5, reason: 'Không đạt tốc độ ±5 km/h', kind: 'minus5' },
+          { points: 5, reason: 'Quá 100m chưa hoàn thành', kind: 'minus5' },
+          { points: 5, reason: 'Nhìn xuống cần số', kind: 'minus5' },
+          { points: 5, reason: 'Rung giật / Âm côn kéo dài', kind: 'minus5' },
+          { points: 5, reason: 'Chết máy khi sang số', kind: 'minus5' },
+          { points: 100, reason: 'Mất kiểm soát tốc độ', kind: 'dq' }
         ]
       },
       GENERAL: {
-        title: '🛣️ LỖI GIAO THÔNG TRÊN ĐƯỜNG',
+        header: '🛣️ LỖI CHUNG TRÊN ĐƯỜNG',
         items: [
-          { points: 5, reason: 'Không thắt dây an toàn', type: 'minus' },
-          { points: 5, reason: 'Không bật/tắt xi-nhan', type: 'minus' },
-          { points: 5, reason: 'Lấn vạch / đi sai làn đường', type: 'minus' },
-          { points: 5, reason: 'Không giữ khoảng cách an toàn', type: 'minus' },
-          { points: 10, reason: 'Chết máy / xử lý lúng túng', type: 'minus10' },
-          { points: 10, reason: 'Chạy quá tốc độ quy định', type: 'minus10' },
-          { points: 100, reason: 'Vi phạm biển báo / đèn đỏ', type: 'dq' },
-          { points: 100, reason: 'Gây tai nạn / mất an toàn', type: 'dq' }
+          { points: 5, reason: 'Không bật/tắt xi-nhan', kind: 'minus5' },
+          { points: 5, reason: 'Lấn vạch / Đi sai làn đường', kind: 'minus5' },
+          { points: 5, reason: 'Không giữ khoảng cách an toàn', kind: 'minus5' },
+          { points: 5, reason: 'Chết máy giữa đường', kind: 'minus5' },
+          { points: 10, reason: 'Chạy quá tốc độ quy định', kind: 'minus10' },
+          { points: 10, reason: 'Xử lý tình huống nguy hiểm', kind: 'minus10' },
+          { points: 100, reason: 'Vượt đèn đỏ / Sai biển báo', kind: 'dq' },
+          { points: 100, reason: 'Gây tai nạn / Mất an toàn', kind: 'dq' }
         ]
       }
     };
@@ -600,9 +609,9 @@ html
     let lastTickMs = performance.now();
 
     // =========================================================================
-    // 2. SOUND ENGINE: WEB AUDIO "BÍNH BOONG", BUZZER & CUSTOM VOICE / TTS
+    // 2. AUDIO ENGINE: TWO-TONE "BÍNH BOONG" & VIETNAMESE VOICE
     // =========================================================================
-    function vibrateDevice(pattern = [35]) {
+    function vibrateDevice(pattern = [30]) {
       try {
         if ('vibrate' in navigator) navigator.vibrate(pattern);
       } catch (e) {}
@@ -620,9 +629,6 @@ html
 
     document.addEventListener('pointerdown', unlockAudio, { once: true });
 
-    /**
-     * Authentic 2-tone "BÍNH BOONG" bell chime (E6 -> C6 / 880Hz -> 659Hz harmonics)
-     */
     function playBinhBoong() {
       vibrateDevice([40, 50, 80]);
       try {
@@ -630,7 +636,7 @@ html
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
 
-        // Tone 1: BÍNH (880 Hz + E6 1318.5 Hz harmonic)
+        // First chime: BÍNH (880Hz + 1318.5Hz)
         const o1 = audioCtx.createOscillator();
         const o1h = audioCtx.createOscillator();
         const g1 = audioCtx.createGain();
@@ -651,8 +657,8 @@ html
         o1.stop(now + 0.44);
         o1h.stop(now + 0.44);
 
-        // Tone 2: BOONG (659.25 Hz + C6 1046.5 Hz harmonic)
-        const t2 = now + 0.26;
+        // Second chime: BOONG (659.25Hz + 1046.5Hz)
+        const t2 = now + 0.25;
         const o2 = audioCtx.createOscillator();
         const o2h = audioCtx.createOscillator();
         const g2 = audioCtx.createGain();
@@ -686,13 +692,13 @@ html
         if (kind === 'ERROR') {
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(210, now);
-          osc.frequency.linearRampToValueAtTime(150, now + 0.34);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.32);
           gain.gain.setValueAtTime(0.24, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(now);
-          osc.stop(now + 0.37);
+          osc.stop(now + 0.35);
         } else {
           osc.type = 'sine';
           osc.frequency.setValueAtTime(920, now);
@@ -739,7 +745,7 @@ html
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
           u.lang = 'vi-VN';
-          u.rate = 1.03;
+          u.rate = 1.04;
           const voices = window.speechSynthesis.getVoices();
           const vi = voices.find(v => v.lang && v.lang.toLowerCase().includes('vi'));
           if (vi) u.voice = vi;
@@ -754,17 +760,17 @@ html
       const btn = document.getElementById('btnToggleVoice');
       if (state.voiceEnabled) {
         btn.textContent = '🔊 Tiếng';
-        btn.className = 'px-1.5 py-1 rounded-lg bg-emerald-950/90 border border-emerald-600/60 text-emerald-300 text-[10px] sm:text-xs font-extrabold active:scale-95 transition whitespace-nowrap';
+        btn.className = 'px-1.5 py-1 rounded-lg bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-600/60 text-emerald-300 text-[10px] font-extrabold active:scale-95 transition whitespace-nowrap';
         speakVoice('Đã bật giọng nói', null, 'BEEP');
       } else {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         btn.textContent = '🔇 Tắt';
-        btn.className = 'px-1.5 py-1 rounded-lg bg-rose-950/90 border border-rose-600/60 text-rose-300 text-[10px] sm:text-xs font-extrabold active:scale-95 transition whitespace-nowrap';
+        btn.className = 'px-1.5 py-1 rounded-lg bg-rose-950/90 hover:bg-rose-900 border border-rose-600/60 text-rose-300 text-[10px] font-extrabold active:scale-95 transition whitespace-nowrap';
       }
     }
 
     // =========================================================================
-    // 3. REAL GPS PERMISSION CHECK, TRACKING & INDOOR SIMULATOR DRAWER
+    // 3. REAL-WORLD GPS TRACKING ENGINE (WALKING 3-6 KM/H & DRIVING 20-80 KM/H)
     // =========================================================================
     function haversineMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000;
@@ -776,289 +782,258 @@ html
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    async function checkGpsPermissionStatus() {
+    async function initGpsPermissionCheck() {
       if (!('geolocation' in navigator)) {
-        state.gpsPermissionState = 'unsupported';
-        updateGpsUI('UNSUPPORTED');
+        state.gpsPermission = 'unsupported';
+        updateGpsStatusUI('UNSUPPORTED');
         return;
       }
 
       if (navigator.permissions && navigator.permissions.query) {
         try {
-          const status = await navigator.permissions.query({ name: 'geolocation' });
-          state.gpsPermissionState = status.state;
-          if (status.state === 'granted') {
+          const perm = await navigator.permissions.query({ name: 'geolocation' });
+          state.gpsPermission = perm.state;
+          if (perm.state === 'granted') {
             startGpsWatcher();
-          } else if (status.state === 'denied') {
-            updateGpsUI('DENIED');
+          } else if (perm.state === 'denied') {
+            updateGpsStatusUI('DENIED');
           } else {
-            updateGpsUI('PROMPT');
+            updateGpsStatusUI('PROMPT');
           }
-          status.onchange = () => {
-            state.gpsPermissionState = status.state;
-            if (status.state === 'granted') startGpsWatcher();
-            else if (status.state === 'denied') updateGpsUI('DENIED');
-            else updateGpsUI('PROMPT');
+          perm.onchange = () => {
+            state.gpsPermission = perm.state;
+            if (perm.state === 'granted') startGpsWatcher();
+            else if (perm.state === 'denied') updateGpsStatusUI('DENIED');
+            else updateGpsStatusUI('PROMPT');
           };
           return;
         } catch (e) {}
       }
 
-      updateGpsUI('PROMPT');
+      updateGpsStatusUI('PROMPT');
     }
 
-    function requestGpsPermission(userTriggered = false) {
-      if (userTriggered) vibrateDevice([30]);
+    function requestGpsPermission(userClicked = false) {
+      if (userClicked) vibrateDevice([30]);
       if (!('geolocation' in navigator)) {
-        state.gpsPermissionState = 'unsupported';
-        updateGpsUI('UNSUPPORTED');
+        state.gpsPermission = 'unsupported';
+        updateGpsStatusUI('UNSUPPORTED');
         return;
       }
 
-      if (state.simMode) {
-        setSimMode(false);
-      }
+      if (state.simMode) setSimMode(false);
+      updateGpsStatusUI('REQUESTING');
 
-      updateGpsUI('REQUESTING');
-
-      // Explicitly invoke getCurrentPosition on user click to trigger browser permission prompt
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          handleGpsPosition(pos);
+          onGpsFixReceived(pos);
           startGpsWatcher();
-          if (userTriggered) playTone('BEEP');
+          if (userClicked) playTone('BEEP');
         },
         (err) => {
-          handleGpsError(err);
+          onGpsFixError(err);
         },
-        { enableHighAccuracy: true, maximumAge: 0, timeout: 12000 }
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
       );
+    }
+
+    function checkAndDiagnoseGps() {
+      vibrateDevice([30]);
+      state.gpsBannerDismissed = false;
+      requestGpsPermission(true);
+
+      const banner = document.getElementById('gpsBanner');
+      const title = document.getElementById('gpsBannerTitle');
+      const desc = document.getElementById('gpsBannerDesc');
+      banner.classList.remove('hidden');
+
+      if (state.gpsLocked && state.smoothedLat !== null) {
+        const latStr = state.smoothedLat.toFixed(5);
+        const lonStr = state.smoothedLon.toFixed(5);
+        const spdStr = Math.round(state.currentSpeedKmh);
+        const diagM = Math.floor(state.diagnosticMeters);
+        title.textContent = `✅ GPS Đã khóa (±${state.gpsAccuracy || '?'}m) • Tốc độ: ${spdStr} km/h`;
+        desc.textContent = state.isRunning
+          ? `Tọa độ: ${latStr}, ${lonStr} | Đang đo quãng đường thi: ${Math.floor(state.distanceMeters)} m.`
+          : `Tọa độ: ${latStr}, ${lonStr} | Thử di chuyển: ${diagM} m. Bấm "1. XUẤT PHÁT" để tính điểm!`;
+      }
+    }
+
+    function dismissGpsBanner() {
+      vibrateDevice([20]);
+      state.gpsBannerDismissed = true;
+      document.getElementById('gpsBanner').classList.add('hidden');
     }
 
     function startGpsWatcher() {
       if (!('geolocation' in navigator) || state.watchId !== null) return;
 
       state.watchId = navigator.geolocation.watchPosition(
-        (pos) => handleGpsPosition(pos),
-        (err) => handleGpsError(err),
-        { enableHighAccuracy: true, maximumAge: 400, timeout: 12000 }
+        (pos) => onGpsFixReceived(pos),
+        (err) => onGpsFixError(err),
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
       );
     }
 
-    function handleGpsPosition(pos) {
+    function onGpsFixReceived(pos) {
       const { latitude, longitude, speed, accuracy } = pos.coords;
-      const now = pos.timestamp || Date.now();
-      state.gpsConnected = true;
-      state.gpsPermissionState = 'granted';
-      state.gpsAccuracy = typeof accuracy === 'number' ? Math.round(accuracy) : null;
+      const nowMs = pos.timestamp || Date.now();
+      const acc = typeof accuracy === 'number' ? accuracy : 999;
+
+      state.gpsPermission = 'granted';
+      state.gpsAccuracy = Math.round(acc);
+
+      // Accept accuracy up to 60m
+      if (acc > 60) {
+        updateGpsStatusUI('WEAK');
+        return;
+      }
+
+      state.gpsLocked = true;
+      if (!state.simMode) {
+        updateGpsStatusUI('LOCKED');
+      }
+
+      // Exponential smoothing (alpha = 0.65) to suppress stationary jitter while preserving slow walking steps
+      const alpha = 0.65;
+      if (state.smoothedLat === null || state.smoothedLon === null) {
+        state.smoothedLat = latitude;
+        state.smoothedLon = longitude;
+        state.lastGpsTimeMs = nowMs;
+        if (!state.simMode && typeof speed === 'number' && !isNaN(speed) && speed >= 0) {
+          state.currentSpeedKmh = Math.min(120, speed * 3.6);
+        }
+        return;
+      }
+
+      const prevLat = state.smoothedLat;
+      const prevLon = state.smoothedLon;
+      const nextLat = alpha * latitude + (1 - alpha) * prevLat;
+      const nextLon = alpha * longitude + (1 - alpha) * prevLon;
+      const dtSec = Math.max(0.1, (nowMs - state.lastGpsTimeMs) / 1000);
+
+      const dHaversine = haversineMeters(prevLat, prevLon, nextLat, nextLon);
+      const rawSpeedMs = (typeof speed === 'number' && !isNaN(speed) && speed > 0) ? speed : 0;
+      const dSpeed = (rawSpeedMs > 0.35 && dtSec <= 4) ? rawSpeedMs * dtSec : 0;
+
+      // Step calculation supporting both slow walking (~0.4m/s) and driving
+      let stepMeters = 0;
+      if (dHaversine >= 0.35 && dHaversine <= 120) {
+        stepMeters = dHaversine;
+      } else if (dSpeed >= 0.35 && dSpeed <= 120) {
+        stepMeters = dSpeed * 0.9;
+      }
+
+      state.smoothedLat = nextLat;
+      state.smoothedLon = nextLon;
+      state.lastGpsTimeMs = nowMs;
 
       if (!state.simMode) {
-        updateGpsUI('LOCKED');
-        let spdKmh = (typeof speed === 'number' && !isNaN(speed) && speed >= 0) ? speed * 3.6 : 0;
-
-        if (state.lastGpsPos) {
-          const d = haversineMeters(state.lastGpsPos.lat, state.lastGpsPos.lon, latitude, longitude);
-          const dt = (now - state.lastGpsPos.time) / 1000;
-          if (d >= Math.max(1.5, (accuracy || 10) * 0.25) && dt > 0) {
-            advanceDistance(d);
-            if (spdKmh === 0) spdKmh = (d / dt) * 3.6;
-          }
+        state.diagnosticMeters += stepMeters;
+        if (state.isRunning && stepMeters > 0) {
+          advanceDistance(stepMeters);
         }
-        state.lastGpsPos = { lat: latitude, lon: longitude, time: now };
-        state.currentSpeedKmh = Math.min(120, Math.max(0, spdKmh));
+
+        // Update speed (prefer hardware Doppler speed if available, fallback to stepMeters / dtSec)
+        let calcKmh = rawSpeedMs > 0.25
+          ? rawSpeedMs * 3.6
+          : (stepMeters >= 0.35 ? (stepMeters / dtSec) * 3.6 : 0);
+        state.currentSpeedKmh = Math.min(120, Math.max(0, calcKmh));
       }
     }
 
-    function handleGpsError(err) {
-      state.gpsConnected = false;
+    function onGpsFixError(err) {
+      state.gpsLocked = false;
       if (state.watchId !== null) {
         navigator.geolocation.clearWatch(state.watchId);
         state.watchId = null;
       }
       if (!state.simMode) {
         if (err && err.code === 1) {
-          state.gpsPermissionState = 'denied';
-          updateGpsUI('DENIED');
+          state.gpsPermission = 'denied';
+          updateGpsStatusUI('DENIED');
         } else {
-          updateGpsUI('TIMEOUT');
+          updateGpsStatusUI('WAITING');
         }
       }
     }
 
-    function updateGpsUI(status) {
-      const pillBtn = document.getElementById('gpsPillBtn');
+    function updateGpsStatusUI(status) {
       const dot = document.getElementById('gpsDot');
-      const txt = document.getElementById('gpsText');
-      const banner = document.getElementById('gpsAlertBanner');
-      const bannerTitle = document.getElementById('gpsAlertTitle');
-      const bannerDesc = document.getElementById('gpsAlertDesc');
-      const actionBtn = document.getElementById('btnRequestGpsAction');
+      const label = document.getElementById('gpsStatusLabel');
+      const banner = document.getElementById('gpsBanner');
+      const title = document.getElementById('gpsBannerTitle');
+      const desc = document.getElementById('gpsBannerDesc');
+      const btnGrant = document.getElementById('btnGrantGps');
 
       if (state.simMode) {
-        pillBtn.className = 'flex items-center gap-1 bg-sky-950/90 border border-sky-500/60 px-1.5 py-1 rounded-lg truncate active:scale-95 transition';
         dot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
-        txt.className = 'text-[10px] sm:text-xs font-extrabold text-sky-200 truncate';
-        txt.textContent = 'Đang giả lập';
+        label.className = 'text-[10px] font-extrabold text-sky-300 truncate';
+        label.textContent = 'Giả lập GPS';
         banner.classList.add('hidden');
         return;
       }
 
       if (status === 'LOCKED') {
-        pillBtn.className = 'flex items-center gap-1 bg-emerald-950/90 border border-emerald-500/60 px-1.5 py-1 rounded-lg truncate active:scale-95 transition';
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
-        txt.className = 'text-[10px] sm:text-xs font-extrabold text-emerald-200 truncate';
-        txt.textContent = state.gpsAccuracy ? `GPS ±${state.gpsAccuracy}m` : 'GPS Đã khóa';
-        banner.classList.add('hidden');
+        label.className = 'text-[10px] font-extrabold text-emerald-300 truncate';
+        label.textContent = state.gpsAccuracy ? `GPS ±${state.gpsAccuracy}m` : 'GPS Thực';
+        if (!state.gpsBannerDismissed && state.isRunning) {
+          banner.classList.add('hidden');
+        }
         return;
       }
 
-      banner.classList.remove('hidden');
+      if (!state.gpsBannerDismissed) {
+        banner.classList.remove('hidden');
+      }
 
       if (status === 'REQUESTING') {
-        pillBtn.className = 'flex items-center gap-1 bg-sky-950/90 border border-sky-500/70 px-1.5 py-1 rounded-lg truncate active:scale-95 transition';
         dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0';
-        txt.className = 'text-[10px] sm:text-xs font-extrabold text-sky-200 truncate';
-        txt.textContent = 'Đang xin GPS...';
-
-        banner.className = 'bg-sky-950/70 border border-sky-500/80 rounded-2xl p-2.5 shrink-0 flex items-center justify-between gap-2 shadow-md';
-        bannerTitle.className = 'text-xs font-extrabold text-sky-300 leading-tight';
-        bannerTitle.textContent = '🛰️ Đang kết nối vệ tinh GPS...';
-        bannerDesc.textContent = 'Vui lòng chọn "Cho phép" (Allow) trên hộp thoại của trình duyệt.';
-        actionBtn.textContent = 'Thử lại';
+        label.className = 'text-[10px] font-extrabold text-sky-300 truncate';
+        label.textContent = 'Đang dò GPS';
+        title.textContent = '🛰️ Đang kết nối vệ tinh GPS...';
+        desc.textContent = 'Vui lòng chọn "Cho phép" (Allow) trên thông báo của trình duyệt.';
+        btnGrant.textContent = 'Thử lại';
       } else if (status === 'DENIED') {
-        pillBtn.className = 'flex items-center gap-1 bg-rose-950/90 border border-rose-500/80 px-1.5 py-1 rounded-lg truncate active:scale-95 transition';
         dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
-        txt.className = 'text-[10px] sm:text-xs font-extrabold text-rose-200 truncate';
-        txt.textContent = 'GPS Bị chặn';
-
-        banner.className = 'bg-rose-950/80 border border-rose-500/80 rounded-2xl p-2.5 shrink-0 flex items-center justify-between gap-2 shadow-md';
-        bannerTitle.className = 'text-xs font-extrabold text-rose-300 leading-tight';
-        bannerTitle.textContent = '⚠️ Trình duyệt đang chặn quyền Vị trí (GPS)';
-        bannerDesc.textContent = 'Hãy bật quyền Vị trí trong cài đặt trình duyệt rồi bấm Thử lại, hoặc dùng Giả lập.';
-        actionBtn.textContent = 'Kiểm tra lại';
-      } else if (status === 'UNSUPPORTED') {
-        pillBtn.className = 'flex items-center gap-1 bg-rose-950/90 border border-rose-500/80 px-1.5 py-1 rounded-lg truncate';
-        dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
-        txt.className = 'text-[10px] sm:text-xs font-extrabold text-rose-200 truncate';
-        txt.textContent = 'Không có GPS';
-
-        banner.className = 'bg-rose-950/80 border border-rose-500/80 rounded-2xl p-2.5 shrink-0 flex items-center justify-between gap-2 shadow-md';
-        bannerTitle.className = 'text-xs font-extrabold text-rose-300 leading-tight';
-        bannerTitle.textContent = '⚠️ Thiết bị không hỗ trợ GPS';
-        bannerDesc.textContent = 'Vui lòng bật chế độ "Giả lập" ở góc trên để sử dụng.';
-        actionBtn.textContent = 'Kiểm tra';
-      } else {
-        pillBtn.className = 'flex items-center gap-1 bg-amber-950/80 hover:bg-amber-900/80 border border-amber-500/70 px-1.5 py-1 rounded-lg truncate active:scale-95 transition';
+        label.className = 'text-[10px] font-extrabold text-rose-300 truncate';
+        label.textContent = 'GPS Bị chặn';
+        title.textContent = '⚠️ Quyền Vị trí (GPS) đang bị chặn';
+        desc.textContent = 'Bật Vị trí trong cài đặt trình duyệt rồi bấm Cấp quyền GPS, hoặc dùng nút Giả lập.';
+        btnGrant.textContent = 'Cấp quyền GPS';
+      } else if (status === 'WEAK') {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
-        txt.className = 'text-[10px] sm:text-xs font-extrabold text-amber-200 truncate';
-        txt.textContent = 'Kiểm tra GPS';
-
-        banner.className = 'bg-amber-950/70 border border-amber-500/80 rounded-2xl p-2.5 shrink-0 flex items-center justify-between gap-2 shadow-md';
-        bannerTitle.className = 'text-xs font-extrabold text-amber-300 leading-tight';
-        bannerTitle.textContent = '📡 Chưa kích hoạt GPS thực tế';
-        bannerDesc.textContent = 'Bấm nút bên cạnh để trình duyệt hiện thông báo xin quyền truy cập GPS.';
-        actionBtn.textContent = 'Bật GPS ngay';
+        label.className = 'text-[10px] font-extrabold text-amber-300 truncate';
+        label.textContent = `GPS yếu (±${state.gpsAccuracy}m)`;
+        title.textContent = `📡 Tín hiệu GPS yếu (±${state.gpsAccuracy}m > 60m)`;
+        desc.textContent = 'Di chuyển ra khu vực thoáng ngoài trời để thiết bị khóa vệ tinh chính xác.';
+        btnGrant.textContent = 'Cập nhật GPS';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+        label.className = 'text-[10px] font-extrabold text-amber-300 truncate';
+        label.textContent = 'Chờ GPS';
+        title.textContent = '📡 Chưa kết nối GPS thực tế';
+        desc.textContent = 'Bấm "Cấp quyền GPS" rồi nhấn "1. XUẤT PHÁT" để đo quãng đường.';
+        btnGrant.textContent = 'Cấp quyền GPS';
       }
     }
 
     function toggleSimDrawer() {
       vibrateDevice([25]);
-      const drawer = document.getElementById('simDrawer');
-      drawer.classList.toggle('hidden');
+      document.getElementById('simDrawer').classList.toggle('hidden');
     }
 
     function setSimMode(enabled) {
       state.simMode = enabled;
       document.getElementById('chkSimActive').checked = enabled;
       if (enabled) {
-        updateGpsUI('SIM');
+        updateGpsStatusUI('SIM');
       } else {
         state.currentSpeedKmh = 0;
         document.getElementById('simSlider').value = 0;
-        updateGpsUI(state.gpsConnected ? 'LOCKED' : 'PROMPT');
-        if (!state.gpsConnected) requestGpsPermission(false);
-      }
-    }
-
-    // =========================================================================
-    // 3. REAL GPS TRACKING & INDOOR SIMULATOR DRAWER
-    // =========================================================================
-    function haversineMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371000;
-      const toRad = d => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function startGpsWatcher() {
-      if (!('geolocation' in navigator)) {
-        updateGpsIndicator(false, 'Không có GPS');
-        return;
-      }
-      if (state.watchId !== null) return;
-
-      state.watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const { latitude, longitude, speed, accuracy } = pos.coords;
-          const now = pos.timestamp || Date.now();
-          state.gpsConnected = true;
-
-          if (!state.simMode) {
-            updateGpsIndicator(true, 'GPS Thực');
-            let spdKmh = (typeof speed === 'number' && !isNaN(speed) && speed >= 0) ? speed * 3.6 : 0;
-
-            if (state.lastGpsPos) {
-              const d = haversineMeters(state.lastGpsPos.lat, state.lastGpsPos.lon, latitude, longitude);
-              const dt = (now - state.lastGpsPos.time) / 1000;
-              if (d >= Math.max(1.5, (accuracy || 10) * 0.25) && dt > 0) {
-                advanceDistance(d);
-                if (spdKmh === 0) spdKmh = (d / dt) * 3.6;
-              }
-            }
-            state.lastGpsPos = { lat: latitude, lon: longitude, time: now };
-            state.currentSpeedKmh = Math.min(120, Math.max(0, spdKmh));
-          }
-        },
-        () => {
-          if (!state.simMode) updateGpsIndicator(false, 'Chờ GPS');
-        },
-        { enableHighAccuracy: true, maximumAge: 400, timeout: 10000 }
-      );
-    }
-
-    function updateGpsIndicator(active, label) {
-      const dot = document.getElementById('gpsDot');
-      const txt = document.getElementById('gpsText');
-      if (state.simMode) {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-        txt.textContent = 'Mô phỏng';
-      } else if (active) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
-        txt.textContent = label || 'GPS Thực';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
-        txt.textContent = label || 'GPS Thực';
-      }
-    }
-
-    function toggleSimDrawer() {
-      vibrateDevice([25]);
-      const drawer = document.getElementById('simDrawer');
-      drawer.classList.toggle('hidden');
-    }
-
-    function setSimMode(enabled) {
-      state.simMode = enabled;
-      document.getElementById('chkSimActive').checked = enabled;
-      if (enabled) {
-        updateGpsIndicator(false, 'Mô phỏng');
-      } else {
-        state.currentSpeedKmh = 0;
-        document.getElementById('simSlider').value = 0;
-        updateGpsIndicator(state.gpsConnected, 'GPS Thực');
+        updateGpsStatusUI(state.gpsLocked ? 'LOCKED' : 'PROMPT');
+        if (!state.gpsLocked) requestGpsPermission(false);
       }
     }
 
@@ -1082,7 +1057,7 @@ html
     }
 
     // =========================================================================
-    // 4. EXAM COMMANDS & CORE VIETNAMESE ROAD TEST LOGIC
+    // 4. CONTEXTUAL PENALTY PANEL RENDERER (ZERO TRUNCATION, CLEAN 2-COL GRID)
     // =========================================================================
     function setPenaltyContext(ctx) {
       state.penaltyContext = ctx;
@@ -1103,76 +1078,83 @@ html
       const tabCtx = document.getElementById('tabContextErrors');
       const tabGen = document.getElementById('tabGeneralErrors');
       if (state.penaltyTab === 'CONTEXT') {
-        tabCtx.className = 'px-2 py-1 rounded-lg bg-sky-600 text-white text-[10px] sm:text-xs font-extrabold truncate transition';
-        tabGen.className = 'px-2 py-1 rounded-lg text-slate-400 hover:text-slate-200 text-[10px] sm:text-xs font-extrabold truncate transition';
+        tabCtx.className = 'py-1.5 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition';
+        tabGen.className = 'py-1.5 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition';
       } else {
-        tabCtx.className = 'px-2 py-1 rounded-lg text-slate-400 hover:text-slate-200 text-[10px] sm:text-xs font-extrabold truncate transition';
-        tabGen.className = 'px-2 py-1 rounded-lg bg-sky-600 text-white text-[10px] sm:text-xs font-extrabold truncate transition';
+        tabCtx.className = 'py-1.5 px-2 rounded-lg text-slate-400 hover:text-slate-200 text-[11px] font-extrabold text-center transition';
+        tabGen.className = 'py-1.5 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold text-center transition';
       }
 
-      const labelEl = document.getElementById('penaltyContextLabel');
-      labelEl.textContent = preset.title;
-      labelEl.className = activeKey === 'START'
-        ? 'text-[10px] sm:text-[11px] font-extrabold text-emerald-300 truncate'
+      const headerEl = document.getElementById('penaltyCategoryHeader');
+      headerEl.textContent = preset.header;
+      headerEl.className = activeKey === 'START'
+        ? 'text-[11px] font-extrabold text-emerald-300 px-0.5 shrink-0'
         : activeKey === 'SPEED'
-          ? 'text-[10px] sm:text-[11px] font-extrabold text-amber-300 truncate'
-          : 'text-[10px] sm:text-[11px] font-extrabold text-sky-300 truncate';
+          ? 'text-[11px] font-extrabold text-amber-300 px-0.5 shrink-0'
+          : 'text-[11px] font-extrabold text-sky-300 px-0.5 shrink-0';
 
-      const grid = document.getElementById('dynamicPenaltyGrid');
+      const grid = document.getElementById('penaltyGrid');
       grid.innerHTML = preset.items.map((item) => {
-        const safeReason = item.reason.replace(/'/g, "\\'");
-        if (item.type === 'dq') {
+        const escaped = item.reason.replace(/'/g, "\\'");
+        if (item.kind === 'dq') {
           return `
-            <button onclick="triggerDisqualify('${safeReason}')" class="tactile-btn rounded-xl bg-gradient-to-r from-rose-900 to-rose-950 hover:from-rose-800 border border-rose-500/80 p-2 flex items-center justify-between gap-1 text-left min-h-[48px]">
-              <span class="text-[11px] sm:text-xs font-extrabold text-white leading-tight line-clamp-2">${item.reason}</span>
+            <button onclick="triggerDisqualify('${escaped}')" class="tactile-btn penalty-btn rounded-xl bg-gradient-to-r from-rose-900 to-rose-950 hover:from-rose-800 border border-rose-500/80">
+              <span class="penalty-label text-white font-extrabold">${item.reason}</span>
               <span class="px-1.5 py-0.5 rounded bg-black/50 border border-rose-400/50 font-mono font-extrabold text-[10px] text-rose-200 shrink-0">RỚT</span>
             </button>
           `;
         }
-        if (item.type === 'minus10') {
+        if (item.kind === 'minus10') {
           return `
-            <button onclick="applyPenalty(${item.points}, '${safeReason}')" class="tactile-btn rounded-xl bg-[#231826] hover:bg-rose-950/80 border border-rose-700/80 p-2 flex items-center justify-between gap-1 text-left min-h-[48px]">
-              <span class="text-[11px] sm:text-xs font-bold text-rose-100 leading-tight line-clamp-2">${item.reason}</span>
+            <button onclick="applyPenalty(${item.points}, '${escaped}')" class="tactile-btn penalty-btn rounded-xl bg-[#241727] hover:bg-rose-950/80 border border-rose-700/80">
+              <span class="penalty-label text-rose-100">${item.reason}</span>
               <span class="px-1.5 py-0.5 rounded-md bg-rose-500/25 border border-rose-500/50 font-mono font-extrabold text-[11px] text-rose-300 shrink-0">-${item.points}đ</span>
             </button>
           `;
         }
         return `
-          <button onclick="applyPenalty(${item.points}, '${safeReason}')" class="tactile-btn rounded-xl bg-[#182132] hover:bg-rose-950/60 border border-slate-700 p-2 flex items-center justify-between gap-1 text-left min-h-[48px]">
-            <span class="text-[11px] sm:text-xs font-bold text-slate-100 leading-tight line-clamp-2">${item.reason}</span>
+          <button onclick="applyPenalty(${item.points}, '${escaped}')" class="tactile-btn penalty-btn rounded-xl bg-[#182132] hover:bg-rose-950/60 border border-slate-700">
+            <span class="penalty-label text-slate-100">${item.reason}</span>
             <span class="px-1.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 font-mono font-extrabold text-[11px] text-rose-400 shrink-0">-${item.points}đ</span>
           </button>
         `;
       }).join('');
     }
 
+    // =========================================================================
+    // 5. EXAM COMMANDS & CORE EVALUATION LOGIC
+    // =========================================================================
     function cmdStartExam() {
       vibrateDevice([45]);
       unlockAudio();
-      if (!state.gpsConnected && !state.simMode) {
+      if (!state.gpsLocked && !state.simMode) {
         requestGpsPermission(true);
       }
 
       if (state.phase === 'FINISHED') {
         resetExam(true);
       }
-      if (state.phase === 'RUNNING') return;
+      if (state.isRunning) return;
 
+      state.isRunning = true;
       state.phase = 'RUNNING';
       state.elapsedSec = 0;
       state.distanceMeters = 0;
       state.start15m = { active: true, prompted: false, resolved: false };
 
-      // Switch penalty keyboard to START errors
-      setPenaltyContext('START');
+      if (state.gpsLocked) {
+        document.getElementById('gpsBanner').classList.add('hidden');
+      }
 
+      setPenaltyContext('START');
       document.getElementById('statusLed').className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0';
       document.getElementById('lcdPhase').textContent = '15m đầu 3 số';
       setCmdLeds('START');
       updateCommandBanner();
+      updateTelemetryDisplay();
 
       speakVoice('Bắt đầu xuất phát', 'START', 'BEEP');
-      recordLog('Xuất phát — Bắt đầu đếm 15m đầu đủ 3 số', 0, 'cmd');
+      recordLog('Xuất phát — Bắt đầu đo 15m đầu đủ 3 số', 0, 'cmd');
     }
 
     function resolve15mCheck(isPassed) {
@@ -1189,19 +1171,20 @@ html
         playBinhBoong();
         recordLog('Đạt bài Xuất phát (đủ 3 số trong 15m đầu)', 0, 'pass');
       } else {
-        applyPenalty(5, 'Không tăng đủ 3 số trong 15m đầu', true);
+        applyPenalty(5, 'Chưa đủ 3 số trong 15m đầu', true);
       }
     }
 
     function cmdStartSpeed(type) {
       vibrateDevice([45]);
       unlockAudio();
-      if (!state.gpsConnected && !state.simMode) {
+      if (!state.gpsLocked && !state.simMode) {
         requestGpsPermission(true);
       }
 
       if (state.phase === 'FINISHED') return;
-      if (state.phase === 'IDLE') {
+      if (!state.isRunning) {
+        state.isRunning = true;
         state.phase = 'RUNNING';
         document.getElementById('statusLed').className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0';
       }
@@ -1212,7 +1195,6 @@ html
         state.start15m.resolved = true;
       }
 
-      // Switch penalty keyboard to SPEED / GEAR errors
       setPenaltyContext('SPEED');
 
       const base = Math.round(state.currentSpeedKmh);
@@ -1247,6 +1229,7 @@ html
         return;
       }
 
+      state.isRunning = false;
       state.phase = 'FINISHED';
       state.start15m.active = false;
       state.speedCmd.active = false;
@@ -1271,23 +1254,20 @@ html
       openResultPopup();
     }
 
-    // =========================================================================
-    // 5. DISTANCE & SPEED EVALUATION ENGINE
-    // =========================================================================
     function advanceDistance(deltaMeters) {
-      if (state.phase !== 'RUNNING' || deltaMeters <= 0) return;
+      if (!state.isRunning || deltaMeters <= 0) return;
 
       state.distanceMeters += deltaMeters;
 
-      // 1. Check 15m first start distance
+      // Check 15m start gear milestone
       if (state.start15m.active && !state.start15m.prompted && state.distanceMeters >= START_GEAR_DIST_M) {
         state.start15m.prompted = true;
         vibrateDevice([90, 50, 90]);
         document.getElementById('modal15mCheck').classList.remove('hidden');
-        speakVoice('Đã qua 15 mét đầu tiên. Thí sinh đã tăng đủ 3 số chưa?', 'CHECK_15M', 'BEEP');
+        speakVoice('Đã qua 15 mét đầu. Thí sinh đã tăng đủ 3 số chưa?', 'CHECK_15M', 'BEEP');
       }
 
-      // 2. Subtract distance from 100m speed window
+      // Subtract from 100m speed challenge window
       if (state.speedCmd.active) {
         state.speedCmd.windowRemaining = Math.max(0, state.speedCmd.windowRemaining - deltaMeters);
       }
@@ -1295,12 +1275,12 @@ html
 
     function evaluateSpeedChallenge(nowMs) {
       const cmd = state.speedCmd;
-      if (!cmd.active || state.phase !== 'RUNNING') return;
+      if (!cmd.active || !state.isRunning) return;
 
       const cur = state.currentSpeedKmh;
 
-      // Traffic slowdown dynamic baseline (~1 second rule)
       if (cmd.type === 'ACCEL') {
+        // Traffic slowdown 1.0s steady baseline recalibration
         if (cur < cmd.baselineSpeed) {
           if (cmd.steadyCandidate === null || Math.abs(cur - cmd.steadyCandidate) > 1.5) {
             cmd.steadyCandidate = cur;
@@ -1312,7 +1292,7 @@ html
               cmd.recalibrated = true;
               cmd.steadyStartMs = nowMs;
               document.getElementById('trafficDipBadge').classList.remove('hidden');
-              recordLog(`Cập nhật mốc giảm tốc đường đông: ${newBase} km/h (Mục tiêu mới ≥ ${newBase + SPEED_DELTA_KMH} km/h)`, 0, 'info');
+              recordLog(`Cập nhật mốc giảm tốc đường đông: ${newBase} km/h (Mục tiêu ≥ ${newBase + SPEED_DELTA_KMH} km/h)`, 0, 'info');
             }
           }
         } else {
@@ -1320,12 +1300,32 @@ html
           cmd.steadyStartMs = nowMs;
         }
 
-        // Pass condition: >= baselineSpeed + 5 km/h (dropping -5 km/h does NOT pass)
+        // Must increase by +5 km/h (decreasing by -5 km/h does NOT pass)
         if (cur >= cmd.baselineSpeed + SPEED_DELTA_KMH - 0.05) {
           completeSpeedChallenge(true);
           return;
         }
       } else if (cmd.type === 'DECEL') {
+        // Traffic speedup 1.0s steady baseline recalibration
+        if (cur > cmd.baselineSpeed) {
+          if (cmd.steadyCandidate === null || Math.abs(cur - cmd.steadyCandidate) > 1.5) {
+            cmd.steadyCandidate = cur;
+            cmd.steadyStartMs = nowMs;
+          } else if (nowMs - cmd.steadyStartMs >= 1000) {
+            const newBase = Math.round(cur);
+            if (newBase > cmd.baselineSpeed) {
+              cmd.baselineSpeed = newBase;
+              cmd.recalibrated = true;
+              cmd.steadyStartMs = nowMs;
+              document.getElementById('trafficDipBadge').classList.remove('hidden');
+              recordLog(`Cập nhật mốc tốc độ mới: ${newBase} km/h (Mục tiêu ≤ ${Math.max(0, newBase - SPEED_DELTA_KMH)} km/h)`, 0, 'info');
+            }
+          }
+        } else {
+          cmd.steadyCandidate = cur;
+          cmd.steadyStartMs = nowMs;
+        }
+
         const target = Math.max(0, cmd.baselineSpeed - SPEED_DELTA_KMH);
         if (cur <= target + 0.05 || (cmd.baselineSpeed < 8 && cur < 4)) {
           completeSpeedChallenge(true);
@@ -1333,7 +1333,6 @@ html
         }
       }
 
-      // Expiration after 100m
       if (cmd.windowRemaining <= 0) {
         completeSpeedChallenge(false);
       }
@@ -1404,7 +1403,6 @@ html
 
     function undoLastPenalty() {
       vibrateDevice([30]);
-      // Revert last manual penalty
       for (let i = state.penaltyHistory.length - 1; i >= 0; i--) {
         if (state.penaltyHistory[i].isManual) {
           const item = state.penaltyHistory.splice(i, 1)[0];
@@ -1423,6 +1421,7 @@ html
       closeResultPopup();
       document.getElementById('modal15mCheck').classList.add('hidden');
 
+      state.isRunning = false;
       state.phase = 'IDLE';
       state.score = 100;
       state.deducted = 0;
@@ -1431,6 +1430,7 @@ html
       state.disqualifyReason = '';
       state.elapsedSec = 0;
       state.distanceMeters = 0;
+      state.diagnosticMeters = 0;
       state.penaltyHistory = [];
       state.logs = [];
       state.start15m = { active: false, prompted: false, resolved: false };
@@ -1484,7 +1484,7 @@ html
 
       if (state.start15m.active) {
         banner.classList.remove('hidden');
-        banner.className = 'bg-[#111927] border-2 border-emerald-400/80 rounded-2xl p-2.5 shrink-0 shadow-md';
+        banner.className = 'bg-[#111927] border-2 border-emerald-400/80 rounded-2xl p-2 shrink-0';
         b15.classList.remove('hidden');
         b15.classList.add('flex');
         b100.classList.add('hidden');
@@ -1497,8 +1497,8 @@ html
         banner.classList.remove('hidden');
         const isAccel = state.speedCmd.type === 'ACCEL';
         banner.className = isAccel
-          ? 'bg-[#111927] border-2 border-sky-400/80 rounded-2xl p-2.5 shrink-0 shadow-md'
-          : 'bg-[#111927] border-2 border-amber-400/80 rounded-2xl p-2.5 shrink-0 shadow-md';
+          ? 'bg-[#111927] border-2 border-sky-400/80 rounded-2xl p-2 shrink-0'
+          : 'bg-[#111927] border-2 border-amber-400/80 rounded-2xl p-2 shrink-0';
         b15.classList.add('hidden');
         b15.classList.remove('flex');
         b100.classList.remove('hidden');
@@ -1510,8 +1510,8 @@ html
 
         document.getElementById('banner100mTitle').textContent = isAccel ? '⚡ 2. TĂNG SỐ, TĂNG TỐC ĐỘ' : '🔽 3. GIẢM SỐ, GIẢM TỐC ĐỘ';
         document.getElementById('banner100mTitle').className = isAccel
-          ? 'text-xs font-extrabold text-sky-300 truncate'
-          : 'text-xs font-extrabold text-amber-300 truncate';
+          ? 'text-[11px] font-extrabold text-sky-300 truncate'
+          : 'text-[11px] font-extrabold text-amber-300 truncate';
         document.getElementById('banner100mRem').textContent = `Còn ${rem}m / 100m`;
         document.getElementById('banner100mTarget').textContent = `Mốc: ${base} km/h → Mục tiêu: ${target}`;
         document.getElementById('banner100mBar').style.width = `${(state.speedCmd.windowRemaining / SPEED_WINDOW_M) * 100}%`;
@@ -1530,10 +1530,18 @@ html
     function updateTelemetryDisplay() {
       document.getElementById('lcdTime').textContent = formatMMSS(state.elapsedSec);
       document.getElementById('lcdKm').textContent = (state.distanceMeters / 1000).toFixed(2);
-      document.getElementById('lcdMeters').textContent = `${Math.floor(state.distanceMeters)} m`;
       document.getElementById('lcdSpeed').textContent = Math.round(state.currentSpeedKmh);
       document.getElementById('lcdDeducted').textContent = state.deducted;
       document.getElementById('lcdErrorCount').textContent = `${state.errorCount} lỗi`;
+
+      const metersHintEl = document.getElementById('lcdMetersHint');
+      if (state.isRunning || state.phase === 'FINISHED') {
+        metersHintEl.textContent = `${Math.floor(state.distanceMeters)} m / 2000m`;
+        metersHintEl.className = 'text-[9px] sm:text-[10px] font-mono font-bold text-amber-200 truncate';
+      } else {
+        metersHintEl.textContent = 'Bấm 1. Xuất phát để đo';
+        metersHintEl.className = 'text-[9px] sm:text-[10px] font-semibold text-amber-300/80 truncate';
+      }
 
       const scoreEl = document.getElementById('lcdScore');
       const boxEl = document.getElementById('lcdScoreBox');
@@ -1542,15 +1550,15 @@ html
 
       const isPass = !state.disqualified && state.score >= 80;
       if (isPass) {
-        scoreEl.className = 'font-mono font-extrabold text-[#10b981] tabular-nums leading-none whitespace-nowrap my-auto';
-        boxEl.className = 'lcd-cell rounded-xl p-1.5 flex flex-col justify-between overflow-hidden border-[#10b981]/50';
+        scoreEl.className = 'font-mono font-extrabold text-[#10b981] tabular-nums leading-none my-1';
+        boxEl.className = 'lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px] border-[#10b981]/50';
         pillEl.textContent = 'ĐẠT';
-        pillEl.className = 'px-1 py-0.2 rounded text-[8px] sm:text-[10px] font-extrabold bg-emerald-500/20 text-[#10b981] shrink-0';
+        pillEl.className = 'px-1 rounded text-[8px] sm:text-[9px] font-extrabold bg-emerald-500/20 text-[#10b981] shrink-0';
       } else {
-        scoreEl.className = 'font-mono font-extrabold text-[#f43f5e] tabular-nums leading-none whitespace-nowrap my-auto';
-        boxEl.className = 'lcd-cell rounded-xl p-1.5 flex flex-col justify-between overflow-hidden border-[#f43f5e]/60';
+        scoreEl.className = 'font-mono font-extrabold text-[#f43f5e] tabular-nums leading-none my-1';
+        boxEl.className = 'lcd-cell rounded-xl p-1.5 flex flex-col justify-between min-h-[76px] border-[#f43f5e]/60';
         pillEl.textContent = 'RỚT';
-        pillEl.className = 'px-1 py-0.2 rounded text-[8px] sm:text-[10px] font-extrabold bg-rose-500/20 text-[#f43f5e] shrink-0';
+        pillEl.className = 'px-1 rounded text-[8px] sm:text-[9px] font-extrabold bg-rose-500/20 text-[#f43f5e] shrink-0';
       }
     }
 
@@ -1576,16 +1584,16 @@ html
       const isPass = !state.disqualified && state.score >= 80;
 
       if (isPass) {
-        card.className = 'bg-[#0f172a] border-2 border-emerald-500 rounded-3xl max-w-md w-full max-h-[88dvh] p-4 sm:p-5 shadow-2xl flex flex-col';
-        title.className = 'text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-emerald-400';
+        card.className = 'bg-[#0f172a] border-2 border-emerald-500 rounded-3xl max-w-md w-full max-h-[90dvh] p-4 shadow-2xl flex flex-col';
+        title.className = 'text-xl font-extrabold uppercase tracking-wide text-emerald-400';
         title.textContent = 'KẾT QUẢ: ĐẠT';
-        finalScoreEl.className = 'font-mono font-extrabold text-xl text-emerald-400 mt-0.5';
+        finalScoreEl.className = 'font-mono font-extrabold text-lg text-emerald-400 mt-0.5';
         reasonEl.classList.add('hidden');
       } else {
-        card.className = 'bg-[#0f172a] border-2 border-rose-500 rounded-3xl max-w-md w-full max-h-[88dvh] p-4 sm:p-5 shadow-2xl flex flex-col';
-        title.className = 'text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-rose-400';
+        card.className = 'bg-[#0f172a] border-2 border-rose-500 rounded-3xl max-w-md w-full max-h-[90dvh] p-4 shadow-2xl flex flex-col';
+        title.className = 'text-xl font-extrabold uppercase tracking-wide text-rose-400';
         title.textContent = 'KẾT QUẢ: KHÔNG ĐẠT';
-        finalScoreEl.className = 'font-mono font-extrabold text-xl text-rose-400 mt-0.5';
+        finalScoreEl.className = 'font-mono font-extrabold text-lg text-rose-400 mt-0.5';
         reasonEl.classList.remove('hidden');
         reasonEl.textContent = state.disqualified
           ? `Lý do: Truất quyền thi (${state.disqualifyReason})`
@@ -1610,7 +1618,7 @@ html
       listEl.innerHTML = state.logs.map((item, idx) => {
         let badge = `<span class="font-mono text-[10px] font-bold text-slate-400">0đ</span>`;
         if (item.level === 'disqualify') {
-          badge = `<span class="font-mono text-[10px] font-extrabold text-rose-300">Truất quyền</span>`;
+          badge = `<span class="font-mono text-[10px] font-extrabold text-rose-300">RỚT</span>`;
         } else if (item.delta < 0) {
           badge = `<span class="font-mono text-[10px] font-extrabold text-rose-400">${item.delta}đ</span>`;
         } else if (item.delta > 0) {
@@ -1620,7 +1628,7 @@ html
         return `
           <div class="p-2 rounded-xl border ${levelStyle[item.level] || levelStyle.info}">
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-0.5">
-              <span>#${idx + 1} • ${item.time} • ${item.meters}m (${item.km}km) • ${item.speed} km/h</span>
+              <span>#${idx + 1} • ${item.time} • ${item.meters}m • ${item.speed} km/h</span>
               ${badge}
             </div>
             <div class="font-semibold leading-snug">${item.description}</div>
@@ -1635,8 +1643,35 @@ html
       document.getElementById('result-popup-modal').style.display = 'none';
     }
 
+    function copyExamLog() {
+      const isPass = !state.disqualified && state.score >= 80;
+      const lines = [
+        `=== BIÊN BẢN SÁT HẠCH LÁI XE ĐƯỜNG TRƯỜNG ===`,
+        `Kết quả: ${isPass ? 'ĐẠT' : 'KHÔNG ĐẠT'} (${state.score}/100 điểm)`,
+        `Quãng đường: ${(state.distanceMeters / 1000).toFixed(2)} km (${Math.floor(state.distanceMeters)} m)`,
+        `Thời gian: ${formatMMSS(state.elapsedSec)}`,
+        `--- NHẬT KÝ CHI TIẾT ---`,
+        ...state.logs.map((l, i) => `#${i + 1} [${l.time} | ${l.meters}m | ${l.speed}km/h] ${l.description}`)
+      ];
+      const text = lines.join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('btnCopyLog');
+        btn.textContent = '✓ Đã chép';
+        setTimeout(() => { btn.textContent = '📋 Chép log'; }, 1800);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
     // =========================================================================
-    // 8. MAIN 10Hz LOOP
+    // 8. MAIN 10Hz TELEMETRY & RULE EVALUATION LOOP
     // =========================================================================
     function startMainTicker() {
       lastTickMs = performance.now();
@@ -1645,7 +1680,7 @@ html
         const dtSec = (now - lastTickMs) / 1000;
         lastTickMs = now;
 
-        if (state.phase === 'RUNNING') {
+        if (state.isRunning) {
           state.elapsedSec += dtSec;
 
           if (state.simMode && state.currentSpeedKmh > 0) {
@@ -1666,10 +1701,11 @@ html
         window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
       }
       renderPenaltyButtons();
-      checkGpsPermissionStatus();
+      initGpsPermissionCheck();
       recordLog('Thiết bị sẵn sàng. Nhấn [1. XUẤT PHÁT] để bắt đầu.', 0, 'info');
       startMainTicker();
     });
   </script>
 </body>
 </html>
+```
